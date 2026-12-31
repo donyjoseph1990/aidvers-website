@@ -1,1904 +1,1679 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AIDVERS — Web Platforms, APIs &amp; AI Solutions</title>
-  <meta name="description" content="Aidvers builds production websites, business applications, edge APIs, and AI-powered workflows engineered for speed, clarity, and reliability.">
-  <meta name="theme-color" content="#060916">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2300E5FF'/%3E%3Cstop offset='52%25' stop-color='%234F46E5'/%3E%3Cstop offset='100%25' stop-color='%23EC4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' rx='26' fill='%23060916'/%3E%3Cpath d='M60 16 L96 102 L82 102 L60 46 L38 102 L24 102 Z' fill='url(%23g)'/%3E%3Cellipse cx='60' cy='62' rx='46' ry='16' fill='none' stroke='%2300E5FF' stroke-width='3' transform='rotate(-22 60 62)'/%3E%3Cpath d='M60 54 L63 63 L72 66 L63 69 L60 78 L57 69 L48 66 L57 63 Z' fill='%23FFFFFF'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #050814;
-      --bg-elevated: #0a1026;
-      --surface: rgba(11, 17, 39, 0.92);
-      --surface-hover: rgba(15, 23, 52, 0.96);
-      --border: rgba(148, 163, 255, 0.16);
-      --border-strong: rgba(0, 229, 255, 0.42);
-      --text: #f1f5f9;
-      --text-secondary: #b8c4de;
-      --text-muted: #8b99bb;
-      --cyan: #00e5ff;
-      --indigo: #4f46e5;
-      --violet: #7c3aed;
-      --pink: #ec4899;
-      --emerald: #34d399;
-      --radius: 18px;
-      --radius-lg: 24px;
-      --font-head: 'Space Grotesk', system-ui, -apple-system, sans-serif;
-      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-padding-top: 84px;
-    }
-
-    body {
-      background:
-        radial-gradient(ellipse 65% 45% at 15% 0%, rgba(79, 70, 229, 0.18), transparent 60%),
-        radial-gradient(ellipse 55% 40% at 88% 12%, rgba(0, 229, 255, 0.11), transparent 58%),
-        radial-gradient(ellipse 60% 45% at 50% 100%, rgba(124, 58, 237, 0.12), transparent 60%),
-        var(--bg);
-      color: var(--text);
-      font-family: var(--font-body);
-      line-height: 1.65;
-      overflow-x: clip;
-      min-height: 100vh;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Subtle calm deep-space starfield — stationary positions, no lines over text */
-    #cosmos {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .wrap {
-      position: relative;
-      z-index: 1;
-      width: min(1160px, 92%);
-      margin: 0 auto;
-    }
-
-    /* Docked, solid-frosted Header (stationary, clean separation while reading) */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(5, 8, 20, 0.88);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      height: 70px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text);
-      font-family: var(--font-head);
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      font-size: 0.96rem;
-      flex-shrink: 0;
-    }
-
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      flex-shrink: 0;
-      filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.35));
-    }
-
-    .brand-word {
-      background: linear-gradient(90deg, #ffffff 0%, #c7d2fe 55%, #00e5ff 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 26px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: color 0.2s ease;
-    }
-
-    .nav-links a:hover,
-    .nav-links a:focus-visible {
-      color: var(--cyan);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .nav-cta {
-      padding: 9px 18px;
-      border-radius: 999px;
-      border: 1px solid rgba(0, 229, 255, 0.42);
-      background: rgba(0, 229, 255, 0.08);
-      color: #ffffff;
-      font-family: var(--font-head);
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .nav-cta:hover {
-      background: rgba(0, 229, 255, 0.16);
-      border-color: var(--cyan);
-    }
-
-    .menu-toggle {
-      display: none;
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text);
-      cursor: pointer;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .mobile-menu {
-      display: none;
-      border-top: 1px solid var(--border);
-      background: rgba(6, 10, 25, 0.97);
-      padding: 14px 4%;
-    }
-
-    .mobile-menu.open {
-      display: block;
-    }
-
-    .mobile-menu a {
-      display: block;
-      padding: 11px 8px;
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 500;
-      border-bottom: 1px solid rgba(148, 163, 255, 0.08);
-    }
-
-    .mobile-menu a:last-child {
-      border-bottom: none;
-      color: var(--cyan);
-      font-weight: 600;
-    }
-
-    /* Executive Split Hero */
-    .hero {
-      padding: clamp(48px, 7vw, 84px) 0 clamp(44px, 6vw, 68px);
-      display: grid;
-      grid-template-columns: 1.25fr 0.9fr;
-      gap: clamp(32px, 5vw, 64px);
-      align-items: center;
-    }
-
-    .eyebrow-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(0, 229, 255, 0.28);
-      background: rgba(0, 229, 255, 0.06);
-      font-family: var(--font-head);
-      font-size: 0.76rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #c7f9ff;
-      margin-bottom: 20px;
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 10px var(--cyan);
-      animation: dotPulse 2.4s ease-in-out infinite;
-    }
-
-    @keyframes dotPulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.45; }
-    }
-
-    h1 {
-      font-family: var(--font-head);
-      font-size: clamp(2.15rem, 4.7vw, 3.6rem);
-      line-height: 1.09;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: #f8fafc;
-      margin-bottom: 18px;
-      max-width: 15ch;
-    }
-
-    h1 .accent {
-      background: linear-gradient(95deg, #00e5ff 0%, #818cf8 55%, #ec4899 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero-copy {
-      font-size: clamp(1rem, 1.8vw, 1.12rem);
-      color: var(--text-secondary);
-      max-width: 56ch;
-      margin-bottom: 28px;
-    }
-
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 34px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 24px;
-      border-radius: 12px;
-      font-family: var(--font-head);
-      font-weight: 600;
-      font-size: 0.94rem;
-      text-decoration: none;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .btn-primary {
-      color: #050814;
-      background: linear-gradient(120deg, #00e5ff 0%, #6366f1 100%);
-      box-shadow: 0 8px 26px rgba(0, 229, 255, 0.22);
-    }
-
-    .btn-primary:hover {
-      box-shadow: 0 10px 32px rgba(0, 229, 255, 0.34);
-    }
-
-    .btn-secondary {
-      color: var(--text);
-      background: var(--surface);
-      border-color: var(--border);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--border-strong);
-      background: var(--surface-hover);
-    }
-
-    /* Stationary proof bar */
-    .proof-strip {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-    }
-
-    .proof-item strong {
-      display: block;
-      font-family: var(--font-head);
-      font-size: 0.98rem;
-      color: #ffffff;
-      margin-bottom: 2px;
-    }
-
-    .proof-item span {
-      display: block;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      line-height: 1.4;
-    }
-
-    /* Stationary Logo Showcase Card — ONLY the SVG logo inside animates continuously */
-    .logo-panel {
-      position: relative;
-      border-radius: var(--radius-lg);
-      background: linear-gradient(160deg, rgba(13, 20, 46, 0.92), rgba(6, 10, 25, 0.96));
-      border: 1px solid var(--border);
-      padding: clamp(26px, 4vw, 40px) 24px 28px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
-      overflow: hidden;
-    }
-
-    .logo-panel::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(148, 163, 255, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 163, 255, 0.05) 1px, transparent 1px);
-      background-size: 32px 32px;
-      mask-image: radial-gradient(circle at center, #000 30%, transparent 80%);
-      -webkit-mask-image: radial-gradient(circle at center, #000 30%, transparent 80%);
-      pointer-events: none;
-    }
-
-    .logo-stage {
-      position: relative;
-      width: clamp(190px, 28vw, 255px);
-      aspect-ratio: 1 / 1;
-      display: grid;
-      place-items: center;
-      margin-bottom: 12px;
-    }
-
-    .logo-stage::before {
-      content: "";
-      position: absolute;
-      inset: 14%;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(0, 229, 255, 0.28), rgba(124, 58, 237, 0.18) 48%, transparent 72%);
-      filter: blur(20px);
-    }
-
-    .aura-ring {
-      position: absolute;
-      inset: 4%;
-      border-radius: 50%;
-      border: 1px dashed rgba(0, 229, 255, 0.24);
-      animation: spinSlow 28s linear infinite;
-    }
-
-    .aura-ring.inner {
-      inset: 14%;
-      border: 1px solid rgba(124, 58, 237, 0.22);
-      border-top-color: rgba(236, 72, 153, 0.52);
-      border-bottom-color: rgba(0, 229, 255, 0.52);
-      animation: spinSlow 18s linear infinite reverse;
-    }
-
-    .hero-svg {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      filter: drop-shadow(0 0 22px rgba(79, 70, 229, 0.45));
-    }
-
-    .spark-core {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: corePulse 2.8s ease-in-out infinite;
-    }
-
-    .spark-glow {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: glowBreath 2.8s ease-in-out infinite;
-    }
-
-    @keyframes spinSlow {
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes corePulse {
-      0%, 100% { transform: scale(0.92) rotate(0deg); opacity: 0.92; }
-      50% { transform: scale(1.14) rotate(12deg); opacity: 1; }
-    }
-
-    @keyframes glowBreath {
-      0%, 100% { transform: scale(0.82); opacity: 0.42; }
-      50% { transform: scale(1.24); opacity: 0.88; }
-    }
-
-    .logo-caption {
-      position: relative;
-      z-index: 1;
-    }
-
-    .logo-wordmark {
-      font-family: var(--font-head);
-      font-size: 1.38rem;
-      font-weight: 700;
-      letter-spacing: 0.28em;
-      padding-left: 0.28em;
-      background: linear-gradient(90deg, #e0e7ff 0%, #00e5ff 55%, #a855f7 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      margin-bottom: 4px;
-    }
-
-    .logo-sub {
-      font-size: 0.82rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    /* Consistent stationary sections */
-    .section {
-      padding: clamp(54px, 6.5vw, 84px) 0;
-      border-top: 1px solid rgba(148, 163, 255, 0.1);
-    }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 18px;
-      margin-bottom: 34px;
-    }
-
-    .section-head-copy {
-      max-width: 620px;
-    }
-
-    .eyebrow {
-      font-family: var(--font-head);
-      font-size: 0.76rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      margin-bottom: 8px;
-    }
-
-    h2 {
-      font-family: var(--font-head);
-      font-size: clamp(1.65rem, 3.3vw, 2.3rem);
-      line-height: 1.18;
-      letter-spacing: -0.015em;
-      color: #f8fafc;
-      margin-bottom: 10px;
-    }
-
-    .section-desc {
-      color: var(--text-secondary);
-      font-size: 0.98rem;
-      max-width: 60ch;
-    }
-
-    /* Project Filter Controls */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .filter-btn {
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-secondary);
-      font-family: var(--font-head);
-      font-size: 0.8rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .filter-btn:hover,
-    .filter-btn.active {
-      color: #ffffff;
-      border-color: var(--border-strong);
-      background: rgba(0, 229, 255, 0.12);
-    }
-
-    /* Selected Work Grid */
-    .work-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .work-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .work-card:hover {
-      border-color: rgba(0, 229, 255, 0.36);
-      background: var(--surface-hover);
-    }
-
-    .work-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .work-cat {
-      font-family: var(--font-head);
-      font-size: 0.76rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #a5b4fc;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      background: rgba(52, 211, 153, 0.1);
-      border: 1px solid rgba(52, 211, 153, 0.32);
-      color: #6ee7b7;
-    }
-
-    .status-pill::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--emerald);
-    }
-
-    .work-card h3 {
-      font-family: var(--font-head);
-      font-size: 1.32rem;
-      color: #ffffff;
-      margin-bottom: 8px;
-    }
-
-    .work-summary {
-      color: var(--text-secondary);
-      font-size: 0.94rem;
-      margin-bottom: 14px;
-    }
-
-    .work-points {
-      list-style: none;
-      display: grid;
-      gap: 7px;
-      margin-bottom: 4px;
-    }
-
-    .work-points li {
-      position: relative;
-      padding-left: 16px;
-      font-size: 0.88rem;
-      color: #d6e0f5;
-    }
-
-    .work-points li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0.62em;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--cyan);
-    }
-
-    .work-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding-top: 16px;
-      border-top: 1px solid rgba(148, 163, 255, 0.12);
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .tag {
-      font-size: 0.74rem;
-      font-weight: 500;
-      color: #cbd5e1;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid rgba(148, 163, 255, 0.14);
-    }
-
-    .project-link {
-      font-family: var(--font-head);
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--cyan);
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .project-link:hover {
-      text-decoration: underline;
-    }
-
-    /* Engineering Milestones Timeline (100% static, super readable) */
-    .timeline {
-      position: relative;
-      display: grid;
-      gap: 18px;
-      padding-left: 28px;
-      max-width: 920px;
-    }
-
-    .timeline::before {
-      content: "";
-      position: absolute;
-      left: 8px;
-      top: 10px;
-      bottom: 10px;
-      width: 2px;
-      background: linear-gradient(180deg, var(--cyan), var(--indigo), var(--pink));
-      opacity: 0.55;
-    }
-
-    .milestone {
-      position: relative;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px 24px;
-    }
-
-    .milestone::before {
-      content: "";
-      position: absolute;
-      left: -25px;
-      top: 26px;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--bg);
-      border: 2.5px solid var(--cyan);
-      box-shadow: 0 0 10px rgba(0, 229, 255, 0.45);
-    }
-
-    .milestone-top {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 6px;
-    }
-
-    .milestone-step {
-      font-family: var(--font-head);
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--cyan);
-    }
-
-    .milestone-ref {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.78rem;
-      color: #a5b4fc;
-      background: rgba(79, 70, 229, 0.18);
-      border: 1px solid rgba(129, 140, 248, 0.28);
-      padding: 2px 9px;
-      border-radius: 6px;
-    }
-
-    .milestone h3 {
-      font-family: var(--font-head);
-      font-size: 1.16rem;
-      color: #ffffff;
-      margin-bottom: 6px;
-    }
-
-    .milestone p {
-      color: var(--text-secondary);
-      font-size: 0.93rem;
-      max-width: 72ch;
-    }
-
-    /* Capabilities Grid */
-    .cap-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .cap-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px 22px;
-      transition: border-color 0.2s ease;
-    }
-
-    .cap-card:hover {
-      border-color: rgba(0, 229, 255, 0.34);
-    }
-
-    .icon-box {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      margin-bottom: 16px;
-      background: rgba(0, 229, 255, 0.08);
-      border: 1px solid rgba(0, 229, 255, 0.24);
-      color: var(--cyan);
-    }
-
-    .cap-card h3 {
-      font-family: var(--font-head);
-      font-size: 1.08rem;
-      color: #ffffff;
-      margin-bottom: 8px;
-    }
-
-    .cap-card p {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-    }
-
-    /* Stationary Architecture Explorer (Replaces spinning buttons) */
-    .explorer {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: clamp(22px, 4vw, 34px);
-    }
-
-    .tab-row {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 28px;
-    }
-
-    .arch-tab {
-      padding: 13px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.025);
-      color: var(--text-secondary);
-      font-family: var(--font-head);
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-align: left;
-      cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .arch-tab span {
-      display: block;
-      font-family: var(--font-body);
-      font-size: 0.74rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      margin-top: 3px;
-    }
-
-    .arch-tab:hover,
-    .arch-tab.active {
-      color: #ffffff;
-      border-color: var(--border-strong);
-      background: rgba(0, 229, 255, 0.1);
-    }
-
-    .arch-tab.active span {
-      color: #9ae6f5;
-    }
-
-    .arch-panel {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 28px;
-      padding-top: 24px;
-      border-top: 1px solid rgba(148, 163, 255, 0.14);
-      align-items: start;
-      min-height: 170px;
-    }
-
-    .arch-panel h3 {
-      font-family: var(--font-head);
-      font-size: 1.4rem;
-      color: #ffffff;
-      margin-bottom: 10px;
-    }
-
-    .arch-panel p {
-      color: var(--text-secondary);
-      font-size: 0.96rem;
-      max-width: 54ch;
-    }
-
-    .spec-grid {
-      display: grid;
-      gap: 12px;
-    }
-
-    .spec-box {
-      padding: 14px 16px;
-      border-radius: 12px;
-      background: rgba(5, 8, 20, 0.65);
-      border: 1px solid rgba(148, 163, 255, 0.12);
-    }
-
-    .spec-label {
-      font-family: var(--font-head);
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      margin-bottom: 4px;
-    }
-
-    .spec-val {
-      font-size: 0.89rem;
-      color: #e2e8f0;
-    }
-
-    /* Delivery Standards Process */
-    .process-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .process-step {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-    }
-
-    .step-num {
-      font-family: var(--font-head);
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--cyan);
-      margin-bottom: 10px;
-      letter-spacing: 0.1em;
-    }
-
-    .process-step h3 {
-      font-family: var(--font-head);
-      font-size: 1.04rem;
-      color: #ffffff;
-      margin-bottom: 6px;
-    }
-
-    .process-step p {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-    }
-
-    /* Contact / Project Brief Composer */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.1fr;
-      gap: 28px;
-      background: linear-gradient(145deg, rgba(13, 20, 48, 0.94), rgba(8, 12, 30, 0.96));
-      border: 1px solid rgba(0, 229, 255, 0.24);
-      border-radius: var(--radius-lg);
-      padding: clamp(26px, 4.5vw, 44px);
-      align-items: start;
-    }
-
-    .contact-info h2 {
-      margin-bottom: 12px;
-    }
-
-    .contact-info p {
-      color: var(--text-secondary);
-      font-size: 0.96rem;
-      margin-bottom: 22px;
-      max-width: 46ch;
-    }
-
-    .contact-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .brief-box {
-      background: rgba(5, 8, 20, 0.72);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-    }
-
-    .brief-label {
-      display: block;
-      font-family: var(--font-head);
-      font-size: 0.78rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
-
-    .service-picks {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .pick-btn {
-      padding: 7px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.03);
-      color: var(--text-secondary);
-      font-size: 0.82rem;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    .pick-btn.active {
-      color: #ffffff;
-      border-color: var(--cyan);
-      background: rgba(0, 229, 255, 0.12);
-    }
-
-    .brief-input {
-      width: 100%;
-      min-height: 86px;
-      resize: vertical;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(11, 17, 39, 0.9);
-      color: var(--text);
-      font-family: var(--font-body);
-      font-size: 0.9rem;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-    }
-
-    .brief-input:focus {
-      outline: none;
-      border-color: var(--cyan);
-    }
-
-    .brief-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .copy-feedback {
-      font-size: 0.82rem;
-      color: var(--emerald);
-      min-height: 1.2em;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 34px 0 42px;
-      color: var(--text-muted);
-      font-size: 0.86rem;
-    }
-
-    .foot-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .foot-brand {
-      font-family: var(--font-head);
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      color: #e2e8f0;
-    }
-
-    /* Responsive */
-    @media (max-width: 960px) {
-      .hero {
-        grid-template-columns: 1fr;
-        text-align: left;
-      }
-      .logo-panel {
-        max-width: 440px;
-      }
-      .cap-grid,
-      .process-grid,
-      .tab-row {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .arch-panel,
-      .contact-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 820px) {
-      .nav-links,
-      .nav-cta {
-        display: none;
-      }
-      .menu-toggle {
-        display: inline-flex;
-      }
-      .work-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 560px) {
-      .proof-strip,
-      .cap-grid,
-      .process-grid,
-      .tab-row {
-        grid-template-columns: 1fr;
-      }
-      .logo-panel {
-        margin: 0 auto;
-        width: 100%;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIDVERS — Web Platforms, Android Apps, APIs & AI Systems</title>
+<meta name="description" content="Aidvers builds production Android apps, Cloudflare Workers APIs, multilingual web platforms, and AI-powered systems engineered for speed, clarity, and automated delivery.">
+<meta name="theme-color" content="#050814">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2300E5FF'/%3E%3Cstop offset='52%25' stop-color='%234F46E5'/%3E%3Cstop offset='100%25' stop-color='%23EC4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' rx='26' fill='%23050814'/%3E%3Cpath d='M60 16 L96 102 L82 102 L60 46 L38 102 L24 102 Z' fill='url(%23g)'/%3E%3Cellipse cx='60' cy='62' rx='46' ry='16' fill='none' stroke='%2300E5FF' stroke-width='3' transform='rotate(-22 60 62)'/%3E%3Cpath d='M60 54 L63 63 L72 66 L63 69 L60 78 L57 69 L48 66 L57 63 Z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+--bg: #050814;
+--bg-elevated: #0a1026;
+--surface: rgba(11, 17, 39, 0.92);
+--surface-hover: rgba(16, 24, 54, 0.96);
+--surface-solid: #0b1127;
+--border: rgba(148, 163, 255, 0.16);
+--border-strong: rgba(0, 229, 255, 0.44);
+--text: #f1f5f9;
+--text-secondary: #b8c4de;
+--text-muted: #8b99bb;
+--cyan: #00e5ff;
+--indigo: #4f46e5;
+--violet: #7c3aed;
+--pink: #ec4899;
+--emerald: #34d399;
+--amber: #fbbf24;
+--radius: 18px;
+--radius-lg: 24px;
+--font-head: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+--font-body: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+html {
+scroll-padding-top: 84px;
+}
+
+body {
+background:
+radial-gradient(ellipse 65% 45% at 15% 0%, rgba(79, 70, 229, 0.18), transparent 60%),
+radial-gradient(ellipse 55% 40% at 88% 12%, rgba(0, 229, 255, 0.11), transparent 58%),
+radial-gradient(ellipse 60% 45% at 50% 100%, rgba(124, 58, 237, 0.12), transparent 60%),
+var(--bg);
+color: var(--text);
+font-family: var(--font-body);
+line-height: 1.65;
+overflow-x: clip;
+min-height: 100vh;
+-webkit-font-smoothing: antialiased;
+}
+
+/* Calm stationary twinkling stars — zero movement distracting from text */
+#cosmos {
+position: fixed;
+inset: 0;
+width: 100%;
+height: 100%;
+z-index: 0;
+pointer-events: none;
+}
+
+.wrap {
+position: relative;
+z-index: 1;
+width: min(1180px, 92%);
+margin: 0 auto;
+}
+
+/* Docked, solid-frosted Header */
+.site-header {
+position: sticky;
+top: 0;
+z-index: 50;
+background: rgba(5, 8, 20, 0.9);
+backdrop-filter: blur(18px);
+-webkit-backdrop-filter: blur(18px);
+border-bottom: 1px solid var(--border);
+}
+
+.nav {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 20px;
+height: 70px;
+}
+
+.brand {
+display: inline-flex;
+align-items: center;
+gap: 10px;
+text-decoration: none;
+color: var(--text);
+font-family: var(--font-head);
+font-weight: 700;
+letter-spacing: 0.2em;
+font-size: 0.96rem;
+flex-shrink: 0;
+}
+
+.brand-mark {
+width: 34px;
+height: 34px;
+flex-shrink: 0;
+filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.35));
+}
+
+.brand-word {
+background: linear-gradient(90deg, #ffffff 0%, #c7d2fe 55%, #00e5ff 100%);
+-webkit-background-clip: text;
+background-clip: text;
+color: transparent;
+}
+
+.nav-links {
+display: flex;
+align-items: center;
+gap: 24px;
+list-style: none;
+}
+
+.nav-links a {
+color: var(--text-secondary);
+text-decoration: none;
+font-size: 0.9rem;
+font-weight: 500;
+transition: color 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+color: var(--cyan);
+}
+
+.nav-actions {
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.nav-cta {
+padding: 9px 18px;
+border-radius: 999px;
+border: 1px solid rgba(0, 229, 255, 0.42);
+background: rgba(0, 229, 255, 0.08);
+color: #ffffff;
+font-family: var(--font-head);
+font-size: 0.85rem;
+font-weight: 600;
+text-decoration: none;
+white-space: nowrap;
+transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-cta:hover {
+background: rgba(0, 229, 255, 0.16);
+border-color: var(--cyan);
+}
+
+.menu-toggle {
+display: none;
+width: 40px;
+height: 40px;
+border-radius: 10px;
+border: 1px solid var(--border);
+background: rgba(255, 255, 255, 0.04);
+color: var(--text);
+cursor: pointer;
+align-items: center;
+justify-content: center;
+}
+
+.mobile-menu {
+display: none;
+border-top: 1px solid var(--border);
+background: rgba(6, 10, 25, 0.98);
+padding: 14px 4%;
+}
+
+.mobile-menu.open {
+display: block;
+}
+
+.mobile-menu a {
+display: block;
+padding: 11px 8px;
+color: var(--text-secondary);
+text-decoration: none;
+font-size: 0.95rem;
+font-weight: 500;
+border-bottom: 1px solid rgba(148, 163, 255, 0.08);
+}
+
+.mobile-menu a:last-child {
+border-bottom: none;
+color: var(--cyan);
+font-weight: 600;
+}
+
+/* Executive Split Hero */
+.hero {
+padding: clamp(46px, 6.5vw, 80px) 0 clamp(42px, 5.5vw, 64px);
+display: grid;
+grid-template-columns: 1.25fr 0.88fr;
+gap: clamp(32px, 5vw, 64px);
+align-items: center;
+}
+
+.eyebrow-badge {
+display: inline-flex;
+align-items: center;
+gap: 9px;
+padding: 6px 14px;
+border-radius: 999px;
+border: 1px solid rgba(0, 229, 255, 0.28);
+background: rgba(0, 229, 255, 0.06);
+font-family: var(--font-head);
+font-size: 0.76rem;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: #c7f9ff;
+margin-bottom: 20px;
+}
+
+.status-dot {
+width: 7px;
+height: 7px;
+border-radius: 50%;
+background: var(--cyan);
+box-shadow: 0 0 10px var(--cyan);
+animation: dotPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+0%, 100% { opacity: 1; }
+50% { opacity: 0.45; }
+}
+
+h1 {
+font-family: var(--font-head);
+font-size: clamp(2.1rem, 4.6vw, 3.55rem);
+line-height: 1.09;
+font-weight: 700;
+letter-spacing: -0.02em;
+color: #f8fafc;
+margin-bottom: 18px;
+max-width: 16ch;
+}
+
+h1 .accent {
+background: linear-gradient(95deg, #00e5ff 0%, #818cf8 55%, #ec4899 100%);
+-webkit-background-clip: text;
+background-clip: text;
+color: transparent;
+}
+
+.hero-copy {
+font-size: clamp(1rem, 1.75vw, 1.1rem);
+color: var(--text-secondary);
+max-width: 56ch;
+margin-bottom: 28px;
+}
+
+.cta-row {
+display: flex;
+flex-wrap: wrap;
+gap: 12px;
+margin-bottom: 34px;
+}
+
+.btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+padding: 12px 24px;
+border-radius: 12px;
+font-family: var(--font-head);
+font-weight: 600;
+font-size: 0.94rem;
+text-decoration: none;
+border: 1px solid transparent;
+cursor: pointer;
+transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary {
+color: #050814;
+background: linear-gradient(120deg, #00e5ff 0%, #6366f1 100%);
+box-shadow: 0 8px 26px rgba(0, 229, 255, 0.22);
+}
+
+.btn-primary:hover {
+box-shadow: 0 10px 32px rgba(0, 229, 255, 0.34);
+}
+
+.btn-secondary {
+color: var(--text);
+background: var(--surface);
+border-color: var(--border);
+}
+
+.btn-secondary:hover {
+border-color: var(--border-strong);
+background: var(--surface-hover);
+}
+
+/* Stationary proof strip (verified counts) */
+.proof-strip {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 16px;
+padding-top: 22px;
+border-top: 1px solid var(--border);
+}
+
+.proof-item strong {
+display: block;
+font-family: var(--font-head);
+font-size: 1.32rem;
+color: #ffffff;
+line-height: 1.2;
+margin-bottom: 3px;
+}
+
+.proof-item span {
+display: block;
+font-size: 0.8rem;
+color: var(--text-muted);
+line-height: 1.35;
+}
+
+/* Stationary Logo Showcase Card — ONLY the SVG logo inside animates continuously */
+.logo-panel {
+position: relative;
+border-radius: var(--radius-lg);
+background: linear-gradient(160deg, rgba(13, 20, 46, 0.94), rgba(6, 10, 25, 0.97));
+border: 1px solid var(--border);
+padding: clamp(26px, 4vw, 38px) 24px 28px;
+display: flex;
+flex-direction: column;
+align-items: center;
+text-align: center;
+box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+overflow: hidden;
+}
+
+.logo-panel::before {
+content: "";
+position: absolute;
+inset: 0;
+background-image:
+linear-gradient(rgba(148, 163, 255, 0.05) 1px, transparent 1px),
+linear-gradient(90deg, rgba(148, 163, 255, 0.05) 1px, transparent 1px);
+background-size: 32px 32px;
+mask-image: radial-gradient(circle at center, #000 30%, transparent 80%);
+-webkit-mask-image: radial-gradient(circle at center, #000 30%, transparent 80%);
+pointer-events: none;
+}
+
+.logo-stage {
+position: relative;
+width: clamp(190px, 27vw, 250px);
+aspect-ratio: 1 / 1;
+display: grid;
+place-items: center;
+margin-bottom: 12px;
+}
+
+.logo-stage::before {
+content: "";
+position: absolute;
+inset: 14%;
+border-radius: 50%;
+background: radial-gradient(circle, rgba(0, 229, 255, 0.28), rgba(124, 58, 237, 0.18) 48%, transparent 72%);
+filter: blur(20px);
+}
+
+.aura-ring {
+position: absolute;
+inset: 4%;
+border-radius: 50%;
+border: 1px dashed rgba(0, 229, 255, 0.24);
+animation: spinSlow 28s linear infinite;
+}
+
+.aura-ring.inner {
+inset: 14%;
+border: 1px solid rgba(124, 58, 237, 0.22);
+border-top-color: rgba(236, 72, 153, 0.52);
+border-bottom-color: rgba(0, 229, 255, 0.52);
+animation: spinSlow 18s linear infinite reverse;
+}
+
+.hero-svg {
+position: relative;
+width: 100%;
+height: 100%;
+filter: drop-shadow(0 0 22px rgba(79, 70, 229, 0.45));
+}
+
+.spark-core {
+transform-box: fill-box;
+transform-origin: center;
+animation: corePulse 2.8s ease-in-out infinite;
+}
+
+.spark-glow {
+transform-box: fill-box;
+transform-origin: center;
+animation: glowBreath 2.8s ease-in-out infinite;
+}
+
+@keyframes spinSlow {
+to { transform: rotate(360deg); }
+}
+
+@keyframes corePulse {
+0%, 100% { transform: scale(0.92) rotate(0deg); opacity: 0.92; }
+50% { transform: scale(1.14) rotate(12deg); opacity: 1; }
+}
+
+@keyframes glowBreath {
+0%, 100% { transform: scale(0.82); opacity: 0.42; }
+50% { transform: scale(1.24); opacity: 0.88; }
+}
+
+.logo-caption {
+position: relative;
+z-index: 1;
+}
+
+.logo-wordmark {
+font-family: var(--font-head);
+font-size: 1.38rem;
+font-weight: 700;
+letter-spacing: 0.28em;
+padding-left: 0.28em;
+background: linear-gradient(90deg, #e0e7ff 0%, #00e5ff 55%, #a855f7 100%);
+-webkit-background-clip: text;
+background-clip: text;
+color: transparent;
+margin-bottom: 4px;
+}
+
+.logo-sub {
+font-size: 0.8rem;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: var(--text-muted);
+}
+
+/* Sections */
+.section {
+padding: clamp(52px, 6.2vw, 82px) 0;
+border-top: 1px solid rgba(148, 163, 255, 0.1);
+}
+
+.section-head {
+display: flex;
+justify-content: space-between;
+align-items: flex-end;
+flex-wrap: wrap;
+gap: 18px;
+margin-bottom: 28px;
+}
+
+.section-head-copy {
+max-width: 640px;
+}
+
+.eyebrow {
+font-family: var(--font-head);
+font-size: 0.76rem;
+font-weight: 600;
+letter-spacing: 0.18em;
+text-transform: uppercase;
+color: var(--cyan);
+margin-bottom: 8px;
+}
+
+h2 {
+font-family: var(--font-head);
+font-size: clamp(1.62rem, 3.2vw, 2.28rem);
+line-height: 1.18;
+letter-spacing: -0.015em;
+color: #f8fafc;
+margin-bottom: 10px;
+}
+
+.section-desc {
+color: var(--text-secondary);
+font-size: 0.96rem;
+max-width: 62ch;
+}
+
+/* Category Filter Controls */
+.filter-row {
+display: flex;
+align-items: center;
+justify-content: space-between;
+flex-wrap: wrap;
+gap: 12px;
+margin-bottom: 24px;
+}
+
+.filter-bar {
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+}
+
+.filter-btn {
+padding: 8px 14px;
+border-radius: 999px;
+border: 1px solid var(--border);
+background: var(--surface);
+color: var(--text-secondary);
+font-family: var(--font-head);
+font-size: 0.8rem;
+font-weight: 500;
+cursor: pointer;
+transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+color: #ffffff;
+border-color: var(--border-strong);
+background: rgba(0, 229, 255, 0.12);
+}
+
+.project-count {
+font-size: 0.84rem;
+color: var(--text-muted);
+font-family: var(--font-head);
+}
+
+/* Selected Work Case Study Grid */
+.work-grid {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 20px;
+}
+
+.work-card {
+background: var(--surface);
+border: 1px solid var(--border);
+border-radius: var(--radius);
+padding: 24px;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+gap: 18px;
+transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.work-card:hover {
+border-color: rgba(0, 229, 255, 0.36);
+background: var(--surface-hover);
+}
+
+.work-meta {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+flex-wrap: wrap;
+margin-bottom: 12px;
+}
+
+.meta-left {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+flex-wrap: wrap;
+}
+
+.work-cat {
+font-family: var(--font-head);
+font-size: 0.74rem;
+font-weight: 600;
+letter-spacing: 0.11em;
+text-transform: uppercase;
+color: #a5b4fc;
+}
+
+.work-period {
+font-size: 0.74rem;
+color: var(--text-muted);
+}
+
+.status-pill {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+padding: 4px 10px;
+border-radius: 999px;
+font-size: 0.72rem;
+font-weight: 600;
+background: rgba(52, 211, 153, 0.1);
+border: 1px solid rgba(52, 211, 153, 0.3);
+color: #6ee7b7;
+white-space: nowrap;
+}
+
+.status-pill::before {
+content: "";
+width: 6px;
+height: 6px;
+border-radius: 50%;
+background: var(--emerald);
+}
+
+.status-pill.proto {
+background: rgba(251, 191, 36, 0.1);
+border-color: rgba(251, 191, 36, 0.34);
+color: #fcd34d;
+}
+
+.status-pill.proto::before {
+background: var(--amber);
+}
+
+.work-card h3 {
+font-family: var(--font-head);
+font-size: 1.26rem;
+color: #ffffff;
+margin-bottom: 8px;
+}
+
+.work-summary {
+color: var(--text-secondary);
+font-size: 0.92rem;
+margin-bottom: 14px;
+}
+
+.work-points {
+list-style: none;
+display: grid;
+gap: 7px;
+margin-bottom: 4px;
+}
+
+.work-points li {
+position: relative;
+padding-left: 16px;
+font-size: 0.86rem;
+color: #d6e0f5;
+line-height: 1.5;
+}
+
+.work-points li::before {
+content: "";
+position: absolute;
+left: 0;
+top: 0.6em;
+width: 5.5px;
+height: 5.5px;
+border-radius: 50%;
+background: var(--cyan);
+}
+
+.work-footer {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+flex-wrap: wrap;
+padding-top: 15px;
+border-top: 1px solid rgba(148, 163, 255, 0.12);
+}
+
+.tags {
+display: flex;
+flex-wrap: wrap;
+gap: 6px;
+}
+
+.tag {
+font-size: 0.72rem;
+font-weight: 500;
+color: #cbd5e1;
+padding: 3.5px 9px;
+border-radius: 6px;
+background: rgba(255, 255, 255, 0.045);
+border: 1px solid rgba(148, 163, 255, 0.14);
+}
+
+.card-actions {
+display: inline-flex;
+align-items: center;
+gap: 12px;
+}
+
+.case-btn {
+padding: 6px 12px;
+border-radius: 8px;
+border: 1px solid rgba(0, 229, 255, 0.34);
+background: rgba(0, 229, 255, 0.08);
+color: #cffafe;
+font-family: var(--font-head);
+font-size: 0.78rem;
+font-weight: 600;
+cursor: pointer;
+white-space: nowrap;
+transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.case-btn:hover {
+background: rgba(0, 229, 255, 0.16);
+border-color: var(--cyan);
+}
+
+.project-link {
+font-family: var(--font-head);
+font-size: 0.8rem;
+font-weight: 600;
+color: var(--cyan);
+text-decoration: none;
+white-space: nowrap;
+}
+
+.project-link:hover {
+text-decoration: underline;
+}
+
+/* Engineering Milestones Timeline */
+.timeline {
+position: relative;
+display: grid;
+gap: 16px;
+padding-left: 28px;
+max-width: 960px;
+}
+
+.timeline::before {
+content: "";
+position: absolute;
+left: 8px;
+top: 10px;
+bottom: 10px;
+width: 2px;
+background: linear-gradient(180deg, var(--cyan), var(--indigo), var(--pink));
+opacity: 0.55;
+}
+
+.milestone {
+position: relative;
+background: var(--surface);
+border: 1px solid var(--border);
+border-radius: var(--radius);
+padding: 20px 24px;
+}
+
+.milestone::before {
+content: "";
+position: absolute;
+left: -25px;
+top: 24px;
+width: 12px;
+height: 12px;
+border-radius: 50%;
+background: var(--bg);
+border: 2.5px solid var(--cyan);
+box-shadow: 0 0 10px rgba(0, 229, 255, 0.45);
+}
+
+.milestone-top {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+flex-wrap: wrap;
+margin-bottom: 6px;
+}
+
+.milestone-step {
+font-family: var(--font-head);
+font-size: 0.76rem;
+font-weight: 600;
+letter-spacing: 0.13em;
+text-transform: uppercase;
+color: var(--cyan);
+}
+
+.milestone-ref {
+font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+font-size: 0.75rem;
+color: #c7d2fe;
+background: rgba(79, 70, 229, 0.18);
+border: 1px solid rgba(129, 140, 248, 0.28);
+padding: 2px 9px;
+border-radius: 6px;
+}
+
+.milestone h3 {
+font-family: var(--font-head);
+font-size: 1.12rem;
+color: #ffffff;
+margin-bottom: 6px;
+}
+
+.milestone p {
+color: var(--text-secondary);
+font-size: 0.91rem;
+max-width: 76ch;
+}
+
+/* Capabilities Grid */
+.cap-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 18px;
+}
+
+.cap-card {
+background: var(--surface);
+border: 1px solid var(--border);
+border-radius: var(--radius);
+padding: 24px 22px;
+}
+
+.icon-box {
+width: 44px;
+height: 44px;
+border-radius: 12px;
+display: grid;
+place-items: center;
+margin-bottom: 16px;
+background: rgba(0, 229, 255, 0.08);
+border: 1px solid rgba(0, 229, 255, 0.24);
+color: var(--cyan);
+}
+
+.cap-card h3 {
+font-family: var(--font-head);
+font-size: 1.08rem;
+color: #ffffff;
+margin-bottom: 8px;
+}
+
+.cap-card p {
+font-size: 0.89rem;
+color: var(--text-secondary);
+}
+
+/* Stationary Architecture Explorer */
+.explorer {
+background: var(--surface);
+border: 1px solid var(--border);
+border-radius: var(--radius-lg);
+padding: clamp(22px, 4vw, 34px);
+}
+
+.tab-row {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 10px;
+margin-bottom: 26px;
+}
+
+.arch-tab {
+padding: 13px 14px;
+border-radius: 12px;
+border: 1px solid var(--border);
+background: rgba(255, 255, 255, 0.025);
+color: var(--text-secondary);
+font-family: var(--font-head);
+font-size: 0.9rem;
+font-weight: 600;
+text-align: left;
+cursor: pointer;
+transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.arch-tab span {
+display: block;
+font-family: var(--font-body);
+font-size: 0.74rem;
+font-weight: 500;
+color: var(--text-muted);
+margin-top: 3px;
+}
+
+.arch-tab:hover,
+.arch-tab.active {
+color: #ffffff;
+border-color: var(--border-strong);
+background: rgba(0, 229, 255, 0.1);
+}
+
+.arch-tab.active span {
+color: #9ae6f5;
+}
+
+.arch-panel {
+display: grid;
+grid-template-columns: 1.15fr 1fr;
+gap: 28px;
+padding-top: 22px;
+border-top: 1px solid rgba(148, 163, 255, 0.14);
+align-items: start;
+min-height: 165px;
+}
+
+.arch-panel h3 {
+font-family: var(--font-head);
+font-size: 1.38rem;
+color: #ffffff;
+margin-bottom: 10px;
+}
+
+.arch-panel p {
+color: var(--text-secondary);
+font-size: 0.95rem;
+max-width: 54ch;
+}
+
+.spec-grid {
+display: grid;
+gap: 12px;
+}
+
+.spec-box {
+padding: 14px 16px;
+border-radius: 12px;
+background: rgba(5, 8, 20, 0.65);
+border: 1px solid rgba(148, 163, 255, 0.12);
+}
+
+.spec-label {
+font-family: var(--font-head);
+font-size: 0.72rem;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: var(--cyan);
+margin-bottom: 4px;
+}
+
+.spec-val {
+font-size: 0.88rem;
+color: #e2e8f0;
+}
+
+/* Delivery Process */
+.process-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 18px;
+}
+
+.process-step {
+background: var(--surface);
+border: 1px solid var(--border);
+border-radius: var(--radius);
+padding: 22px;
+}
+
+.step-num {
+font-family: var(--font-head);
+font-size: 0.82rem;
+font-weight: 700;
+color: var(--cyan);
+margin-bottom: 10px;
+letter-spacing: 0.1em;
+}
+
+.process-step h3 {
+font-family: var(--font-head);
+font-size: 1.04rem;
+color: #ffffff;
+margin-bottom: 6px;
+}
+
+.process-step p {
+font-size: 0.88rem;
+color: var(--text-secondary);
+}
+
+/* Contact / Project Brief Composer */
+.contact-grid {
+display: grid;
+grid-template-columns: 1fr 1.1fr;
+gap: 28px;
+background: linear-gradient(145deg, rgba(13, 20, 48, 0.94), rgba(8, 12, 30, 0.96));
+border: 1px solid rgba(0, 229, 255, 0.24);
+border-radius: var(--radius-lg);
+padding: clamp(26px, 4.5vw, 44px);
+align-items: start;
+}
+
+.contact-info h2 {
+margin-bottom: 12px;
+}
+
+.contact-info p {
+color: var(--text-secondary);
+font-size: 0.96rem;
+margin-bottom: 22px;
+max-width: 46ch;
+}
+
+.contact-actions {
+display: flex;
+flex-wrap: wrap;
+gap: 10px;
+}
+
+.brief-box {
+background: rgba(5, 8, 20, 0.72);
+border: 1px solid var(--border);
+border-radius: var(--radius);
+padding: 22px;
+}
+
+.brief-label {
+display: block;
+font-family: var(--font-head);
+font-size: 0.78rem;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+color: var(--text-muted);
+margin-bottom: 10px;
+}
+
+.service-picks {
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+margin-bottom: 16px;
+}
+
+.pick-btn {
+padding: 7px 12px;
+border-radius: 8px;
+border: 1px solid var(--border);
+background: rgba(255, 255, 255, 0.03);
+color: var(--text-secondary);
+font-size: 0.82rem;
+font-weight: 500;
+cursor: pointer;
+}
+
+.pick-btn.active {
+color: #ffffff;
+border-color: var(--cyan);
+background: rgba(0, 229, 255, 0.12);
+}
+
+.brief-input {
+width: 100%;
+min-height: 86px;
+resize: vertical;
+border-radius: 10px;
+border: 1px solid var(--border);
+background: rgba(11, 17, 39, 0.9);
+color: var(--text);
+font-family: var(--font-body);
+font-size: 0.9rem;
+padding: 12px 14px;
+margin-bottom: 14px;
+}
+
+.brief-input:focus {
+outline: none;
+border-color: var(--cyan);
+}
+
+.brief-btns {
+display: flex;
+flex-wrap: wrap;
+gap: 10px;
+align-items: center;
+}
+
+.copy-feedback {
+font-size: 0.82rem;
+color: var(--emerald);
+min-height: 1.2em;
+}
+
+/* Stationary Case Study Modal */
+.modal-backdrop {
+position: fixed;
+inset: 0;
+z-index: 100;
+background: rgba(2, 4, 12, 0.8);
+backdrop-filter: blur(8px);
+-webkit-backdrop-filter: blur(8px);
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 16px;
+}
+
+.modal-backdrop[hidden] {
+display: none;
+}
+
+.modal-dialog {
+width: min(720px, 100%);
+max-height: 88vh;
+overflow-y: auto;
+background: var(--surface-solid);
+border: 1px solid var(--border-strong);
+border-radius: var(--radius-lg);
+padding: clamp(22px, 4vw, 34px);
+box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+}
+
+.modal-top {
+display: flex;
+align-items: flex-start;
+justify-content: space-between;
+gap: 16px;
+margin-bottom: 14px;
+}
+
+.modal-close {
+width: 36px;
+height: 36px;
+border-radius: 10px;
+border: 1px solid var(--border);
+background: rgba(255, 255, 255, 0.04);
+color: var(--text);
+font-size: 1.2rem;
+line-height: 1;
+cursor: pointer;
+flex-shrink: 0;
+}
+
+.modal-close:hover {
+border-color: var(--cyan);
+color: var(--cyan);
+}
+
+.modal-title {
+font-family: var(--font-head);
+font-size: clamp(1.4rem, 3vw, 1.85rem);
+color: #ffffff;
+margin-bottom: 8px;
+}
+
+.modal-summary {
+color: var(--text-secondary);
+font-size: 0.96rem;
+margin-bottom: 20px;
+}
+
+.modal-cols {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 14px;
+margin-bottom: 20px;
+}
+
+.modal-box {
+padding: 15px 16px;
+border-radius: 12px;
+background: rgba(5, 8, 20, 0.72);
+border: 1px solid var(--border);
+}
+
+.modal-box h4 {
+font-family: var(--font-head);
+font-size: 0.74rem;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: var(--cyan);
+margin-bottom: 6px;
+}
+
+.modal-box p {
+font-size: 0.88rem;
+color: #dbe4f7;
+}
+
+.modal-h {
+font-family: var(--font-head);
+font-size: 0.8rem;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+color: var(--text-muted);
+margin-bottom: 10px;
+}
+
+.modal-actions {
+display: flex;
+flex-wrap: wrap;
+gap: 10px;
+margin-top: 22px;
+padding-top: 18px;
+border-top: 1px solid var(--border);
+}
+
+/* Footer */
+footer {
+border-top: 1px solid var(--border);
+padding: 34px 0 42px;
+color: var(--text-muted);
+font-size: 0.86rem;
+}
+
+.foot-row {
+display: flex;
+align-items: center;
+justify-content: space-between;
+flex-wrap: wrap;
+gap: 14px;
+}
+
+.foot-brand {
+font-family: var(--font-head);
+font-weight: 700;
+letter-spacing: 0.22em;
+color: #e2e8f0;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+.hero {
+grid-template-columns: 1fr;
+text-align: left;
+}
+.logo-panel {
+max-width: 440px;
+}
+.cap-grid,
+.process-grid,
+.tab-row {
+grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.arch-panel,
+.contact-grid {
+grid-template-columns: 1fr;
+}
+}
+
+@media (max-width: 820px) {
+.nav-links,
+.nav-cta {
+display: none;
+}
+.menu-toggle {
+display: inline-flex;
+}
+.work-grid,
+.modal-cols {
+grid-template-columns: 1fr;
+}
+}
+
+@media (max-width: 560px) {
+.proof-strip {
+grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cap-grid,
+.process-grid,
+.tab-row {
+grid-template-columns: 1fr;
+}
+.logo-panel {
+margin: 0 auto;
+width: 100%;
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+*, *::before, *::after {
+animation-duration: 0.01ms !important;
+animation-iteration-count: 1 !important;
+transition-duration: 0.01ms !important;
+}
+}
+</style>
 </head>
 <body>
-  <canvas id="cosmos" aria-hidden="true"></canvas>
-
-  <header class="site-header">
-    <div class="wrap nav">
-      <a href="#top" class="brand" aria-label="AIDVERS Home">
-        <svg class="brand-mark" viewBox="0 0 240 240" aria-hidden="true">
-          <defs>
-            <linearGradient id="navCyan" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#00E5FF"/>
-              <stop offset="55%" stop-color="#4F46E5"/>
-              <stop offset="100%" stop-color="#7C3AED"/>
-            </linearGradient>
-            <linearGradient id="navPink" x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#7C3AED"/>
-              <stop offset="100%" stop-color="#EC4899"/>
-            </linearGradient>
-          </defs>
-          <g transform="rotate(-24 120 120)">
-            <path d="M 28 120 A 92 34 0 0 1 212 120" fill="none" stroke="#4F46E5" stroke-width="5" stroke-linecap="round"/>
-          </g>
-          <g transform="rotate(24 120 120)">
-            <path d="M 28 120 A 92 34 0 0 1 212 120" fill="none" stroke="#00E5FF" stroke-width="5" stroke-linecap="round"/>
-          </g>
-          <polygon points="120,34 120,64 74,186 60,186" fill="url(#navCyan)"/>
-          <polygon points="120,64 120,86 91,186 74,186" fill="#4F46E5"/>
-          <polygon points="120,34 180,186 166,186 120,64" fill="url(#navCyan)"/>
-          <polygon points="120,64 166,186 149,186 120,86" fill="url(#navPink)"/>
-          <polygon points="100,154 116,167 95,172" fill="#00E5FF"/>
-          <polygon points="140,154 124,167 145,172" fill="#EC4899"/>
-          <path class="spark-core" d="M120 108 L124.5 123.5 L140 128 L124.5 132.5 L120 148 L115.5 132.5 L100 128 L115.5 123.5 Z" fill="#FFFFFF"/>
-          <g transform="rotate(-24 120 120)">
-            <path d="M 212 120 A 92 34 0 0 1 28 120" fill="none" stroke="#00E5FF" stroke-width="5" stroke-linecap="round"/>
-            <circle r="7" fill="#00E5FF">
-              <animateMotion dur="6.5s" repeatCount="indefinite" path="M 28 120 A 92 34 0 0 1 212 120 A 92 34 0 0 1 28 120 Z"/>
-            </circle>
-          </g>
-          <g transform="rotate(24 120 120)">
-            <path d="M 212 120 A 92 34 0 0 1 28 120" fill="none" stroke="#7C3AED" stroke-width="5" stroke-linecap="round"/>
-            <circle r="6" fill="#EC4899">
-              <animateMotion dur="8.5s" begin="-3s" repeatCount="indefinite" path="M 28 120 A 92 34 0 0 1 212 120 A 92 34 0 0 1 28 120 Z"/>
-            </circle>
-          </g>
-        </svg>
-        <span class="brand-word">AIDVERS</span>
-      </a>
-
-      <ul class="nav-links">
-        <li><a href="#work">Selected Work</a></li>
-        <li><a href="#milestones">Milestones</a></li>
-        <li><a href="#capabilities">Capabilities</a></li>
-        <li><a href="#ecosystem">Architecture</a></li>
-        <li><a href="#process">Process</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <a href="#contact" class="nav-cta">Start a Project</a>
-        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileMenu">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="3" y1="6" x2="21" y2="6"/>
-            <line x1="3" y1="12" x2="21" y2="12"/>
-            <line x1="3" y1="18" x2="21" y2="18"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile Navigation">
-      <a href="#work">Selected Work</a>
-      <a href="#milestones">Milestones</a>
-      <a href="#capabilities">Capabilities</a>
-      <a href="#ecosystem">Architecture</a>
-      <a href="#process">Process</a>
-      <a href="#contact">Start a Project</a>
-    </nav>
-  </header>
-
-  <main id="top" class="wrap">
-    <!-- Hero -->
-    <section class="hero" aria-label="Introduction">
-      <div>
-        <div class="eyebrow-badge">
-          <span class="status-dot"></span>
-          <span>Digital Engineering &bull; AI Solutions</span>
-        </div>
-
-        <h1>Software, APIs &amp; <span class="accent">AI Systems</span> Built for Production.</h1>
-        <p class="hero-copy">
-          Aidvers designs and ships focused web platforms, business applications, serverless edge APIs, and AI-accelerated workflows — engineered for clean readability, fast loading, and reliable automated deployment.
-        </p>
-
-        <div class="cta-row">
-          <a href="#work" class="btn btn-primary">View Selected Work</a>
-          <a href="#contact" class="btn btn-secondary">Discuss a Project</a>
-        </div>
-
-        <div class="proof-strip">
-          <div class="proof-item">
-            <strong>Edge-Native</strong>
-            <span>Hosted on Cloudflare Workers infrastructure</span>
-          </div>
-          <div class="proof-item">
-            <strong>AI-Accelerated</strong>
-            <span>Structured rapid prototyping to launch</span>
-          </div>
-          <div class="proof-item">
-            <strong>Automated Delivery</strong>
-            <span>Git-connected publishing with Wrangler</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Stationary showcase box housing the always-animated Aidvers SVG logo -->
-      <aside class="logo-panel" aria-label="Aidvers Animated Identity">
-        <div class="logo-stage" role="img" aria-label="Always-animated Aidvers logo with crystalline geometric A portal, orbiting rings, energy nodes, and pulsing AI spark core">
-          <div class="aura-ring" aria-hidden="true"></div>
-          <div class="aura-ring inner" aria-hidden="true"></div>
-
-          <svg class="hero-svg" viewBox="0 0 240 240" aria-hidden="true">
-            <defs>
-              <linearGradient id="facetCyanIndigo" x1="0%" y1="0%" x2="80%" y2="100%">
-                <stop offset="0%" stop-color="#00E5FF"/>
-                <stop offset="48%" stop-color="#3B82F6"/>
-                <stop offset="100%" stop-color="#4F46E5"/>
-              </linearGradient>
-              <linearGradient id="facetIndigoViolet" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#4338CA"/>
-                <stop offset="60%" stop-color="#7C3AED"/>
-                <stop offset="100%" stop-color="#A855F7"/>
-              </linearGradient>
-              <linearGradient id="facetPinkViolet" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#EC4899"/>
-                <stop offset="55%" stop-color="#7C3AED"/>
-                <stop offset="100%" stop-color="#4F46E5"/>
-              </linearGradient>
-              <linearGradient id="ringGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#4F46E5"/>
-                <stop offset="50%" stop-color="#00E5FF"/>
-                <stop offset="100%" stop-color="#38BDF8"/>
-              </linearGradient>
-              <linearGradient id="ringGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#00E5FF"/>
-                <stop offset="55%" stop-color="#7C3AED"/>
-                <stop offset="100%" stop-color="#EC4899"/>
-              </linearGradient>
-              <linearGradient id="shimmerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="rgba(255,255,255,0)"/>
-                <stop offset="50%" stop-color="rgba(255,255,255,0.62)"/>
-                <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
-              </linearGradient>
-              <radialGradient id="coreAura" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
-                <stop offset="35%" stop-color="#00E5FF" stop-opacity="0.72"/>
-                <stop offset="100%" stop-color="#4F46E5" stop-opacity="0"/>
-              </radialGradient>
-              <filter id="nodeGlow" x="-120%" y="-120%" width="340%" height="340%">
-                <feGaussianBlur stdDeviation="4" result="blur"/>
-                <feMerge>
-                  <feMergeNode in="blur"/>
-                  <feMergeNode in="SourceGraphic"/>
-                </feMerge>
-              </filter>
-              <clipPath id="aClip">
-                <polygon points="120,34 180,186 149,186 120,86 91,186 60,186"/>
-              </clipPath>
-            </defs>
-
-            <g transform="rotate(-24 120 120)">
-              <path d="M 28 120 A 92 34 0 0 1 212 120" fill="none" stroke="url(#ringGrad1)" stroke-width="3.4" stroke-linecap="round" opacity="0.75"/>
-            </g>
-            <g transform="rotate(24 120 120)">
-              <path d="M 28 120 A 92 34 0 0 1 212 120" fill="none" stroke="url(#ringGrad2)" stroke-width="3.4" stroke-linecap="round" opacity="0.75"/>
-            </g>
-
-            <g>
-              <polygon points="120,34 120,64 74,186 60,186" fill="url(#facetCyanIndigo)" stroke="rgba(0,229,255,0.45)" stroke-width="0.9"/>
-              <polygon points="120,64 120,86 91,186 74,186" fill="url(#facetIndigoViolet)" stroke="rgba(167,139,250,0.4)" stroke-width="0.9"/>
-              <polygon points="120,34 180,186 166,186 120,64" fill="url(#facetCyanIndigo)" stroke="rgba(0,229,255,0.45)" stroke-width="0.9"/>
-              <polygon points="120,64 166,186 149,186 120,86" fill="url(#facetPinkViolet)" stroke="rgba(236,72,153,0.42)" stroke-width="0.9"/>
-              <polygon points="100,154 116,167 95,172" fill="#00E5FF" opacity="0.95"/>
-              <polygon points="140,154 124,167 145,172" fill="#EC4899" opacity="0.95"/>
-              <polygon points="120,34 132,64 120,72 108,64" fill="#E0F2FE" opacity="0.82"/>
-
-              <g clip-path="url(#aClip)">
-                <rect x="-120" y="0" width="90" height="240" fill="url(#shimmerGrad)" transform="skewX(-18)">
-                  <animate attributeName="x" from="-120" to="320" dur="4.6s" repeatCount="indefinite"/>
-                </rect>
-              </g>
-            </g>
-
-            <circle class="spark-glow" cx="120" cy="128" r="24" fill="url(#coreAura)"/>
-            <path class="spark-core" d="M120 107 L124.5 123.5 L141 128 L124.5 132.5 L120 149 L115.5 132.5 L99 128 L115.5 123.5 Z" fill="#FFFFFF" filter="url(#nodeGlow)"/>
-
-            <g transform="rotate(-24 120 120)">
-              <path d="M 212 120 A 92 34 0 0 1 28 120" fill="none" stroke="url(#ringGrad1)" stroke-width="4" stroke-linecap="round"/>
-              <g filter="url(#nodeGlow)">
-                <circle r="6.5" fill="#00E5FF">
-                  <animateMotion dur="7s" repeatCount="indefinite" path="M 28 120 A 92 34 0 0 1 212 120 A 92 34 0 0 1 28 120 Z"/>
-                </circle>
-                <circle r="2.6" fill="#FFFFFF">
-                  <animateMotion dur="7s" repeatCount="indefinite" path="M 28 120 A 92 34 0 0 1 212 120 A 92 34 0 0 1 28 120 Z"/>
-                </circle>
-              </g>
-              <g filter="url(#nodeGlow)">
-                <circle r="4.6" fill="#6366F1">
-                  <animateMotion dur="7s" begin="-3.5s" repeatCount="indefinite" path="M 28 120 A 92 34 0 0 1 212 120 A 92 34 0 0 1 28 120 Z"/>
-                </circle>
-              </g>
-            </g>
-
-            <g transform="rotate(24 120 120)">
-              <path d="M 212 120 A 92 34 0 0 1 28 120" fill="none" stroke="url(#ringGrad2)" stroke-width="4" stroke-linecap="round"/>
-              <g filter="url(#nodeGlow)">
-                <circle r="6" fill="#EC4899">
-                  <animateMotion dur="9.2s" begin="-1.6s" repeatCount="indefinite" path="M 28 120 A 92 34 0 0 1 212 120 A 92 34 0 0 1 28 120 Z"/>
-                </circle>
-                <circle r="2.3" fill="#FFFFFF">
-                  <animateMotion dur="9.2s" begin="-1.6s" repeatCount="indefinite" path="M 28 120 A 92 34 0 0 1 212 120 A 92 34 0 0 1 28 120 Z"/>
-                </circle>
-              </g>
-            </g>
-          </svg>
-        </div>
-        <div class="logo-caption">
-          <div class="logo-wordmark">AIDVERS</div>
-          <div class="logo-sub">Your Digital Universe</div>
-        </div>
-      </aside>
-    </section>
-
-    <!-- Selected Systems & Work -->
-    <section id="work" class="section">
-      <div class="section-head">
-        <div class="section-head-copy">
-          <div class="eyebrow">Selected Work</div>
-          <h2>Deployed Systems &amp; Builds</h2>
-          <p class="section-desc">Real applications, edge services, and engineering workflows built and published through the Aidvers stack.</p>
-        </div>
-        <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter projects by category"></div>
-      </div>
-
-      <div class="work-grid" id="workGrid"></div>
-    </section>
-
-    <!-- Engineering Milestones -->
-    <section id="milestones" class="section">
-      <div class="section-head">
-        <div class="section-head-copy">
-          <div class="eyebrow">Engineering Milestones</div>
-          <h2>From First API to Automated Platform</h2>
-          <p class="section-desc">Each project marks a concrete technical milestone — proving end-to-end execution from backend architecture to global edge deployment.</p>
-        </div>
-      </div>
-
-      <div class="timeline">
-        <article class="milestone">
-          <div class="milestone-top">
-            <span class="milestone-step">Milestone 01 &bull; Backend Service</span>
-            <span class="milestone-ref">simplehrm-api</span>
-          </div>
-          <h3>Edge API &amp; Backend Engineering</h3>
-          <p>Built and deployed a dedicated workforce management API service on Cloudflare Workers — establishing lightweight serverless architecture for structured business operations and integrations.</p>
-        </article>
-
-        <article class="milestone">
-          <div class="milestone-top">
-            <span class="milestone-step">Milestone 02 &bull; Production Application</span>
-            <span class="milestone-ref">salestracker</span>
-          </div>
-          <h3>Operational Web Application Delivery</h3>
-          <p>Expanded from standalone API services into a deployed sales tracking application hosted on Cloudflare Workers, focused on practical daily workflow usability and low-latency access.</p>
-        </article>
-
-        <article class="milestone">
-          <div class="milestone-top">
-            <span class="milestone-step">Milestone 03 &bull; AI-Augmented Engineering</span>
-            <span class="milestone-ref">AI-Assisted Workflow</span>
-          </div>
-          <h3>Accelerating Build-to-Ship Cycles with AI</h3>
-          <p>Integrated modern AI engineering tools into architecture planning, UI development, debugging, and iterative refactoring — turning complex ideas into clean, readable codebases faster.</p>
-        </article>
-
-        <article class="milestone">
-          <div class="milestone-top">
-            <span class="milestone-step">Milestone 04 &bull; Brand &amp; CI/CD Launch</span>
-            <span class="milestone-ref">aidvers.com</span>
-          </div>
-          <h3>Flagship Platform &amp; Automated Edge Publishing</h3>
-          <p>Launched aidvers.com with custom domain routing, Wrangler static-asset deployment, an inline animated vector SVG identity, and an automated Termux-to-GitHub-to-Cloudflare delivery pipeline.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- Core Capabilities -->
-    <section id="capabilities" class="section">
-      <div class="section-head">
-        <div class="section-head-copy">
-          <div class="eyebrow">Capabilities</div>
-          <h2>What Aidvers Builds</h2>
-          <p class="section-desc">Clear, maintainable engineering across the full path from concept and interface to API and cloud release.</p>
-        </div>
-      </div>
-
-      <div class="cap-grid">
-        <article class="cap-card">
-          <div class="icon-box" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="9"/>
-              <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
-            </svg>
-          </div>
-          <h3>Web Platforms</h3>
-          <p>Fast, mobile-first business websites, product showcases, and custom brand identities with crisp readability.</p>
-        </article>
-
-        <article class="cap-card">
-          <div class="icon-box" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="4" y="4" width="7" height="7" rx="1.6"/>
-              <rect x="13" y="4" width="7" height="7" rx="1.6"/>
-              <rect x="4" y="13" width="7" height="7" rx="1.6"/>
-              <rect x="13" y="13" width="7" height="7" rx="1.6"/>
-            </svg>
-          </div>
-          <h3>Business Applications</h3>
-          <p>Focused internal trackers, dashboards, and operational web apps built around practical everyday workflows.</p>
-        </article>
-
-        <article class="cap-card">
-          <div class="icon-box" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="16 18 22 12 16 6"/>
-              <polyline points="8 6 2 12 8 18"/>
-            </svg>
-          </div>
-          <h3>APIs &amp; Edge Backends</h3>
-          <p>Lightweight Cloudflare Workers services and structured backend endpoints built for responsive client integration.</p>
-        </article>
-
-        <article class="cap-card">
-          <div class="icon-box" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3z"/>
-            </svg>
-          </div>
-          <h3>AI &amp; Automation</h3>
-          <p>AI-assisted tool development, workflow streamlining, and automated Git-to-cloud publishing setups.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- Stationary Architecture Explorer -->
-    <section id="ecosystem" class="section">
-      <div class="section-head">
-        <div class="section-head-copy">
-          <div class="eyebrow">Architecture Overview</div>
-          <h2>Inside the Aidvers Stack</h2>
-          <p class="section-desc">Select a layer below to review what it solves, typical deliverables, and the engineering standard behind it.</p>
-        </div>
-      </div>
-
-      <div class="explorer">
-        <div class="tab-row" role="tablist" aria-label="Aidvers Stack Layers">
-          <button class="arch-tab active" data-layer="websites" type="button" role="tab" aria-selected="true">
-            Websites
-            <span>Client-facing platforms</span>
-          </button>
-          <button class="arch-tab" data-layer="apps" type="button" role="tab" aria-selected="false">
-            Applications
-            <span>Workflows &amp; trackers</span>
-          </button>
-          <button class="arch-tab" data-layer="apis" type="button" role="tab" aria-selected="false">
-            APIs &amp; Backends
-            <span>Edge Worker services</span>
-          </button>
-          <button class="arch-tab" data-layer="ai" type="button" role="tab" aria-selected="false">
-            AI &amp; Automation
-            <span>Tools &amp; CI/CD flows</span>
-          </button>
-        </div>
-
-        <div class="arch-panel" role="tabpanel">
-          <div>
-            <h3 id="archTitle">Websites</h3>
-            <p id="archDesc"></p>
-          </div>
-          <div class="spec-grid">
-            <div class="spec-box">
-              <div class="spec-label">Typical Deliverables</div>
-              <div class="spec-val" id="archDeliverables"></div>
-            </div>
-            <div class="spec-box">
-              <div class="spec-label">Engineering Standard</div>
-              <div class="spec-val" id="archStandard"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Delivery Process -->
-    <section id="process" class="section">
-      <div class="section-head">
-        <div class="section-head-copy">
-          <div class="eyebrow">How We Work</div>
-          <h2>Consistent Delivery Standard</h2>
-          <p class="section-desc">A straightforward four-step workflow designed to keep clients informed and releases predictable.</p>
-        </div>
-      </div>
-
-      <div class="process-grid">
-        <article class="process-step">
-          <div class="step-num">01 / SCOPE</div>
-          <h3>Clarify the Goal</h3>
-          <p>Define core user workflows, data requirements, and technical scope before writing production code.</p>
-        </article>
-        <article class="process-step">
-          <div class="step-num">02 / BUILD</div>
-          <h3>AI-Accelerated Engineering</h3>
-          <p>Build clean frontends and APIs quickly with structured iteration and version control from day one.</p>
-        </article>
-        <article class="process-step">
-          <div class="step-num">03 / REVIEW</div>
-          <h3>Readability &amp; Device QA</h3>
-          <p>Test mobile responsiveness, visual contrast, performance, and motion restraint before publishing.</p>
-        </article>
-        <article class="process-step">
-          <div class="step-num">04 / SHIP</div>
-          <h3>Automated Edge Release</h3>
-          <p>Deploy through Git-connected Cloudflare infrastructure so future updates ship cleanly and reliably.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- Contact / Project Brief Composer -->
-    <section id="contact" class="section">
-      <div class="contact-grid">
-        <div class="contact-info">
-          <div class="eyebrow">Work With Aidvers</div>
-          <h2>Have a Build in Mind?</h2>
-          <p>Whether you need a sharp client-facing website, a focused business tracker, an edge API service, or an AI-powered workflow, put together a quick brief and reach out.</p>
-          <div class="contact-actions">
-            <button class="btn btn-secondary" id="copyDomainBtn" type="button">Copy aidvers.com</button>
-            <a class="btn btn-secondary" id="githubLink" href="#" target="_blank" rel="noopener noreferrer" hidden>View GitHub</a>
-          </div>
-          <div class="copy-feedback" id="domainFeedback" aria-live="polite" style="margin-top: 10px;"></div>
-        </div>
-
-        <div class="brief-box">
-          <span class="brief-label">Quick Project Brief</span>
-          <div class="service-picks" id="servicePicks">
-            <button class="pick-btn active" data-service="Website / Brand Platform" type="button">Website</button>
-            <button class="pick-btn" data-service="Business Web App / Tracker" type="button">Web App</button>
-            <button class="pick-btn" data-service="API / Edge Backend" type="button">API Service</button>
-            <button class="pick-btn" data-service="AI Tool / Automation" type="button">AI &amp; Automation</button>
-          </div>
-          <textarea class="brief-input" id="briefNotes" placeholder="Briefly describe what you want to build (goal, key features, or target timeline)..."></textarea>
-          <div class="brief-btns">
-            <button class="btn btn-primary" id="copyBriefBtn" type="button">Copy Project Brief</button>
-            <a class="btn btn-secondary" id="emailBriefBtn" href="#" hidden>Send via Email</a>
-          </div>
-          <div class="copy-feedback" id="briefFeedback" aria-live="polite" style="margin-top: 8px;"></div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap foot-row">
-      <div>
-        <span class="foot-brand">AIDVERS</span>
-        <span style="margin-left: 12px;">Websites &bull; Applications &bull; APIs &bull; AI Solutions</span>
-      </div>
-      <div>&copy; <span id="year">2026</span> aidvers.com</div>
-    </div>
-  </footer>
-
-  <script>
-    /* =====================================================================
-       EASY STUDIO CONFIGURATION — Edit only this block to add new projects
-       or enable your Email / GitHub contact buttons.
-       ===================================================================== */
-    const CONFIG = {
-      domain: 'aidvers.com',
-      contactEmail: '', // e.g. 'hello@aidvers.com' (uncomment/add to show "Send via Email")
-      githubUrl: ''     // e.g. 'https://github.com/donyjoseph1990' (add to show "View GitHub")
-    };
-
-    const PROJECTS = [
-      {
-        title: 'SalesTracker',
-        category: 'Business Application',
-        status: 'Edge Deployed',
-        summary: 'A web-based sales tracking application deployed on Cloudflare Workers, built for clear day-to-day operational visibility.',
-        highlights: [
-          'Production hosting on global Cloudflare edge infrastructure',
-          'Streamlined workflow interface tailored for practical tracking'
-        ],
-        stack: ['Cloudflare Workers', 'Web App', 'Edge Hosting'],
-        liveUrl: '' // Add live URL if public, e.g. 'https://...'
-      },
-      {
-        title: 'SimpleHRM API',
-        category: 'Backend & API',
-        status: 'API Service',
-        summary: 'Lightweight human-resource management API service deployed on serverless edge infrastructure for structured workforce data operations.',
-        highlights: [
-          'Dedicated Worker API backend separated from frontend apps',
-          'Modular service structure ready for web and mobile clients'
-        ],
-        stack: ['Cloudflare Workers', 'API Service', 'Serverless'],
-        liveUrl: ''
-      },
-      {
-        title: 'Aidvers.com Platform',
-        category: 'Web & Brand System',
-        status: 'Live',
-        summary: 'Flagship Aidvers website combining a custom always-animated SVG identity with a calm, client-readable interface and automated edge publishing.',
-        highlights: [
-          'Zero-dependency single-file build for fast mobile loading',
-          'Automated GitHub to Cloudflare Workers deploys via Wrangler'
-        ],
-        stack: ['HTML5 / CSS3', 'Animated SVG', 'Wrangler', 'GitHub CI/CD'],
-        liveUrl: 'https://aidvers.com'
-      },
-      {
-        title: 'AI-Assisted Build Pipeline',
-        category: 'AI & Automation',
-        status: 'Active Workflow',
-        summary: 'An end-to-end engineering workflow uniting AI development assistance, Git version control, and mobile-ready Termux deployment scripts.',
-        highlights: [
-          'Rapid concept-to-code prototyping, refactoring, and UI polish',
-          'Low-friction publishing directly from CLI to custom domain'
-        ],
-        stack: ['AI Workflows', 'Git', 'Termux CLI', 'Automation'],
-        liveUrl: ''
-      }
-    ];
-
-    const LAYERS = {
-      websites: {
-        title: 'Websites',
-        desc: 'High-clarity, client-facing web platforms engineered to explain your work within seconds — pairing visual character with steady, comfortable reading on phone and desktop.',
-        deliverables: 'Brand sites, service portfolios, launch pages, animated inline SVG logos',
-        standard: 'High contrast, mobile-first layout, stationary readable copy, fast edge delivery'
-      },
-      apps: {
-        title: 'Applications',
-        desc: 'Purpose-built browser applications and trackers that simplify daily operations, data monitoring, and team routines without bloated interfaces.',
-        deliverables: 'Operational trackers, dashboards, utility tools, responsive web workspaces',
-        standard: 'Clean UI hierarchy, predictable states, modular code ready to extend'
-      },
-      apis: {
-        title: 'APIs & Backends',
-        desc: 'Serverless edge services designed to keep application logic clean, decoupled, and responsive across clients without managing heavy traditional servers.',
-        deliverables: 'Cloudflare Workers APIs, integration layers, structured data endpoints',
-        standard: 'Clear separation of concerns, lightweight footprint, reliable edge hosting'
-      },
-      ai: {
-        title: 'AI & Automation',
-        desc: 'Smart development workflows and practical automation scripts that compress manual release work and accelerate moving new digital products to production.',
-        deliverables: 'AI-powered utilities, prompt-to-code pipelines, automated Git deploy scripts',
-        standard: 'Human-reviewed output, version-controlled releases, zero black-box lock-in'
-      }
-    };
-
-    /* Year */
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    /* Optional external contact buttons */
-    const githubLink = document.getElementById('githubLink');
-    if (CONFIG.githubUrl) {
-      githubLink.href = CONFIG.githubUrl;
-      githubLink.hidden = false;
-    }
-
-    /* Mobile navigation */
-    const menuToggle = document.getElementById('menuToggle');
-    const mobileMenu = document.getElementById('mobileMenu');
-    menuToggle.addEventListener('click', () => {
-      const open = mobileMenu.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(open));
-    });
-    mobileMenu.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-
-    /* Safe helper to create DOM nodes */
-    function el(tag, className, text) {
-      const node = document.createElement(tag);
-      if (className) node.className = className;
-      if (text !== undefined) node.textContent = text;
-      return node;
-    }
-
-    /* Render Projects + Category Filters */
-    const categories = ['All', ...Array.from(new Set(PROJECTS.map((p) => p.category)))];
-    const filterBar = document.getElementById('filterBar');
-    const workGrid = document.getElementById('workGrid');
-    let activeCategory = 'All';
-
-    function renderFilters() {
-      filterBar.innerHTML = '';
-      categories.forEach((cat) => {
-        const btn = el('button', 'filter-btn' + (cat === activeCategory ? ' active' : ''), cat);
-        btn.type = 'button';
-        btn.setAttribute('role', 'tab');
-        btn.setAttribute('aria-selected', String(cat === activeCategory));
-        btn.addEventListener('click', () => {
-          activeCategory = cat;
-          renderFilters();
-          renderProjects();
-        });
-        filterBar.appendChild(btn);
-      });
-    }
-
-    function renderProjects() {
-      workGrid.innerHTML = '';
-      const list = activeCategory === 'All'
-        ? PROJECTS
-        : PROJECTS.filter((p) => p.category === activeCategory);
-
-      list.forEach((proj) => {
-        const card = el('article', 'work-card');
-        const body = el('div');
-
-        const meta = el('div', 'work-meta');
-        meta.appendChild(el('span', 'work-cat', proj.category));
-        meta.appendChild(el('span', 'status-pill', proj.status));
-        body.appendChild(meta);
-
-        body.appendChild(el('h3', '', proj.title));
-        body.appendChild(el('p', 'work-summary', proj.summary));
-
-        if (proj.highlights && proj.highlights.length) {
-          const ul = el('ul', 'work-points');
-          proj.highlights.forEach((pt) => ul.appendChild(el('li', '', pt)));
-          body.appendChild(ul);
-        }
-
-        const footer = el('div', 'work-footer');
-        const tagWrap = el('div', 'tags');
-        proj.stack.forEach((s) => tagWrap.appendChild(el('span', 'tag', s)));
-        footer.appendChild(tagWrap);
-
-        if (proj.liveUrl) {
-          const link = el('a', 'project-link', 'Visit live ↗');
-          link.href = proj.liveUrl;
-          link.target = '_blank';
-          link.rel = 'noopener noreferrer';
-          footer.appendChild(link);
-        }
-
-        card.appendChild(body);
-        card.appendChild(footer);
-        workGrid.appendChild(card);
-      });
-    }
-
-    renderFilters();
-    renderProjects();
-
-    /* Stationary Architecture Tabs */
-    const archTitle = document.getElementById('archTitle');
-    const archDesc = document.getElementById('archDesc');
-    const archDeliverables = document.getElementById('archDeliverables');
-    const archStandard = document.getElementById('archStandard');
-
-    function setLayer(key) {
-      const data = LAYERS[key];
-      if (!data) return;
-      archTitle.textContent = data.title;
-      archDesc.textContent = data.desc;
-      archDeliverables.textContent = data.deliverables;
-      archStandard.textContent = data.standard;
-      document.querySelectorAll('.arch-tab').forEach((tab) => {
-        const active = tab.dataset.layer === key;
-        tab.classList.toggle('active', active);
-        tab.setAttribute('aria-selected', String(active));
-      });
-    }
-
-    document.querySelectorAll('.arch-tab').forEach((tab) => {
-      tab.addEventListener('click', () => setLayer(tab.dataset.layer));
-    });
-    setLayer('websites');
-
-    /* Clipboard utility */
-    async function copyText(text) {
-      try {
-        await navigator.clipboard.writeText(text);
-        return true;
-      } catch {
-        const temp = document.createElement('textarea');
-        temp.value = text;
-        document.body.appendChild(temp);
-        temp.select();
-        const ok = document.execCommand('copy');
-        temp.remove();
-        return ok;
-      }
-    }
-
-    /* Copy domain */
-    const domainFeedback = document.getElementById('domainFeedback');
-    document.getElementById('copyDomainBtn').addEventListener('click', async () => {
-      await copyText('https://' + CONFIG.domain);
-      domainFeedback.textContent = 'Copied https://' + CONFIG.domain;
-      setTimeout(() => { domainFeedback.textContent = ''; }, 2400);
-    });
-
-    /* Project Brief Composer */
-    let selectedService = 'Website / Brand Platform';
-    const briefNotes = document.getElementById('briefNotes');
-    const briefFeedback = document.getElementById('briefFeedback');
-    const emailBriefBtn = document.getElementById('emailBriefBtn');
-
-    function buildBriefText() {
-      const notes = briefNotes.value.trim() || 'Looking to discuss scope, timeline, and build approach.';
-      return `Project Inquiry for ${CONFIG.domain}\nService: ${selectedService}\nDetails: ${notes}`;
-    }
-
-    function updateMailLink() {
-      if (!CONFIG.contactEmail) {
-        emailBriefBtn.hidden = true;
-        return;
-      }
-      const subject = encodeURIComponent(`Aidvers Project Inquiry — ${selectedService}`);
-      const body = encodeURIComponent(buildBriefText());
-      emailBriefBtn.href = `mailto:${CONFIG.contactEmail}?subject=${subject}&body=${body}`;
-      emailBriefBtn.hidden = false;
-    }
-
-    document.querySelectorAll('.pick-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        selectedService = btn.dataset.service;
-        document.querySelectorAll('.pick-btn').forEach((b) => b.classList.toggle('active', b === btn));
-        updateMailLink();
-      });
-    });
-
-    briefNotes.addEventListener('input', updateMailLink);
-    updateMailLink();
-
-    document.getElementById('copyBriefBtn').addEventListener('click', async () => {
-      await copyText(buildBriefText());
-      briefFeedback.textContent = 'Project brief copied — ready to share.';
-      setTimeout(() => { briefFeedback.textContent = ''; }, 2600);
-    });
-
-    /* Calm deep-space twinkling stars (stationary positions — zero distraction while reading) */
-    const canvas = document.getElementById('cosmos');
-    const ctx = canvas.getContext('2d');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let w = 0, h = 0, stars = [];
-
-    function initStars() {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
-      const count = Math.min(72, Math.max(28, Math.floor((w * h) / 22000)));
-      stars = Array.from({ length: count }, () => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        r: Math.random() * 1.25 + 0.35,
-        phase: Math.random() * Math.PI * 2,
-        speed: 0.004 + Math.random() * 0.008,
-        base: 0.14 + Math.random() * 0.22,
-        rgb: Math.random() > 0.38 ? '186, 230, 253' : '196, 181, 253'
-      }));
-    }
-
-    function renderStars(t) {
-      ctx.clearRect(0, 0, w, h);
-      for (let i = 0; i < stars.length; i++) {
-        const s = stars[i];
-        const alpha = reducedMotion
-          ? s.base
-          : s.base + Math.sin(t * s.speed * 0.15 + s.phase) * 0.09;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${s.rgb}, ${Math.max(0.06, alpha).toFixed(3)})`;
-        ctx.fill();
-      }
-      if (!reducedMotion) requestAnimationFrame(renderStars);
-    }
-
-    window.addEventListener('resize', initStars);
-    initStars();
-    requestAnimationFrame(renderStars);
-  </script>
-</body>
-</html>
-
+<canvas id="cosmos" aria-hidden="true"></canvas>
+
+<header class="site-header">
+<div class="wrap nav">
+<a href="#top" class="brand" aria-label="AIDVERS Home">
+<svg class="brand-mark" viewBox="0 0 240 240" aria-hidden="true">
+<defs>
+<linearGradient id="navCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#00E5FF"/>
+<stop offset="55%" stop-color="#4F46E5"/>
+<stop offset="100%" stop-color="#7C3AED"/>
+</linearGradient>
+<linearGradient id="navPink" x1="0%" y1="100%" x2="100%" y2="0%">
+<stop offset="0%" stop-color="#7C3AED"/>
+<stop offset="100%" stop-color="#EC4899"/>
+</linearGradient>
+</defs>
+<g transform="rotate(-24 120 120)">
+<path d="M 28 120 A 92 34 0 0 1 212 120" fill="none" stroke="#4F46E5" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g transform="rotate(24 120 120)">
+<path d="M 28 120 A 92 34 0 0 1 212 120" fill="none" stroke="#00E5FF" stroke-width="5" stroke-linecap="round"/>
+</g>
+<polygon points="120,34 120,64 74,186 60,186" fill="url(#navCyan)"/>
+<polygon points="120,64 120,86 91,186 74,186" fill="#4F46E5"/>
+<polygon points="120,34 180,186 166,186 120,64" fill="url(#navCyan)"/>
+<polygon points="120,64 166,186 149,186 120,86" fill="url(#navPink)"/>
+<polygon points="100,154 116,167 95,172" fill="#00E5FF"/>
+<polygon points="140,154 124,167 145,172" fill="#EC4899"/>
+<path class="spark-core" d="M120 108 L124.5 123.5 L140 128 L124.5 132.5 L120 148 L115.5 132.5 L100 128 L115.5 123.5 Z" fill="#FFFFFF"/>
+<g transform="rotate(-24 120 120)">
+<path d="M 212 120 A 92 34 0 0 1 28 120" fill="none" stroke="#00E5FF" stroke-width="5" stroke-linecap="round"/>
+<circle r="7" fill="#00E5FF">
+<animateMotion dur="6.5s" repeatCount="indefinite" path="M 28 120 A 92 34 0 0 1 212 120 A 92 34 0 0 1 28 120 Z"/>
+</circle>
+</g>
+<g transform="rotate(24 120 120)">
+<path d="M 212 120 A 92 34 0 0 1 28 120" fill="none" stroke="#7C3AED" stroke-width="5" stroke-linecap="round"/>
+<circle r="6" fill="#EC4899">
+<animateMotion dur="8.5s" begin="-3s" repeatCount="indefinite" path="M 28 120 A 92 34 0 0 1 212 120 A 92 34 0 0 1 28 120 Z"/>
+</circle>
+</g>
+</svg>
+<span class="brand-word">AIDVERS</span>
+</a>
+
+<ul class="nav-links">
+<li><a href="#work">Case Studies</a></li>
+<li><a href="#milestones">Milestones</a></li>
+<li><a href="#capabilities">Capabilities</a></li>
+<li><a href="#ecosystem">Architecture</a></li>
+<li><a href="#process">Process</a></li>
+</ul>
+
+<div class="nav-actions">
+<a href="#contact" class="nav-cta">Start a Project</a>
+<button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileMenu">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+<line x1="3" y1="6" x2="21" y2="6"/>
+<line x1="3" y1="12" x2="21" y2="12"/>
+<line x1="3" y1="18" x2="21" y2="18"/>
+</svg>
+</button>
+</div>
+</div>
+
+<nav class="mobile-menu" id="mobileMenu" aria-label="Mobile Navigation">
+<a href="#work">Case Studies</a>
+<a href="#milestones">Milestones</a>
+<a href="#capabilities">Capabilities</a>
+<a href="#ecosystem">Architecture</a>
+<a href="#process">Process</a>
+<a href="#contact">Start a Project</a>
+</nav>
+</header>
+
+<main id="top" class="wrap">
+<!-- Hero -->
+<section class="hero" aria-label="Introduction">
+<div>
+<div class="eyebrow-badge">
+<span class="status-dot"></span>
+<span>Digital Engineering • Android • Edge AI</span>
+</div>
+
+<h1>Apps, APIs & <span class="accent">AI Systems</span> Built for Real Use.</h1>
+<p class="hero-copy">
+Aidvers designs and ships native Android applications, Cloudflare Workers APIs, multilingual publishing platforms, and AI-powered tools — moving from idea to automated cloud release with disciplined readability and clean architecture.
+</p>
+
+<div class="cta-row">
+<a href="#work" class="btn btn-primary">Explore Case Studies</a>
+<a href="#contact" class="btn btn-secondary">Discuss a Project</a>
+</div>
+
+<div class="proof-strip">
+<div class="proof-item">
+<strong id="statProjects">13</strong>
+<span>Documented builds & prototypes</span>
+</div>
+<div class="proof-item">
+<strong id="statMilestones">7</strong>
+<span>Dec 2026 delivery milestones</span>
+</div>
+<div class="proof-item">
+<strong>4 Stacks</strong>
+<span>Android, Workers, AI & Web</span>
+</div>
+<div class="proof-item">
+<strong>3 Clouds</strong>
+<span>D1, Supabase & Firebase</span>
+</div>
+</div>
+</div>
+
+<!-- Stationary showcase box housing the always-animated Aidvers SVG logo -->
+<aside class="logo-panel" aria-label="Aidvers Animated Identity">
+<div class="logo-stage" role="img" aria-label="Always-animated Aidvers logo with crystalline geometric A portal, orbiting rings, energy nodes, and pulsing AI spark core">
+<div class="aura-ring" aria-hidden="true"></div>
+<div class="aura-ring inner" aria-hidden="true"></div>
+
+<svg class="hero-svg" viewBox="0 0 240 240" aria-hidden="true">
+<defs>
+<linearGradient id="facetCyanIndigo" x1="0%" y1="0%" x2="80%" y2="100%">
+<stop offset="0%" stop-color="#00E5FF"/>
+<stop offset="48%" stop-color="#3B82F6"/>
+<stop offset="100%" stop-color="#4F46E5"/>
+</linearGradient>
+<linearGradient id="facetIndigoViolet" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#4338CA"/>
+<stop offset="60%" stop-color="#7C3AED"/>
+<stop offset="100%" stop-color="#A855F7"/>
+</linearGradient>
+<linearGradient id="facetPinkViolet" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#EC4899"/>
+<stop offset="55%" stop-color="#7C3AED"/>
+<stop offset="100%" stop-color="#4F46E5"/>
+</linearGradient>
+<linearGradient id="ringGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+<stop offset="0%" stop-color="#4F46E5"/>
+<stop offset="50%" stop-color="#00E5FF"/>
+<stop offset="100%" stop-color="#38BDF8"/>
+</linearGradient>
+<linearGradient id="ringGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+<stop offset="0%" stop-color="#00E5FF"/>
+<stop offset="55%" stop-color="#7C3AED"/>
+<stop offset="100%" stop-color="#EC4899"/>
+</linearGradient>
+<linearGradient id="shimmerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+<stop offset="0%" stop-color="rgba(255,255,255,0)"/>
+<stop offset="50%" stop-color="rgba(255,255,255,0.62)"/>
+<stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+</linearGradient>
+<radialGradient id="coreAura" cx="50%" cy="50%" r="50%">
+<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+<stop offset="35%" stop-color="#00E5FF" stop-opacity="0.72"/>
+<stop offset="100%" stop-color="#4F46E5" stop-opacity="0"/>
+</radialGradient>
+<filter id="nodeGlow" x="-120%" y="-120%" width="340%" height="340%">
+<feGaussianBlur stdDeviation="4" result="blur"/>
+<feMerge>
+<feMergeNode in="blur"/>
+<feMergeNode in="SourceGraphic"/>
+</feMerge>
+</filter>
+<clipPath id="aClip">
+<polygon points="120,34 180,186 149,186 120,86 91,186 60,186"/>
+</clipPath>
+</defs>
+
+<g transform="rotate(-24 120 120)">
+<path d="M 28 120 A 92 34 0 0 1 212 120" fill="none" stroke="url(#ringGrad1)" stroke-width="3.4" stroke-linecap="round" opacity="0.75"/>
+</g>
+<g transform="rotate(24 120 120)">
+<path d="M 28 120 A 92 34 0 0 1 212 120" fill="none" stroke="url(#ringGrad2)" stroke-width="3.4" stroke-linecap="round" opacity="0.75"/>
+</g>
+
+<g>
+<polygon points="120,34 120,64 74,186 60,186" fill="url(#facetCyanIndigo)" stroke="rgba(0,229,255,0.45)" stroke-width="0.9"/>
+<polygon points="120,64 120,86 91,186 74,186" fill="url(#facetIndigoViolet)" stroke="rgba(167,139,250,0.4)" stroke-width="0.9"/>
+<polygon points="120,34 180,186 166,186 120,64" fill="url(#facetCyanIndigo)" stroke="rgba(0,229,255,0.45)" stroke-width="0.9"/>
+<polygon points="120,64 166,186 149,186 120,86" fill="url(#facetPinkViolet)" stroke="rgba(236,72,153,0.42)" stroke-width="0.9"/>
+<polygon points="100,154 116,167 95,172" fill="#00E5FF" opacity="0.95"/>
+<polygon points="140,154 124,167 145,172" fill="#EC4899" opacity="0.95"/>
+<polygon points="120,34 132,64 120,72 108,64" fill="#E0F2FE" opacity="0.82"/>
+
+<g clip-path="url(#aClip)">
+<rect x="-120" y="0" width="90" height="240" fill="url(#shimmerGrad)" transform="skewX(-18)">
+<animate attributeName="x" from="-120" to="320" dur="4.6s" repeatCount="indefinite"/>
+</rect>
+</g>
+</g>
+
+<circle class="spark-glow" cx="120" cy="128" r="24" fill="url(#coreAura)"/>
+<path class="spark-core" d="M120 107 L124.5 123.5 L141 128 L124.5 132.5 L120 149 L115.5 132.5 L99 128 L115.5 123.5 Z" fill="#FFFFFF" filter="url(#nodeGlow)"/>
+
+<g transform="rotate(-24 120 120)">
+<path d="M 212 120 A 92 34 0 0 1 28 120" fill="none" stroke="url(#ringGrad1)" stroke-width="4" stroke-linecap="round"/>
+<g filter="url(#nodeGlow)">
+<circle r="6.5" fill="#00E5FF">
+<animateMotion dur="7s" repeatCount="indefinite" path="M 28 120 A 92 34 0 0 1 212 120 A 92 34 0 0 1 28 120 Z"/>
+</circle>
+<circle r="2.6" fill="#FFFFFF">
+<animateMotion dur="7s" repeatCount="indefinite" path="M 28 120 A 92 34 0 0 1 212 120 A 92 34 0 0 1 28 120 Z"/>
+</circle>
+</g>
+<g filter="url(#nodeGlow)">
+<circle r="4.6" fill="#6366F1">
+<animateMotion dur="7s" begin="-3.5s" repeatCount="indefinite" path="M 28 120 A 92 34 0 0 1 212 120 A 92 34 0 0 1 28 120 Z"/>
+</circle>
+</g>
+</g>
+
+<g transform="rotate(24 120 120)">
+<path d="M 212 120 A 92 34 0 0 1 28 120" fill="none" stroke="url(#ringGrad2)" stroke-width="4" stroke-linecap="round"/>
+<g filter="url(#nodeGlow)">
+<circle r="6" fill="#EC4899">
+<animateMotion dur="9.2s" begin="-1.6s" repeatCount="indefinite" path="M 28 120 A 92 34 0 0 1 212 120 A 92 34 0 0 1 28 120 Z"/>
+</circle>
+<circle r="2.3" fill="#FFFFFF">
+<animateMotion dur="9.2s" begin="-1.6s" repeatCount="indefinite" path="M 28 120 A 92 34 0 0 1 212 120 A 92 34 0 0 1 28 120 Z"/>
+</circle>
+</g>
+</g>
+</svg>
+</div>
+<div class="logo-caption">
+<div class="logo-wordmark">AIDVERS</div>
+<div class="logo-sub">Your Digital Universe</div>
+</div>
+</aside>
+</section>
+
+<!-- Selected Case Studies -->
+<section id="work" class="section">
+<div class="section-head">
+<div class="section-head-copy">
+<div class="eyebrow">Selected Work & Case Studies</div>
+<h2>Shipped Systems, Apps & Prototypes</h2>
+<p class="section-desc">Explore verified software products built with AI-assisted engineering — click any card for the full technical case study covering problem, architecture, and deliverables.</p>
+</div>
+</div>
+
+<div class="filter-row">
+<div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter case studies by category"></div>
+<div class="project-count" id="projectCount"></div>
+</div>
+
+<div class="work-grid" id="workGrid"></div>
+</section>
+
+<!-- Engineering Milestones -->
+<section id="milestones" class="section">
+<div class="section-head">
+<div class="section-head-copy">
+<div class="eyebrow">Engineering Timeline</div>
+<h2>From First AI Prototype to Full Ecosystem</h2>
+<p class="section-desc">Documented build milestones across native Android, serverless edge backends, real-time AI streaming, and automated mobile-to-cloud CI/CD.</p>
+</div>
+</div>
+
+<div class="timeline" id="milestonesList"></div>
+</section>
+
+<!-- Core Capabilities -->
+<section id="capabilities" class="section">
+<div class="section-head">
+<div class="section-head-copy">
+<div class="eyebrow">Capabilities</div>
+<h2>What Aidvers Builds</h2>
+<p class="section-desc">Practical, maintainable engineering covering product UI, native Android apps, serverless edge APIs, and automated AI workflows.</p>
+</div>
+</div>
+
+<div class="cap-grid">
+<article class="cap-card">
+<div class="icon-box" aria-hidden="true">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<rect x="6" y="2" width="12" height="20" rx="2.2"/>
+<line x1="12" y1="18" x2="12.01" y2="18"/>
+</svg>
+</div>
+<h3>Native Android Apps</h3>
+<p>Kotlin, Jetpack Compose, and Material 3 apps targeting Android 16 (API 36) with local storage, notifications, and OTA updaters.</p>
+</article>
+
+<article class="cap-card">
+<div class="icon-box" aria-hidden="true">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<polyline points="16 18 22 12 16 6"/>
+<polyline points="8 6 2 12 8 18"/>
+</svg>
+</div>
+<h3>Edge APIs & Data</h3>
+<p>Cloudflare Workers backends paired with D1 SQLite, Supabase Row Level Security, or Firebase Firestore for reliable cloud sync.</p>
+</article>
+
+<article class="cap-card">
+<div class="icon-box" aria-hidden="true">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3z"/>
+</svg>
+</div>
+<h3>AI & Automation</h3>
+<p>Gemini Live voice streaming, vision/tool calling, ML Kit on-device OCR, structured JSON market scanners, and Telegram webhooks.</p>
+</article>
+
+<article class="cap-card">
+<div class="icon-box" aria-hidden="true">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="12" r="9"/>
+<path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+</svg>
+</div>
+<h3>Web & 3D Prototypes</h3>
+<p>Fast edge-hosted websites, multilingual publishing portals, animated SVG identities, and interactive Three.js browser experiences.</p>
+</article>
+</div>
+</section>
+
+<!-- Stationary Architecture Explorer -->
+<section id="ecosystem" class="section">
+<div class="section-head">
+<div class="section-head-copy">
+<div class="eyebrow">Architecture Overview</div>
+<h2>Inside the Aidvers Stack</h2>
+<p class="section-desc">Select a layer below to inspect how Aidvers projects are structured, tested, and shipped across platforms.</p>
+</div>
+</div>
+
+<div class="explorer">
+<div class="tab-row" role="tablist" aria-label="Aidvers Stack Layers">
+<button class="arch-tab active" data-layer="mobile" type="button" role="tab" aria-selected="true">
+Mobile Apps
+<span>Kotlin & Compose (API 36)</span>
+</button>
+<button class="arch-tab" data-layer="edge" type="button" role="tab" aria-selected="false">
+Edge & Cloud
+<span>Workers, D1 & Supabase</span>
+</button>
+<button class="arch-tab" data-layer="ai" type="button" role="tab" aria-selected="false">
+AI Pipelines
+<span>Live Audio, OCR & Bots</span>
+</button>
+<button class="arch-tab" data-layer="web" type="button" role="tab" aria-selected="false">
+Web & CI/CD
+<span>Wrangler & GitHub Actions</span>
+</button>
+</div>
+
+<div class="arch-panel" role="tabpanel">
+<div>
+<h3 id="archTitle">Mobile Apps</h3>
+<p id="archDesc"></p>
+</div>
+<div class="spec-grid">
+<div class="spec-box">
+<div class="spec-label">Representative Builds</div>
+<div class="spec-val" id="archDeliverables"></div>
+</div>
+<div class="spec-box">
+<div class="spec-label">Engineering Standard</div>
+<div class="spec-val" id="archStandard"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Delivery Process -->
+<section id="process" class="section">
+<div class="section-head">
+<div class="section-head-copy">
+<div class="eyebrow">How We Work</div>
+<h2>Consistent Delivery Standard</h2>
+<p class="section-desc">Every build — from small prototype to multi-role business platform — follows a predictable four-step shipping loop.</p>
+</div>
+</div>
+
+<div class="process-grid">
+<article class="process-step">
+<div class="step-num">01 / SCOPE</div>
+<h3>Define the Workflow</h3>
+<p>Map user roles, offline needs, data schemas, and security boundaries before writing production code.</p>
+</article>
+<article class="process-step">
+<div class="step-num">02 / BUILD</div>
+<h3>AI-Accelerated Engineering</h3>
+<p>Develop modular Kotlin, JS, or Worker services rapidly with version control and human code review at each phase.</p>
+</article>
+<article class="process-step">
+<div cl
