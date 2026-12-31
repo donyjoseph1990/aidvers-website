@@ -1,14 +1,1362 @@
 <!DOCTYPE html>
-
-<html>
+<html lang="en">
 <head>
-  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
-  <title>Hello, World!</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIDVERS — Your Digital Universe</title>
+  <meta name="description" content="Aidvers is your digital universe of Websites, Applications, AI Tools, and Digital Solutions. Explore the AI-Multiverse at aidvers.com.">
+  <meta name="theme-color" content="#050714">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2300E5FF'/%3E%3Cstop offset='50%25' stop-color='%234F46E5'/%3E%3Cstop offset='100%25' stop-color='%23EC4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' rx='26' fill='%23050714'/%3E%3Cpath d='M60 16 L96 102 L82 102 L60 46 L38 102 L24 102 Z' fill='url(%23g)'/%3E%3Cellipse cx='60' cy='62' rx='46' ry='16' fill='none' stroke='%2300E5FF' stroke-width='3' transform='rotate(-22 60 62)'/%3E%3Cpath d='M60 54 L63 63 L72 66 L63 69 L60 78 L57 69 L48 66 L57 63 Z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050714;
+      --card: rgba(13, 19, 43, 0.62);
+      --border: rgba(148, 163, 255, 0.16);
+      --text: #eef2ff;
+      --muted: #9aa7c7;
+      --cyan: #00e5ff;
+      --indigo: #4f46e5;
+      --violet: #7c3aed;
+      --pink: #ec4899;
+      --radius: 22px;
+      --font-head: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 20% 0%, rgba(79, 70, 229, 0.22), transparent 42%),
+        radial-gradient(circle at 85% 18%, rgba(0, 229, 255, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(236, 72, 153, 0.12), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: clip;
+      min-height: 100vh;
+    }
+
+    #cosmos {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .nebula {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.28;
+      z-index: 0;
+      pointer-events: none;
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+    .nebula-1 {
+      width: 420px;
+      height: 420px;
+      background: #4f46e5;
+      top: -120px;
+      left: -100px;
+    }
+    .nebula-2 {
+      width: 360px;
+      height: 360px;
+      background: #00e5ff;
+      top: 22%;
+      right: -120px;
+      opacity: 0.18;
+      animation-duration: 22s;
+      animation-delay: -5s;
+    }
+    .nebula-3 {
+      width: 380px;
+      height: 380px;
+      background: #ec4899;
+      bottom: -140px;
+      left: 25%;
+      opacity: 0.14;
+      animation-duration: 25s;
+      animation-delay: -9s;
+    }
+
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(45px, -30px) scale(1.12); }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: min(1140px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 14px;
+      z-index: 20;
+      padding-top: 14px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 18px;
+      background: rgba(8, 12, 30, 0.72);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 999px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-family: var(--font-head);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      font-size: 0.98rem;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.45));
+    }
+
+    .brand-word {
+      background: linear-gradient(90deg, #ffffff 0%, #c7d2fe 45%, #00e5ff 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: wordShimmer 6s linear infinite;
+    }
+
+    @keyframes wordShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+    }
+
+    .nav-cta {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 229, 255, 0.4);
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.14), rgba(124, 58, 237, 0.22));
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 22px rgba(0, 229, 255, 0.35);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: clamp(54px, 8vw, 96px) 0 42px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 229, 255, 0.28);
+      background: rgba(0, 229, 255, 0.06);
+      font-family: var(--font-head);
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #c7f9ff;
+      margin-bottom: 24px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+      animation: dotPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.45); }
+    }
+
+    /* Always-Animated Hero Logo Stage */
+    .logo-stage {
+      position: relative;
+      width: clamp(190px, 34vw, 275px);
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+      margin-bottom: 10px;
+      animation: logoFloat 5.5s ease-in-out infinite;
+    }
+
+    .logo-stage::before {
+      content: "";
+      position: absolute;
+      inset: 14%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 229, 255, 0.34), rgba(124, 58, 237, 0.22) 45%, transparent 72%);
+      filter: blur(22px);
+      animation: auraPulse 4s ease-in-out infinite;
+    }
+
+    .aura-ring {
+      position: absolute;
+      inset: 4%;
+      border-radius: 50%;
+      border: 1px dashed rgba(0, 229, 255, 0.24);
+      animation: spinSlow 26s linear infinite;
+    }
+
+    .aura-ring.inner {
+      inset: 14%;
+      border: 1px solid rgba(124, 58, 237, 0.22);
+      border-top-color: rgba(236, 72, 153, 0.58);
+      border-bottom-color: rgba(0, 229, 255, 0.58);
+      animation: spinSlow 16s linear infinite reverse;
+    }
+
+    .hero-svg {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 0 26px rgba(79, 70, 229, 0.52));
+      transition: transform 0.35s ease;
+    }
+
+    .logo-stage:hover .hero-svg {
+      transform: scale(1.06);
+    }
+
+    .spark-core {
+      transform-origin: 120px 128px;
+      animation: corePulse 2.8s ease-in-out infinite;
+    }
+
+    .spark-glow {
+      transform-origin: 120px 128px;
+      animation: glowBreath 2.8s ease-in-out infinite;
+    }
+
+    .ring-glow {
+      animation: ringGlow 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes auraPulse {
+      0%, 100% { transform: scale(0.92); opacity: 0.75; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes corePulse {
+      0%, 100% { transform: scale(0.92) rotate(0deg); opacity: 0.92; }
+      50% { transform: scale(1.16) rotate(12deg); opacity: 1; }
+    }
+
+    @keyframes glowBreath {
+      0%, 100% { transform: scale(0.8); opacity: 0.4; }
+      50% { transform: scale(1.3); opacity: 0.95; }
+    }
+
+    @keyframes ringGlow {
+      0% { opacity: 0.75; }
+      100% { opacity: 1; }
+    }
+
+    .hero-brand {
+      font-family: var(--font-head);
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      padding-left: 0.28em;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #e0e7ff 0%, #00e5ff 40%, #a855f7 75%, #e0e7ff 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: wordShimmer 7s linear infinite;
+    }
+
+    h1 {
+      font-family: var(--font-head);
+      font-size: clamp(1.9rem, 5.2vw, 3.6rem);
+      line-height: 1.1;
+      font-weight: 700;
+      max-width: 780px;
+      margin-bottom: 18px;
+      color: #f8fafc;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2.2vw, 1.16rem);
+      color: var(--muted);
+      max-width: 620px;
+      margin-bottom: 30px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-family: var(--font-head);
+      font-weight: 600;
+      font-size: 0.96rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn-primary {
+      color: #050714;
+      background: linear-gradient(120deg, #00e5ff 0%, #6366f1 55%, #ec4899 100%);
+      background-size: 180% auto;
+      box-shadow: 0 10px 30px rgba(0, 229, 255, 0.28);
+      animation: wordShimmer 6s ease infinite;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(0, 229, 255, 0.42);
+    }
+
+    .btn-ghost {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(0, 229, 255, 0.55);
+      transform: translateY(-2px);
+    }
+
+    /* Infinite Ticker */
+    .ticker {
+      position: relative;
+      overflow: hidden;
+      margin: 46px 0 26px;
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: rgba(8, 12, 30, 0.45);
+      mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      gap: 42px;
+      animation: tickerMove 26s linear infinite;
+      font-family: var(--font-head);
+      font-size: 0.92rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #c7d2fe;
+    }
+
+    .ticker-track span {
+      display: inline-flex;
+      align-items: center;
+      gap: 42px;
+    }
+
+    .ticker-track i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+      display: inline-block;
+    }
+
+    @keyframes tickerMove {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Sections */
+    section {
+      padding: clamp(58px, 8vw, 96px) 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 44px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-head);
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-family: var(--font-head);
+      font-size: clamp(1.7rem, 4vw, 2.55rem);
+      line-height: 1.18;
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Solutions Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      position: relative;
+      padding: 28px 24px;
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 0%), rgba(0, 229, 255, 0.14), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0, 229, 255, 0.42);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.36);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .icon-box {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.14), rgba(124, 58, 237, 0.25));
+      border: 1px solid rgba(0, 229, 255, 0.28);
+      color: var(--cyan);
+    }
+
+    .card h3 {
+      font-family: var(--font-head);
+      font-size: 1.24rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 16px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      color: #cbd5e1;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Interactive AI-Multiverse Explorer */
+    .multiverse-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .orbit-scene {
+      position: relative;
+      width: min(390px, 86vw);
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      display: grid;
+      place-items: center;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(148, 163, 255, 0.2);
+    }
+
+    .orbit-ring.r1 {
+      width: 58%;
+      height: 58%;
+      border-style: dashed;
+      animation: spinSlow 24s linear infinite;
+    }
+
+    .orbit-ring.r2 {
+      width: 92%;
+      height: 92%;
+      animation: spinSlow 34s linear infinite reverse;
+    }
+
+    .orbit-core {
+      position: relative;
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 35% 30%, rgba(0, 229, 255, 0.3), rgba(79, 70, 229, 0.45) 55%, rgba(5, 7, 20, 0.96) 100%);
+      border: 1px solid rgba(0, 229, 255, 0.5);
+      box-shadow: 0 0 40px rgba(0, 229, 255, 0.28), inset 0 0 22px rgba(124, 58, 237, 0.5);
+      font-family: var(--font-head);
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .orbit-spinner {
+      position: absolute;
+      inset: 0;
+      animation: spinSlow 28s linear infinite;
+    }
+
+    .orbit-node {
+      position: absolute;
+      width: 82px;
+      height: 82px;
+      margin: -41px 0 0 -41px;
+      border-radius: 50%;
+      border: 1px solid rgba(148, 163, 255, 0.34);
+      background: rgba(11, 16, 40, 0.88);
+      backdrop-filter: blur(10px);
+      color: var(--text);
+      font-family: var(--font-head);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      animation: counterSpin 28s linear infinite;
+    }
+
+    .orbit-node.active,
+    .orbit-node:hover {
+      border-color: var(--cyan);
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.22), rgba(124, 58, 237, 0.35));
+      box-shadow: 0 0 24px rgba(0, 229, 255, 0.45);
+    }
+
+    .n1 { top: 4%; left: 50%; }
+    .n2 { top: 50%; left: 96%; }
+    .n3 { top: 96%; left: 50%; }
+    .n4 { top: 50%; left: 4%; }
+
+    @keyframes counterSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(-360deg); }
+    }
+
+    .orbit-panel {
+      padding: 32px;
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.28);
+    }
+
+    .orbit-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .orbit-tab {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-head);
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .orbit-tab.active,
+    .orbit-tab:hover {
+      color: #fff;
+      border-color: var(--cyan);
+      background: rgba(0, 229, 255, 0.14);
+    }
+
+    .orbit-panel h3 {
+      font-family: var(--font-head);
+      font-size: 1.55rem;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #fff, #93c5fd);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .orbit-panel p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .orbit-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .orbit-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #dbeafe;
+      font-size: 0.94rem;
+    }
+
+    .orbit-list li::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+      flex-shrink: 0;
+    }
+
+    /* CTA Banner */
+    .cta-box {
+      position: relative;
+      text-align: center;
+      padding: clamp(42px, 6vw, 68px) 24px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.22), rgba(0, 229, 255, 0.1), rgba(236, 72, 153, 0.14));
+      border: 1px solid rgba(0, 229, 255, 0.28);
+      backdrop-filter: blur(18px);
+      overflow: hidden;
+    }
+
+    .cta-box h2 {
+      margin-bottom: 12px;
+    }
+
+    .cta-box p {
+      color: var(--muted);
+      max-width: 540px;
+      margin: 0 auto 28px;
+    }
+
+    .domain-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: rgba(5, 7, 20, 0.72);
+      border: 1px solid rgba(0, 229, 255, 0.42);
+      color: #e0f2fe;
+      font-family: var(--font-head);
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .domain-chip:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 26px rgba(0, 229, 255, 0.3);
+    }
+
+    .copy-badge {
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 229, 255, 0.16);
+      color: var(--cyan);
+    }
+
+    /* Footer */
+    footer {
+      padding: 34px 0 48px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .foot-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .foot-word {
+      font-family: var(--font-head);
+      font-weight: 700;
+      letter-spacing: 0.24em;
+    }
+
+    /* Progressive scroll reveal */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .js .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 820px) {
+      .nav-links {
+        display: none;
+      }
+      .multiverse-layout {
+        grid-template-columns: 1fr;
+      }
+      .orbit-panel {
+        padding: 24px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
 <body>
-  <h1>
-    Hello, dony from termux!
-  </h1>
+  <canvas id="cosmos" aria-hidden="true"></canvas>
+  <div class="nebula nebula-1" aria-hidden="true"></div>
+  <div class="nebula nebula-2" aria-hidden="true"></div>
+  <div class="nebula nebula-3" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header>
+      <nav class="nav" aria-label="Primary Navigation">
+        <a href="#top" class="brand" aria-label="AIDVERS Home">
+          <!-- Always-Animated Mini Emblem -->
+          <svg class="brand-mark" viewBox="0 0 240 240" aria-hidden="true">
+            <defs>
+              <linearGradient id="navCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#00E5FF"/>
+                <stop offset="55%" stop-color="#4F46E5"/>
+                <stop offset="100%" stop-color="#7C3AED"/>
+              </linearGradient>
+              <linearGradient id="navPink" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#7C3AED"/>
+                <stop offset="100%" stop-color="#EC4899"/>
+              </linearGradient>
+            </defs>
+            <g transform="rotate(-24 120 120)">
+              <path d="M 28 120 A 92 34 0 0 1 212 120" fill="none" stroke="#4F46E5" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <g transform="rotate(24 120 120)">
+              <path d="M 28 120 A 92 34 0 0 1 212 120" fill="none" stroke="#00E5FF" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <polygon points="120,34 120,64 74,186 60,186" fill="url(#navCyan)"/>
+            <polygon points="120,64 120,86 91,186 74,186" fill="#4F46E5"/>
+            <polygon points="120,34 180,186 166,186 120,64" fill="url(#navCyan)"/>
+            <polygon points="120,64 166,186 149,186 120,86" fill="url(#navPink)"/>
+            <polygon points="100,154 116,167 95,172" fill="#00E5FF"/>
+            <polygon points="140,154 124,167 145,172" fill="#EC4899"/>
+            <path class="spark-core" d="M120 108 L124.5 123.5 L140 128 L124.5 132.5 L120 148 L115.5 132.5 L100 128 L115.5 123.5 Z" fill="#FFFFFF"/>
+            <g transform="rotate(-24 120 120)">
+              <path d="M 212 120 A 92 34 0 0 1 28 120" fill="none" stroke="#00E5FF" stroke-width="5" stroke-linecap="round"/>
+              <circle r="7" fill="#00E5FF">
+                <animateMotion dur="6s" repeatCount="indefinite" path="M 28 120 A 92 34 0 0 1 212 120 A 92 34 0 0 1 28 120 Z"/>
+              </circle>
+            </g>
+            <g transform="rotate(24 120 120)">
+              <path d="M 212 120 A 92 34 0 0 1 28 120" fill="none" stroke="#7C3AED" stroke-width="5" stroke-linecap="round"/>
+              <circle r="6" fill="#EC4899">
+                <animateMotion dur="8s" begin="-3s" repeatCount="indefinite" path="M 28 120 A 92 34 0 0 1 212 120 A 92 34 0 0 1 28 120 Z"/>
+              </circle>
+            </g>
+          </svg>
+          <span class="brand-word">AIDVERS</span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#solutions">Solutions</a></li>
+          <li><a href="#multiverse">AI-Multiverse</a></li>
+          <li><a href="#connect">Connect</a></li>
+        </ul>
+
+        <a href="#multiverse" class="nav-cta">Explore Universe</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="pill">
+          <span class="pulse-dot"></span>
+          <span>AI-Multiverse &bull; Digital Ecosystem</span>
+        </div>
+
+        <!-- Always-Animated Hero Portal Logo -->
+        <div class="logo-stage" role="img" aria-label="Animated Aidvers logo with crystalline geometric A portal, glowing orbital rings, orbiting energy nodes, and pulsing AI spark core">
+          <div class="aura-ring" aria-hidden="true"></div>
+          <div class="aura-ring inner" aria-hidden="true"></div>
+
+          <svg class="hero-svg" viewBox="0 0 240 240" aria-hidden="true">
+            <defs>
+              <linearGradient id="facetCyanIndigo" x1="0%" y1="0%" x2="80%" y2="100%">
+                <stop offset="0%" stop-color="#00E5FF"/>
+                <stop offset="48%" stop-color="#3B82F6"/>
+                <stop offset="100%" stop-color="#4F46E5"/>
+              </linearGradient>
+              <linearGradient id="facetIndigoViolet" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#4338CA"/>
+                <stop offset="60%" stop-color="#7C3AED"/>
+                <stop offset="100%" stop-color="#A855F7"/>
+              </linearGradient>
+              <linearGradient id="facetPinkViolet" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#EC4899"/>
+                <stop offset="55%" stop-color="#7C3AED"/>
+                <stop offset="100%" stop-color="#4F46E5"/>
+              </linearGradient>
+              <linearGradient id="ringGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#4F46E5"/>
+                <stop offset="50%" stop-color="#00E5FF"/>
+                <stop offset="100%" stop-color="#38BDF8"/>
+              </linearGradient>
+              <linearGradient id="ringGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#00E5FF"/>
+                <stop offset="55%" stop-color="#7C3AED"/>
+                <stop offset="100%" stop-color="#EC4899"/>
+              </linearGradient>
+              <linearGradient id="shimmerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="rgba(255,255,255,0)"/>
+                <stop offset="50%" stop-color="rgba(255,255,255,0.65)"/>
+                <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+              </linearGradient>
+              <radialGradient id="coreAura" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+                <stop offset="35%" stop-color="#00E5FF" stop-opacity="0.75"/>
+                <stop offset="100%" stop-color="#4F46E5" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="nodeGlow" x="-120%" y="-120%" width="340%" height="340%">
+                <feGaussianBlur stdDeviation="4" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+              <clipPath id="aClip">
+                <polygon points="120,34 180,186 149,186 120,86 91,186 60,186"/>
+              </clipPath>
+            </defs>
+
+            <!-- Back halves of intersecting orbital rings -->
+            <g class="ring-glow" transform="rotate(-24 120 120)">
+              <path d="M 28 120 A 92 34 0 0 1 212 120" fill="none" stroke="url(#ringGrad1)" stroke-width="3.4" stroke-linecap="round" opacity="0.75"/>
+            </g>
+            <g class="ring-glow" transform="rotate(24 120 120)">
+              <path d="M 28 120 A 92 34 0 0 1 212 120" fill="none" stroke="url(#ringGrad2)" stroke-width="3.4" stroke-linecap="round" opacity="0.75"/>
+            </g>
+
+            <!-- Crystalline geometric A portal -->
+            <g>
+              <polygon points="120,34 120,64 74,186 60,186" fill="url(#facetCyanIndigo)" stroke="rgba(0,229,255,0.45)" stroke-width="0.9"/>
+              <polygon points="120,64 120,86 91,186 74,186" fill="url(#facetIndigoViolet)" stroke="rgba(167,139,250,0.4)" stroke-width="0.9"/>
+              <polygon points="120,34 180,186 166,186 120,64" fill="url(#facetCyanIndigo)" stroke="rgba(0,229,255,0.45)" stroke-width="0.9"/>
+              <polygon points="120,64 166,186 149,186 120,86" fill="url(#facetPinkViolet)" stroke="rgba(236,72,153,0.42)" stroke-width="0.9"/>
+              <polygon points="100,154 116,167 95,172" fill="#00E5FF" opacity="0.95"/>
+              <polygon points="140,154 124,167 145,172" fill="#EC4899" opacity="0.95"/>
+              <polygon points="120,34 132,64 120,72 108,64" fill="#E0F2FE" opacity="0.82"/>
+
+              <!-- Continuous shimmer sweep -->
+              <g clip-path="url(#aClip)">
+                <rect x="-120" y="0" width="90" height="240" fill="url(#shimmerGrad)" transform="skewX(-18)">
+                  <animate attributeName="x" from="-120" to="320" dur="4.2s" repeatCount="indefinite"/>
+                </rect>
+              </g>
+            </g>
+
+            <!-- Radiant 4-point AI spark core -->
+            <circle class="spark-glow" cx="120" cy="128" r="24" fill="url(#coreAura)"/>
+            <path class="spark-core" d="M120 107 L124.5 123.5 L141 128 L124.5 132.5 L120 149 L115.5 132.5 L99 128 L115.5 123.5 Z" fill="#FFFFFF" filter="url(#nodeGlow)"/>
+
+            <!-- Front halves of orbital rings + orbiting glowing nodes -->
+            <g transform="rotate(-24 120 120)">
+              <path d="M 212 120 A 92 34 0 0 1 28 120" fill="none" stroke="url(#ringGrad1)" stroke-width="4" stroke-linecap="round"/>
+              <g filter="url(#nodeGlow)">
+                <circle r="6.5" fill="#00E5FF">
+                  <animateMotion dur="7s" repeatCount="indefinite" path="M 28 120 A 92 34 0 0 1 212 120 A 92 34 0 0 1 28 120 Z"/>
+                </circle>
+                <circle r="2.6" fill="#FFFFFF">
+                  <animateMotion dur="7s" repeatCount="indefinite" path="M 28 120 A 92 34 0 0 1 212 120 A 92 34 0 0 1 28 120 Z"/>
+                </circle>
+              </g>
+              <g filter="url(#nodeGlow)">
+                <circle r="4.8" fill="#6366F1">
+                  <animateMotion dur="7s" begin="-3.5s" repeatCount="indefinite" path="M 28 120 A 92 34 0 0 1 212 120 A 92 34 0 0 1 28 120 Z"/>
+                </circle>
+              </g>
+            </g>
+
+            <g transform="rotate(24 120 120)">
+              <path d="M 212 120 A 92 34 0 0 1 28 120" fill="none" stroke="url(#ringGrad2)" stroke-width="4" stroke-linecap="round"/>
+              <g filter="url(#nodeGlow)">
+                <circle r="6" fill="#EC4899">
+                  <animateMotion dur="9.2s" begin="-1.6s" repeatCount="indefinite" path="M 28 120 A 92 34 0 0 1 212 120 A 92 34 0 0 1 28 120 Z"/>
+                </circle>
+                <circle r="2.3" fill="#FFFFFF">
+                  <animateMotion dur="9.2s" begin="-1.6s" repeatCount="indefinite" path="M 28 120 A 92 34 0 0 1 212 120 A 92 34 0 0 1 28 120 Z"/>
+                </circle>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="hero-brand">AIDVERS</div>
+        <h1>Your Digital Universe</h1>
+        <p>A universe of AI &amp; digital tools — bringing together modern websites, scalable applications, intelligent automation, and smart digital solutions inside one evolving ai-multiverse.</p>
+
+        <div class="cta-row">
+          <a href="#solutions" class="btn btn-primary">Explore Solutions</a>
+          <a href="#multiverse" class="btn btn-ghost">Launch Multiverse Map</a>
+        </div>
+      </section>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>Websites <i></i> Applications <i></i> AI Tools <i></i> Digital Solutions <i></i> AI-Multiverse <i></i></span>
+          <span>Websites <i></i> Applications <i></i> AI Tools <i></i> Digital Solutions <i></i> AI-Multiverse <i></i></span>
+          <span>Websites <i></i> Applications <i></i> AI Tools <i></i> Digital Solutions <i></i> AI-Multiverse <i></i></span>
+          <span>Websites <i></i> Applications <i></i> AI Tools <i></i> Digital Solutions <i></i> AI-Multiverse <i></i></span>
+        </div>
+      </div>
+
+      <section id="solutions">
+        <div class="section-head reveal">
+          <div class="eyebrow">Core Dimensions</div>
+          <h2>Everything Connected in One Ecosystem</h2>
+          <p>Four foundational pillars powering every idea built across the Aidvers digital universe.</p>
+        </div>
+
+        <div class="grid">
+          <article class="card reveal">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+              </svg>
+            </div>
+            <h3>Websites</h3>
+            <p>Fast, responsive web experiences designed to feel alive on every screen with clean aesthetics and smooth motion.</p>
+            <div class="tags">
+              <span class="tag">Landing Pages</span>
+              <span class="tag">Portfolios</span>
+              <span class="tag">Web Experiences</span>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="7" height="7" rx="1.8"/>
+                <rect x="13" y="4" width="7" height="7" rx="1.8"/>
+                <rect x="4" y="13" width="7" height="7" rx="1.8"/>
+                <rect x="13" y="13" width="7" height="7" rx="1.8"/>
+              </svg>
+            </div>
+            <h3>Applications</h3>
+            <p>Practical web and mobile-ready apps built for speed, intuitive workflows, and everyday reliability.</p>
+            <div class="tags">
+              <span class="tag">Web Apps</span>
+              <span class="tag">Dashboards</span>
+              <span class="tag">Utilities</span>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3z"/>
+              </svg>
+            </div>
+            <h3>AI Tools</h3>
+            <p>Smart assistants, creative helpers, and AI-powered tools crafted to turn complex work into simple steps.</p>
+            <div class="tags">
+              <span class="tag">AI Assistants</span>
+              <span class="tag">Smart Flows</span>
+              <span class="tag">Prompt Tools</span>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                <path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>
+              </svg>
+            </div>
+            <h3>Digital Solutions</h3>
+            <p>Custom automations, cloud deployments, and unified digital setups tailored to help projects scale smoothly.</p>
+            <div class="tags">
+              <span class="tag">Automation</span>
+              <span class="tag">Cloud Setup</span>
+              <span class="tag">Integrations</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="multiverse">
+        <div class="section-head reveal">
+          <div class="eyebrow">Interactive Explorer</div>
+          <h2>Inside the AI-Multiverse</h2>
+          <p>Tap any orbiting node to explore how each layer of Aidvers works together.</p>
+        </div>
+
+        <div class="multiverse-layout reveal">
+          <div class="orbit-scene">
+            <div class="orbit-ring r1" aria-hidden="true"></div>
+            <div class="orbit-ring r2" aria-hidden="true"></div>
+            <div class="orbit-core">AIDVERS<br>CORE</div>
+
+            <div class="orbit-spinner" id="orbitSpinner">
+              <button class="orbit-node n1 active" data-key="websites" type="button">Websites</button>
+              <button class="orbit-node n2" data-key="apps" type="button">Apps</button>
+              <button class="orbit-node n3" data-key="ai" type="button">AI Tools</button>
+              <button class="orbit-node n4" data-key="solutions" type="button">Solutions</button>
+            </div>
+          </div>
+
+          <div class="orbit-panel">
+            <div class="orbit-tabs" role="tablist" aria-label="Aidvers Universe Layers">
+              <button class="orbit-tab active" data-key="websites" type="button">Websites</button>
+              <button class="orbit-tab" data-key="apps" type="button">Applications</button>
+              <button class="orbit-tab" data-key="ai" type="button">AI Tools</button>
+              <button class="orbit-tab" data-key="solutions" type="button">Digital Solutions</button>
+            </div>
+            <h3 id="panelTitle">Websites</h3>
+            <p id="panelDesc">High-impact, mobile-first digital storefronts and creative web hubs engineered to load fast and stay memorable.</p>
+            <ul class="orbit-list" id="panelList">
+              <li>Responsive layouts for phone and desktop</li>
+              <li>Lightweight motion without heavy bloat</li>
+              <li>Global edge hosting ready</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="connect">
+        <div class="cta-box reveal">
+          <div class="eyebrow">Live on the Web</div>
+          <h2>Welcome to Aidvers</h2>
+          <p>A growing hub for websites, applications, AI tools, and digital solutions — continuously built and deployed straight to the cloud.</p>
+          <button class="domain-chip" id="copyDomain" type="button" aria-label="Copy aidvers.com domain">
+            <span>aidvers.com</span>
+            <span class="copy-badge" id="copyBadge">Copy Link</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="foot-inner">
+        <div class="brand-word foot-word">AIDVERS</div>
+        <div>Websites &bull; Applications &bull; AI Tools &bull; Digital Solutions</div>
+        <div>&copy; <span id="year">2026</span> aidvers.com &mdash; Your Digital Universe</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.documentElement.classList.add('js');
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* Spotlight glow inside cards */
+    document.querySelectorAll('.card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+      });
+    });
+
+    /* Scroll reveal */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    /* Interactive AI-Multiverse Explorer */
+    const layerData = {
+      websites: {
+        title: 'Websites',
+        desc: 'High-impact, mobile-first digital storefronts and creative web hubs engineered to load fast and stay memorable.',
+        items: [
+          'Responsive layouts built for phone and desktop',
+          'Smooth vector and micro-interaction motion',
+          'Ready for continuous cloud deployment'
+        ]
+      },
+      apps: {
+        title: 'Applications',
+        desc: 'Clean, focused applications that bring data, tools, and everyday tasks into one responsive workspace.',
+        items: [
+          'Fast browser-native user interfaces',
+          'Modular dashboards and smart utilities',
+          'Designed for clarity across screen sizes'
+        ]
+      },
+      ai: {
+        title: 'AI Tools',
+        desc: 'Purpose-built AI helpers and workflows that turn ideas into drafts, code, insights, and creative assets faster.',
+        items: [
+          'Practical AI-assisted productivity tools',
+          'Streamlined prompt and automation kits',
+          'Built to evolve inside the ai-multiverse'
+        ]
+      },
+      solutions: {
+        title: 'Digital Solutions',
+        desc: 'End-to-end digital building blocks connecting domains, repositories, automation pipelines, and custom code.',
+        items: [
+          'Automated Git-to-cloud publishing workflows',
+          'Clean architecture with minimal maintenance',
+          'Scalable foundation for future launches'
+        ]
+      }
+    };
+
+    const panelTitle = document.getElementById('panelTitle');
+    const panelDesc = document.getElementById('panelDesc');
+    const panelList = document.getElementById('panelList');
+
+    function selectLayer(key) {
+      const info = layerData[key];
+      if (!info) return;
+      panelTitle.textContent = info.title;
+      panelDesc.textContent = info.desc;
+      panelList.innerHTML = info.items.map((item) => '<li>' + item + '</li>').join('');
+      document.querySelectorAll('[data-key]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.key === key);
+      });
+    }
+
+    document.querySelectorAll('[data-key]').forEach((btn) => {
+      btn.addEventListener('click', () => selectLayer(btn.dataset.key));
+    });
+
+    /* Copy domain button */
+    const copyBtn = document.getElementById('copyDomain');
+    const copyBadge = document.getElementById('copyBadge');
+    copyBtn.addEventListener('click', async () => {
+      const url = 'https://aidvers.com';
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch {
+        const temp = document.createElement('input');
+        temp.value = url;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        temp.remove();
+      }
+      copyBadge.textContent = 'Copied!';
+      setTimeout(() => { copyBadge.textContent = 'Copy Link'; }, 1800);
+    });
+
+    /* Cosmic particle starfield canvas */
+    const canvas = document.getElementById('cosmos');
+    const ctx = canvas.getContext('2d');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let w = 0, h = 0, stars = [];
+    const pointer = { x: -9999, y: -9999 };
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      const count = Math.min(82, Math.max(32, Math.floor((w * h) / 16000)));
+      stars = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.28,
+        vy: (Math.random() - 0.5) * 0.28,
+        r: Math.random() * 1.7 + 0.5,
+        c: Math.random() > 0.35 ? '0, 229, 255' : '167, 139, 250'
+      }));
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        if (!reducedMotion) {
+          s.x += s.vx;
+          s.y += s.vy;
+          if (s.x < 0 || s.x > w) s.vx *= -1;
+          if (s.y < 0 || s.y > h) s.vy *= -1;
+        }
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${s.c}, 0.72)`;
+        ctx.fill();
+
+        for (let j = i + 1; j < stars.length; j++) {
+          const t = stars[j];
+          const dist = Math.hypot(s.x - t.x, s.y - t.y);
+          if (dist < 118) {
+            ctx.beginPath();
+            ctx.moveTo(s.x, s.y);
+            ctx.lineTo(t.x, t.y);
+            ctx.strokeStyle = `rgba(99, 102, 241, ${(1 - dist / 118) * 0.2})`;
+            ctx.lineWidth = 0.7;
+            ctx.stroke();
+          }
+        }
+
+        const pDist = Math.hypot(s.x - pointer.x, s.y - pointer.y);
+        if (pDist < 150) {
+          ctx.beginPath();
+          ctx.moveTo(s.x, s.y);
+          ctx.lineTo(pointer.x, pointer.y);
+          ctx.strokeStyle = `rgba(0, 229, 255, ${(1 - pDist / 150) * 0.28})`;
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        }
+      }
+      if (!reducedMotion) requestAnimationFrame(draw);
+    }
+
+    window.addEventListener('resize', resize);
+    window.addEventListener('pointermove', (e) => { pointer.x = e.clientX; pointer.y = e.clientY; });
+    window.addEventListener('pointerleave', () => { pointer.x = -9999; pointer.y = -9999; });
+    resize();
+    draw();
+  </script>
 </body>
 </html>
 
