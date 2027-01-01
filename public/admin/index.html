@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>AIDVERS Admin — Live Content Editor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050814; --surface: #0b1127; --card: #101938;
+      --border: rgba(148, 163, 255, 0.2); --cyan: #00e5ff;
+      --emerald: #34d399; --pink: #ec4899; --text: #f1f5f9; --muted: #94a3b8;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; line-height: 1.5; padding-bottom: 80px; }
+    .wrap { width: min(980px, 94%); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(5, 8, 20, 0.94); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border); padding: 14px 0; margin-bottom: 22px;
+    }
+    .head-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    h1 { font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; letter-spacing: 0.06em; color: var(--cyan); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-btn {
+      padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active { background: rgba(0, 229, 255, 0.14); border-color: var(--cyan); color: #fff; }
+    .panel { display: none; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; }
+    .panel.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .field { margin-bottom: 13px; }
+    label { display: block; font-size: 0.76rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cyan); margin-bottom: 5px; }
+    input, textarea, select {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: #060b1d; color: var(--text); font-family: inherit; font-size: 0.88rem;
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--cyan); }
+    .item-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+    .item-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .item-head strong { font-family: 'Space Grotesk', sans-serif; color: #fff; font-size: 1rem; }
+    .btn {
+      padding: 9px 15px; border-radius: 10px; border: 1px solid transparent;
+      font-family: 'Space Grotesk', sans-serif; font-size: 0.84rem; font-weight: 700;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-primary { background: linear-gradient(120deg, #00e5ff, #4f46e5); color: #040814; }
+    .btn-emerald { background: linear-gradient(120deg, #34d399, #00e5ff); color: #04130d; }
+    .btn-sec { background: rgba(255, 255, 255, 0.06); border-color: var(--border); color: #e2e8f0; }
+    .btn-danger { background: rgba(244, 63, 94, 0.16); border-color: rgba(244, 63, 94, 0.45); color: #fda4af; padding: 6px 10px; font-size: 0.76rem; }
+    .status-bar {
+      margin-bottom: 16px; padding: 12px 15px; border-radius: 12px;
+      background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #a7f3d0; font-size: 0.85rem; display: none;
+    }
+    .status-bar.err { background: rgba(244, 63, 94, 0.12); border-color: rgba(244, 63, 94, 0.45); color: #fecdd3; }
+    .lock-box { max-width: 400px; margin: 90px auto; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 28px; text-align: center; }
+    @media (max-width: 680px) { .grid-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <!-- Quick Access Gate (PIN stays in your browser; live publishing ALSO requires your GitHub Token) -->
+  <div id="lockScreen" class="lock-box">
+    <h1 style="margin-bottom: 8px;">AIDVERS ADMIN</h1>
+    <p style="font-size: 0.86rem; color: var(--muted); margin-bottom: 18px;">Enter Admin PIN to edit headings, subheadings, projects, APK links, and milestones.</p>
+    <div class="field" style="text-align: left;">
+      <label for="pinInput">Admin PIN (Default: aidvers2027)</label>
+      <input type="password" id="pinInput" placeholder="Enter PIN">
+    </div>
+    <button class="btn btn-primary" id="unlockBtn" style="width: 100%; justify-content: center;">Unlock Editor</button>
+    <p id="pinErr" style="color: #fda4af; font-size: 0.82rem; margin-top: 10px;"></p>
+  </div>
+
+  <div id="adminApp" hidden>
+    <header>
+      <div class="wrap head-row">
+        <h1>AIDVERS / ADMIN</h1>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a href="/" target="_blank" class="btn btn-sec">Open Site &#8599;</a>
+          <button class="btn btn-sec" id="btnPreviewLocal">Preview Locally</button>
+          <button class="btn btn-emerald" id="btnPublishLive">Publish Live to aidvers.com</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div id="statusBar" class="status-bar"></div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="tabHero">Hero &amp; Contact</button>
+        <button class="tab-btn" data-tab="tabHeadings">Headings &amp; Subheadings</button>
+        <button class="tab-btn" data-tab="tabProjects">Projects (9 Apps)</button>
+        <button class="tab-btn" data-tab="tabMilestones">Milestones &amp; Install</button>
+        <button class="tab-btn" data-tab="tabPublish">GitHub Auto-Publish Setup</button>
+      </div>
+
+      <!-- TAB 1: HERO & CONTACT -->
+      <section id="tabHero" class="panel active">
+        <div class="grid-2">
+          <div class="field"><label>Top Eyebrow Badge</label><input data-path="site.eyebrow"></div>
+          <div class="field"><label>Contact Email (Quick Msg)</label><input data-path="site.contactEmail"></div>
+          <div class="field"><label>Hero Title Prefix</label><input data-path="site.heroTitlePrefix"></div>
+          <div class="field"><label>Hero Title Highlight (Gradient)</label><input data-path="site.heroTitleAccent"></div>
+          <div class="field"><label>Hero Title Suffix</label><input data-path="site.heroTitleSuffix"></div>
+          <div class="field"><label>Primary CTA Button</label><input data-path="site.ctaPrimary"></div>
+          <div class="field"><label>Secondary CTA Button</label><input data-path="site.ctaSecondary"></div>
+        </div>
+        <div class="field"><label>Hero Subheading / Copy</label><textarea data-path="site.heroCopy"></textarea></div>
+        <div class="grid-2">
+          <div class="field"><label>Stat 1 Number</label><input data-path="site.stat1Value"></div>
+          <div class="field"><label>Stat 1 Label</label><input data-path="site.stat1Label"></div>
+          <div class="field"><label>Stat 2 Number</label><input data-path="site.stat2Value"></div>
+          <div class="field"><label>Stat 2 Label</label><input data-path="site.stat2Label"></div>
+          <div class="field"><label>Stat 3 Number</label><input data-path="site.stat3Value"></div>
+          <div class="field"><label>Stat 3 Label</label><input data-path="site.stat3Label"></div>
+          <div class="field"><label>Stat 4 Number</label><input data-path="site.stat4Value"></div>
+          <div class="field"><label>Stat 4 Label</label><input data-path="site.stat4Label"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: ALL SECTION HEADINGS & SUBHEADINGS -->
+      <section id="tabHeadings" class="panel">
+        <div class="item-card">
+          <div class="item-head"><strong>Projects Section</strong></div>
+          <div class="grid-2">
+            <div class="field"><label>Eyebrow</label><input data-path="sections.projectsEyebrow"></div>
+            <div class="field"><label>Heading</label><input data-path="sections.projectsTitle"></div>
+          </div>
+          <div class="field"><label>Subheading</label><textarea data-path="sections.projectsSub"></textarea></div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-head"><strong>Quick APK Install Section</strong></div>
+          <div class="grid-2">
+            <div class="field"><label>Eyebrow</label><input data-path="sections.installEyebrow"></div>
+            <div class="field"><label>Heading</label><input data-path="sections.installTitle"></div>
+          </div>
+          <div class="field"><label>Subheading</label><textarea data-path="sections.installSub"></textarea></div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-head"><strong>Share Us · Support Us Section</strong></div>
+          <div class="grid-2">
+            <div class="field"><label>Eyebrow</label><input data-path="sections.supportEyebrow"></div>
+            <div class="field"><label>Heading</label><input data-path="sections.supportTitle"></div>
+          </div>
+          <div class="field"><label>Subheading</label><textarea data-path="sections.supportSub"></textarea></div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-head"><strong>Milestones Section</strong></div>
+          <div class="grid-2">
+            <div class="field"><label>Eyebrow</label><input data-path="sections.milestonesEyebrow"></div>
+            <div class="field"><label>Heading</label><input data-path="sections.milestonesTitle"></div>
+          </div>
+          <div class="field"><label>Subheading</label><textarea data-path="sections.milestonesSub"></textarea></div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-head"><strong>Work With Aidvers (Contact)</strong></div>
+          <div class="grid-2">
+            <div class="field"><label>Eyebrow</label><input data-path="sections.contactEyebrow"></div>
+            <div class="field"><label>Heading</label><input data-path="sections.contactTitle"></div>
+          </div>
+          <div class="field"><label>Subheading</label><textarea data-path="sections.contactSub"></textarea></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: PROJECTS EDITOR -->
+      <section id="tabProjects" class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+          <p style="font-size:0.86rem;color:var(--muted);">Edit project names, status, descriptions, features, or paste direct GitHub APK download URLs.</p>
+          <button class="btn btn-primary" id="btnAddProject">+ Add Project</button>
+        </div>
+        <div id="projectsEditor"></div>
+      </section>
+
+      <!-- TAB 4: MILESTONES & INSTALL STEPS -->
+      <section id="tabMilestones" class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <strong>Milestones</strong>
+          <button class="btn btn-primary" id="btnAddMilestone">+ Add Milestone</button>
+        </div>
+        <div id="milestonesEditor"></div>
+
+        <div style="margin:24px 0 12px;"><strong>Quick Install Steps (4 Mini Cards)</strong></div>
+        <div id="installEditor"></div>
+      </section>
+
+      <!-- TAB 5: ONE-CLICK LIVE PUBLISH VIA GITHUB -->
+      <section id="tabPublish" class="panel">
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:16px;">
+          Connect your GitHub repository once (saved safely only inside this browser). Whenever you tap <strong>Publish Live to aidvers.com</strong>, your edits automatically commit to <code>public/content.json</code> and go live for all visitors in ~30–60 seconds!
+        </p>
+        <div class="grid-2">
+          <div class="field"><label>GitHub Username</label><input id="ghOwner" placeholder="donyjoseph1990"></div>
+          <div class="field"><label>Repository Name</label><input id="ghRepo" placeholder="aidvers-website"></div>
+        </div>
+        <div class="field"><label>GitHub Personal Access Token (PAT)</label><input type="password" id="ghToken" placeholder="github_pat_..."></div>
+        <div class="field"><label>Change Admin PIN (Optional)</label><input id="newPinInput" placeholder="Leave empty to keep current PIN"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
+          <button class="btn btn-primary" id="btnSaveGh">Save Settings</button>
+          <button class="btn btn-sec" id="btnDownloadJson">Download content.json</button>
+          <button class="btn btn-sec" id="btnClearPreview">Clear Local Preview</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    let DATA = null;
+
+    function showStatus(msg, isErr) {
+      const bar = document.getElementById('statusBar');
+      bar.textContent = msg;
+      bar.className = 'status-bar' + (isErr ? ' err' : '');
+      bar.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* PIN Lock */
+    function getPin() { return localStorage.getItem('aidvers_admin_pin') || 'aidvers2027'; }
+    document.getElementById('unlockBtn').addEventListener('click', () => {
+      const val = document.getElementById('pinInput').value.trim();
+      if (val === getPin()) {
+        document.getElementById('lockScreen').hidden = true;
+        document.getElementById('adminApp').hidden = false;
+        loadEditorData();
+      } else {
+        document.getElementById('pinErr').textContent = 'Incorrect PIN. Default PIN is aidvers2027';
+      }
+    });
+
+    /* Tabs */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === btn.dataset.tab));
+      });
+    });
+
+    async function loadEditorData() {
+      document.getElementById('ghOwner').value = localStorage.getItem('aidvers_gh_owner') || 'donyjoseph1990';
+      document.getElementById('ghRepo').value = localStorage.getItem('aidvers_gh_repo') || 'aidvers-website';
+      document.getElementById('ghToken').value = localStorage.getItem('aidvers_gh_token') || '';
+
+      try {
+        const res = await fetch('/content.json?v=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('Could not load /content.json');
+        DATA = await res.json();
+        populateForm();
+        showStatus('Loaded live content.json — ready to edit!');
+      } catch (e) {
+        showStatus('Could not load /content.json. Make sure public/content.json is pushed to GitHub.', true);
+      }
+    }
+
+    function getByPath(obj, path) { return path.split('.').reduce((o, k) => (o ? o[k] : ''), obj); }
+    function setByPath(obj, path, val) {
+      const parts = path.split('.');
+      const last = parts.pop();
+      let cur = obj;
+      parts.forEach(p => { if (!cur[p]) cur[p] = {}; cur = cur[p]; });
+      cur[last] = val;
+    }
+
+    function populateForm() {
+      document.querySelectorAll('[data-path]').forEach(inp => {
+        inp.value = getByPath(DATA, inp.dataset.path) || '';
+        inp.oninput = () => setByPath(DATA, inp.dataset.path, inp.value);
+      });
+      renderProjectsEditor();
+      renderMilestonesEditor();
+      renderInstallEditor();
+    }
+
+    function renderProjectsEditor() {
+      const wrap = document.getElementById('projectsEditor');
+      wrap.innerHTML = '';
+      DATA.projects.forEach((p, i) => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML = `
+          <div class="item-head">
+            <strong>#${i + 1} · ${p.name}</strong>
+            <button type="button" class="btn btn-danger" data-del="${i}">Delete</button>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Project Name</label><input data-f="name" value="${esc(p.name)}"></div>
+            <div class="field"><label>Short Name (Mockup)</label><input data-f="shortName" value="${esc(p.shortName || '')}"></div>
+            <div class="field"><label>Type (Private / Open Source)</label><input data-f="type" value="${esc(p.type)}"></div>
+            <div class="field"><label>Status Text</label><input data-f="status" value="${esc(p.status)}"></div>
+            <div class="field">
+              <label>Status Color Badge</label>
+              <select data-f="statusKind">
+                <option value="done" ${p.statusKind === 'done' ? 'selected' : ''}>Green (Completed & Handed Over)</option>
+                <option value="queue" ${p.statusKind === 'queue' ? 'selected' : ''}>Cyan (Play Store Queue)</option>
+                <option value="open" ${p.statusKind === 'open' ? 'selected' : ''}>Amber (Open Source)</option>
+                <option value="test" ${p.statusKind === 'test' ? 'selected' : ''}>Indigo (Testing)</option>
+                <option value="wip" ${p.statusKind === 'wip' ? 'selected' : ''}>Pink (Work in Progress)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Thumbnail Icon</label>
+              <select data-f="icon">
+                ${['ai','launcher','hrm','savings','budget','notes','sales','habit','edu'].map(ic => `<option value="${ic}" ${p.icon === ic ? 'selected' : ''}>${ic}</option>`).join('')}
+              </select>
+            </div>
+            <div class="field"><label>Accent Color (Hex)</label><input data-f="accent" value="${esc(p.accent || '#00e5ff')}"></div>
+            <div class="field"><label>Base Support Count</label><input type="number" data-f="baseVotes" value="${p.baseVotes || 10}"></div>
+          </div>
+          <div class="field"><label>Direct GitHub APK Download URL (Leave empty for Private apps)</label><input data-f="apkUrl" placeholder="https://github.com/donyjoseph1990/repo/releases/latest/download/app-release.apk" value="${esc(p.apkUrl || '')}"></div>
+          <div class="field"><label>Short Tagline (On Card)</label><input data-f="shortNote" value="${esc(p.shortNote)}"></div>
+          <div class="field"><label>Full Description (Inside Modal)</label><textarea data-f="description">${esc(p.description)}</textarea></div>
+          <div class="field"><label>Key Features (1 per line)</label><textarea data-f="features">${esc((p.features || []).join('\n'))}</textarea></div>
+          <div class="field"><label>Tech Stack (comma separated)</label><input data-f="stack" value="${esc((p.stack || []).join(', '))}"></div>
+        `;
+        card.querySelectorAll('[data-f]').forEach(inp => {
+          inp.oninput = () => {
+            const k = inp.dataset.f;
+            if (k === 'features') p.features = inp.value.split('\n').map(x => x.trim()).filter(Boolean);
+            else if (k === 'stack') p.stack = inp.value.split(',').map(x => x.trim()).filter(Boolean);
+            else if (k === 'baseVotes') p.baseVotes = Number(inp.value) || 0;
+            else p[k] = inp.value;
+          };
+        });
+        card.querySelector('[data-del]').onclick = () => { DATA.projects.splice(i, 1); renderProjectsEditor(); };
+        wrap.appendChild(card);
+      });
+    }
+
+    function renderMilestonesEditor() {
+      const wrap = document.getElementById('milestonesEditor');
+      wrap.innerHTML = '';
+      DATA.milestones.forEach((m, i) => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML = `
+          <div class="item-head">
+            <strong>Milestone #${i + 1}</strong>
+            <button type="button" class="btn btn-danger" data-del="${i}">Delete</button>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Date</label><input data-f="date" value="${esc(m.date)}"></div>
+            <div class="field"><label>Tag</label><input data-f="tag" value="${esc(m.tag)}"></div>
+          </div>
+          <div class="field"><label>Title</label><input data-f="title" value="${esc(m.title)}"></div>
+          <div class="field"><label>Description</label><textarea data-f="desc">${esc(m.desc)}</textarea></div>
+        `;
+        card.querySelectorAll('[data-f]').forEach(inp => { inp.oninput = () => { m[inp.dataset.f] = inp.value; }; });
+        card.querySelector('[data-del]').onclick = () => { DATA.milestones.splice(i, 1); renderMilestonesEditor(); };
+        wrap.appendChild(card);
+      });
+    }
+
+    function renderInstallEditor() {
+      const wrap = document.getElementById('installEditor');
+      wrap.innerHTML = '';
+      (DATA.installSteps || []).forEach((st, i) => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML = `
+          <div class="grid-2">
+            <div class="field"><label>Step ${i + 1} Title</label><input data-f="title" value="${esc(st.title)}"></div>
+            <div class="field"><label>Short Line</label><input data-f="desc" value="${esc(st.desc)}"></div>
+          </div>
+        `;
+        card.querySelectorAll('[data-f]').forEach(inp => { inp.oninput = () => { st[inp.dataset.f] = inp.value; }; });
+        wrap.appendChild(card);
+      });
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    document.getElementById('btnAddProject').onclick = () => {
+      DATA.projects.push({
+        id: 'project-' + Date.now(), name: 'New Project', shortName: 'New App', type: 'Open Source',
+        status: 'Work in Progress', statusKind: 'wip', shortNote: 'Short description here',
+        description: 'Full project description.', features: ['Key feature 1'], stack: ['Android'],
+        accent: '#00e5ff', icon: 'launcher', apkUrl: '', baseVotes: 5
+      });
+      renderProjectsEditor();
+    };
+
+    document.getElementById('btnAddMilestone').onclick = () => {
+      DATA.milestones.push({ date: 'Date', tag: 'Update', title: 'New Milestone', desc: 'Milestone summary.' });
+      renderMilestonesEditor();
+    };
+
+    document.getElementById('btnSaveGh').onclick = () => {
+      localStorage.setItem('aidvers_gh_owner', document.getElementById('ghOwner').value.trim());
+      localStorage.setItem('aidvers_gh_repo', document.getElementById('ghRepo').value.trim());
+      localStorage.setItem('aidvers_gh_token', document.getElementById('ghToken').value.trim());
+      const np = document.getElementById('newPinInput').value.trim();
+      if (np) { localStorage.setItem('aidvers_admin_pin', np); document.getElementById('newPinInput').value = ''; }
+      showStatus('GitHub Auto-Publish & Admin settings saved in this browser!');
+    };
+
+    document.getElementById('btnPreviewLocal').onclick = () => {
+      if (!DATA) return;
+      localStorage.setItem('aidvers_admin_preview_json', JSON.stringify(DATA));
+      showStatus('Saved local preview! Tap "Open Site" above to see your changes before publishing.');
+    };
+
+    document.getElementById('btnClearPreview').onclick = () => {
+      localStorage.removeItem('aidvers_admin_preview_json');
+      showStatus('Cleared local preview draft — site now shows live content.json.');
+    };
+
+    document.getElementById('btnDownloadJson').onclick = () => {
+      if (!DATA) return;
+      const blob = new Blob([JSON.stringify(DATA, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'content.json'; a.click();
+    };
+
+    /* 1-Click Publish to GitHub -> Cloudflare Live */
+    document.getElementById('btnPublishLive').onclick = async () => {
+      if (!DATA) return;
+      const owner = (localStorage.getItem('aidvers_gh_owner') || document.getElementById('ghOwner').value).trim();
+      const repo = (localStorage.getItem('aidvers_gh_repo') || document.getElementById('ghRepo').value).trim();
+      const token = (localStorage.getItem('aidvers_gh_token') || document.getElementById('ghToken').value).trim();
+
+      if (!owner || !repo || !token) {
+        document.querySelector('[data-tab="tabPublish"]').click();
+        showStatus('First enter your GitHub Username, Repo, and Token in the "GitHub Auto-Publish Setup" tab, then tap Publish Live!', true);
+        return;
+      }
+
+      showStatus('Publishing changes to GitHub → aidvers.com...');
+      const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/public/content.json`;
+      const headers = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' };
+
+      try {
+        let sha = undefined;
+        const getRes = await fetch(apiUrl, { headers });
+        if (getRes.ok) { const j = await getRes.json(); sha = j.sha; }
+
+        const jsonStr = JSON.stringify(DATA, null, 2);
+        const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
+
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers,
+          body: JSON.stringify({ message: 'Update aidvers.com content via /admin', content: b64, sha })
+        });
+        if (!putRes.ok) {
+          const errText = await putRes.text();
+          throw new Error(`GitHub Error (${putRes.status}): ${errText}`);
+        }
+        localStorage.removeItem('aidvers_admin_preview_json');
+        showStatus('Published successfully! aidvers.com will update live for all visitors in ~30–60 seconds.');
+      } catch (err) {
+        showStatus(err.message, true);
+      }
+    };
+  </script>
+</body>
+</html>
+

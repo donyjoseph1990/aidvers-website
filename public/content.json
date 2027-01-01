@@ -1,0 +1,260 @@
+{
+  "site": {
+    "domain": "aidvers.com",
+    "siteUrl": "https://aidvers.com",
+    "contactEmail": "contact@aidvers.com",
+    "eyebrow": "Aidvers Studio • Apps, APIs & Edge AI",
+    "heroTitlePrefix": "Apps, APIs &",
+    "heroTitleAccent": "AI Systems",
+    "heroTitleSuffix": "Built for Real Use.",
+    "heroCopy": "Aidvers designs and delivers private enterprise software, open-source Android apps, and AI assistants. Explore our work below, try our demo APKs, and support our upcoming Play Store release.",
+    "ctaPrimary": "Explore Projects",
+    "ctaSecondary": "Share Us · Support Us",
+    "stat1Value": "9",
+    "stat1Label": "Featured Projects",
+    "stat2Value": "2",
+    "stat2Label": "Delivered Client Systems",
+    "stat3Value": "Open",
+    "stat3Label": "Community Demo APKs",
+    "stat4Value": "Play Store",
+    "stat4Label": "Community-Backed Launch"
+  },
+  "sections": {
+    "projectsEyebrow": "Aidvers Projects",
+    "projectsTitle": "All Projects & Apps",
+    "projectsSub": "Tap any square card to view full details, visual preview, and direct GitHub APK downloads. Tap the heart on any card to support its Play Store launch.",
+    "installEyebrow": "Quick Setup",
+    "installTitle": "Install APK in 4 Quick Taps",
+    "installSub": "Direct GitHub demo APKs take under 30 seconds to install on Android.",
+    "supportEyebrow": "Share Us · Support Us",
+    "supportTitle": "Tried a Demo? Share Us & Support Our Play Store Launch",
+    "supportSub": "We plan to publish our open-source apps on Google Play Store based on your support. Tap support on your favorite app cards above and share aidvers.com with friends.",
+    "milestonesEyebrow": "Journey",
+    "milestonesTitle": "Aidvers Milestones",
+    "milestonesSub": "Key dates from our very first AI assistant build to delivered client systems and upcoming open-source launches.",
+    "contactEyebrow": "Work With Aidvers",
+    "contactTitle": "Have a Project or Demo Feedback?",
+    "contactSub": "Need a custom Android app, private business platform, or want to share feedback on our open-source demos? Send us a quick message below."
+  },
+  "installSteps": [
+    { "step": "01", "title": "Download APK", "desc": "Tap any app card and hit Download APK from GitHub." },
+    { "step": "02", "title": "Open File", "desc": "Tap Open on the download banner or in Downloads." },
+    { "step": "03", "title": "Allow Once", "desc": "Enable 'Allow from this source' in Android Settings." },
+    { "step": "04", "title": "Install & Try", "desc": "Tap Install and enjoy the demo freely." }
+  ],
+  "projects": [
+    {
+      "id": "jarvis",
+      "name": "JARVIS — AI Assistant",
+      "shortName": "JARVIS AI",
+      "type": "Private Project",
+      "status": "Update in Progress",
+      "statusKind": "wip",
+      "shortNote": "Upgrading sound detection & multi-device controls",
+      "description": "A private personal AI assistant built for hands-free voice interaction. Currently undergoing a major update to enhance real-time sound detection and multi-device control capabilities.",
+      "features": [
+        "Active upgrade for faster, accurate sound & voice detection",
+        "Expanding multi-device control across connected hardware",
+        "Real-time voice pipeline built for private personal workflows"
+      ],
+      "stack": ["Android", "Gemini Live AI", "Sound Detection", "Multi-Device"],
+      "accent": "#00e5ff",
+      "icon": "ai",
+      "apkUrl": "",
+      "baseVotes": 24
+    },
+    {
+      "id": "malayalam-launcher",
+      "name": "Malayalam Launcher",
+      "shortName": "Malayalam Launcher",
+      "type": "Open Source",
+      "status": "Queued for Play Store",
+      "statusKind": "queue",
+      "shortNote": "In queue for Google Play Store upload",
+      "description": "An open-source Android home screen crafted for Malayalam users with a live Kollavarsham calendar, bilingual alphabet drawer, Quick Edge Panel, and Material You themes — currently in queue for Play Store upload.",
+      "features": [
+        "Live Kollavarsham Malayalam calendar, nakshatra & world clock",
+        "Bilingual app drawer with instant Malayalam alphabet scrubber",
+        "Queued for Google Play Store launch — support to prioritize"
+      ],
+      "stack": ["Kotlin", "Jetpack Compose", "Android 16", "Open Source"],
+      "accent": "#38bdf8",
+      "icon": "launcher",
+      "apkUrl": "",
+      "baseVotes": 42
+    },
+    {
+      "id": "simple-hrm",
+      "name": "Simple HRM",
+      "shortName": "Simple HRM",
+      "type": "Private GCC Client",
+      "status": "Completed & Handed Over",
+      "statusKind": "done",
+      "shortNote": "Successfully delivered & running live",
+      "description": "A complete HR, payroll, and document compliance platform built for a private GCC company. Successfully delivered, handed over to the client, and running smoothly in daily production.",
+      "features": [
+        "Successfully delivered and actively operating for a GCC company",
+        "Payroll, OT, advances, and instant WhatsApp/CSV reporting",
+        "Cloud PDF compliance tracking with automated expiry alerts"
+      ],
+      "stack": ["Kotlin", "Cloudflare Workers", "D1 SQLite", "Production"],
+      "accent": "#34d399",
+      "icon": "hrm",
+      "apkUrl": "",
+      "baseVotes": 19
+    },
+    {
+      "id": "daily-savings",
+      "name": "Daily Savings",
+      "shortName": "Daily Savings",
+      "type": "Open Source",
+      "status": "Open Source",
+      "statusKind": "open",
+      "shortNote": "Built to help everyone grow wealth",
+      "description": "An open-source savings companion built with a simple mission: make consistent daily saving effortless so everyone can build strong financial habits and steadily grow wealth.",
+      "features": [
+        "Designed to help everyone build daily saving discipline",
+        "Smart deposit verification with bank SMS & OCR support",
+        "Daily goal reminders and streak tracking for wealth growth"
+      ],
+      "stack": ["Kotlin", "ML Kit OCR", "Firestore", "Open Source"],
+      "accent": "#fbbf24",
+      "icon": "savings",
+      "apkUrl": "",
+      "baseVotes": 31
+    },
+    {
+      "id": "dailey-budget",
+      "name": "Dailey — Budget",
+      "shortName": "Dailey Budget",
+      "type": "Open Source",
+      "status": "Testing Period",
+      "statusKind": "test",
+      "shortNote": "Currently in live testing period",
+      "description": "A clean, open-source multi-currency personal budgeting app built for everyday financial clarity. Currently in its testing period to refine speed, sync, and user experience.",
+      "features": [
+        "Currently in active testing phase for stability and polish",
+        "Zero-clutter 4-card overview for income, expenses & accounts",
+        "Multi-currency support (SAR, INR, USD) with offline-first speed"
+      ],
+      "stack": ["Kotlin", "Jetpack Compose", "Supabase", "Testing"],
+      "accent": "#818cf8",
+      "icon": "budget",
+      "apkUrl": "",
+      "baseVotes": 27
+    },
+    {
+      "id": "launchpad",
+      "name": "Launchpad",
+      "shortName": "Launchpad",
+      "type": "Open Source",
+      "status": "Work in Progress",
+      "statusKind": "wip",
+      "shortNote": "Open-source productivity app in progress",
+      "description": "An open-source quick-capture notepad featuring a draggable floating overlay bubble, rich-text formatting, smart checklists, and encrypted note protection — currently work in progress.",
+      "features": [
+        "Floating overlay bubble to jot notes from inside any app",
+        "Rich-text formatting, photo notes & AES encrypted security",
+        "Active open-source development with new upgrades underway"
+      ],
+      "stack": ["Kotlin", "Overlay Service", "AES Encryption", "Open Source"],
+      "accent": "#ec4899",
+      "icon": "notes",
+      "apkUrl": "",
+      "baseVotes": 18
+    },
+    {
+      "id": "flow-sales",
+      "name": "Flow — Sales Assistant",
+      "shortName": "Flow Sales",
+      "type": "Private Client",
+      "status": "Completed & Handed Over",
+      "statusKind": "done",
+      "shortNote": "Successfully delivered & running live",
+      "description": "A focused sales enquiry and follow-up assistant built for a private company. Successfully completed, handed over to the client, and actively powering their daily sales workflow.",
+      "features": [
+        "Successfully delivered and running live for a private company",
+        "Instant enquiry tracking, test-drive & face-to-face visit logs",
+        "Fast offline-ready storage synced with Cloudflare edge database"
+      ],
+      "stack": ["Android", "SQLite", "Cloudflare D1", "Delivered"],
+      "accent": "#a78bfa",
+      "icon": "sales",
+      "apkUrl": "",
+      "baseVotes": 16
+    },
+    {
+      "id": "habitflow",
+      "name": "HabitFlow",
+      "shortName": "HabitFlow",
+      "type": "Open Source",
+      "status": "Work in Progress",
+      "statusKind": "wip",
+      "shortNote": "Open-source habit tracker in progress",
+      "description": "An open-source all-in-one habit, goal, and skill-timer app built to replace multiple trackers with one calm, unified experience — currently work in progress.",
+      "features": [
+        "Visual consistency heatmap, streaks & live skill timer",
+        "Smart daily reminders with quick Done / Snooze actions",
+        "Active open-source development toward public demo release"
+      ],
+      "stack": ["Kotlin", "Android API 36", "Supabase", "Open Source"],
+      "accent": "#22d3ee",
+      "icon": "habit",
+      "apkUrl": "",
+      "baseVotes": 22
+    },
+    {
+      "id": "skillhub",
+      "name": "SkillHub",
+      "shortName": "SkillHub",
+      "type": "Private Client",
+      "status": "Building Architecture",
+      "statusKind": "wip",
+      "shortNote": "Core platform architecture underway",
+      "description": "A private company learning and skill-development platform currently in the core architecture phase, laying the foundation for interactive courses, exams, and certification.",
+      "features": [
+        "Private company platform currently building scalable architecture",
+        "Designed for interactive lessons, visual modules & assessments",
+        "Structured progression, exam review & certificate verification"
+      ],
+      "stack": ["Architecture", "EdTech", "Interactive UI", "Private Client"],
+      "accent": "#f472b6",
+      "icon": "edu",
+      "apkUrl": "",
+      "baseVotes": 14
+    }
+  ],
+  "milestones": [
+    {
+      "date": "Aug 6",
+      "tag": "Started",
+      "title": "JARVIS — AI Assistant Initiated",
+      "desc": "Started development of JARVIS, Aidvers' private AI assistant focusing on intelligent voice interaction, sound detection, and multi-device control."
+    },
+    {
+      "date": "Sep 10 – Oct 30",
+      "tag": "Experiment · Dropped Oct 30",
+      "title": "Brief2Day Platform",
+      "desc": "Started the Brief2Day multilingual publishing platform on Sep 10; later dropped on Oct 30 to dedicate full focus to core Android apps and client deliveries."
+    },
+    {
+      "date": "Sep 15",
+      "tag": "Mobile Ecosystem",
+      "title": "Malayalam Launcher & Android Focus",
+      "desc": "Expanded into native Android 16 development, laying the foundation for Malayalam Launcher and our open-source mobile utility apps."
+    },
+    {
+      "date": "Oct 26",
+      "tag": "Client Delivery",
+      "title": "Private Client Systems Shipped",
+      "desc": "Reached major production delivery milestones across private client builds including Simple HRM (GCC company) and Flow — Sales Assistant."
+    },
+    {
+      "date": "Nov 14",
+      "tag": "Next Phase",
+      "title": "Open-Source Suite & SkillHub Architecture",
+      "desc": "Accelerated Daily Savings, Dailey Budget, Launchpad, and HabitFlow toward Play Store readiness while initiating the architecture for SkillHub."
+    }
+  ]
+}
+
