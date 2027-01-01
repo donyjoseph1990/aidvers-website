@@ -1318,7 +1318,7 @@
         updateMailLink();
       });
     });
-    briefNotes.addEventListener('input', updateMailLink);
+    briefNotes.addEventListener('input', updateMailLink); emailBriefBtn.addEventListener('click', () => { updateMailLink(); setTimeout(() => { briefNotes.value = ''; updateMailLink(); briefFeedback.textContent = 'Email app opened.'; setTimeout(() => { briefFeedback.textContent = ''; }, 3000); }, 200); });
     updateMailLink();
 
     document.getElementById('copyBriefBtn').addEventListener('click', async () => {
