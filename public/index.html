@@ -3,23 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AIDVERS — Web Platforms, Android Apps, APIs &amp; AI Systems</title>
-  <meta name="description" content="Aidvers builds production Android apps, Cloudflare Workers APIs, multilingual web platforms, and AI-powered systems engineered for speed, clarity, and automated delivery.">
+  <title>AIDVERS — Free Android Demo Apps, APK Downloads &amp; AI Systems</title>
+  <meta name="description" content="Try Aidvers Android demo apps directly via GitHub APK downloads. Explore Simple HRM, Malayalam Launcher, Dailey Budget, Daily Savings, Launchpad Notepad, HabitFlow &amp; support our Play Store launch.">
   <meta name="theme-color" content="#050814">
+
+  <!-- Social / WhatsApp / Facebook Link Preview (Open Graph) -->
   <link rel="canonical" href="https://aidvers.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AIDVERS">
   <meta property="og:url" content="https://aidvers.com/">
-  <meta property="og:title" content="AIDVERS — Web Platforms, Android Apps, APIs &amp; AI Systems">
-  <meta property="og:description" content="Production Android apps, Cloudflare Workers APIs, multilingual web platforms, and AI-powered systems engineered for real use.">
+  <meta property="og:title" content="AIDVERS — Try Our Android Apps &amp; Support Our Play Store Launch">
+  <meta property="og:description" content="Download official demo APKs directly from GitHub, test our real-world Android apps, and vote to bring them to Google Play Store.">
   <meta property="og:image" content="https://aidvers.com/og-image.jpg">
   <meta property="og:image:secure_url" content="https://aidvers.com/og-image.jpg">
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:alt" content="AIDVERS — Your Digital Universe banner">
+  <meta property="og:image:alt" content="AIDVERS Android Apps Showcase and Play Store Support Banner">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AIDVERS — Web Platforms, Android Apps, APIs &amp; AI Systems">
-  <meta name="twitter:description" content="Production Android apps, Cloudflare Workers APIs, multilingual web platforms, and AI-powered systems engineered for real use.">
+  <meta name="twitter:title" content="AIDVERS — Try Our Android Apps &amp; Support Our Play Store Launch">
+  <meta name="twitter:description" content="Download official demo APKs directly from GitHub and support our upcoming Google Play Store release.">
   <meta name="twitter:image" content="https://aidvers.com/og-image.jpg">
+
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2300E5FF'/%3E%3Cstop offset='52%25' stop-color='%234F46E5'/%3E%3Cstop offset='100%25' stop-color='%23EC4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' rx='26' fill='%23050814'/%3E%3Cpath d='M60 16 L96 102 L82 102 L60 46 L38 102 L24 102 Z' fill='url(%23g)'/%3E%3Cellipse cx='60' cy='62' rx='46' ry='16' fill='none' stroke='%2300E5FF' stroke-width='3' transform='rotate(-22 60 62)'/%3E%3Cpath d='M60 54 L63 63 L72 66 L63 69 L60 78 L57 69 L48 66 L57 63 Z' fill='%23FFFFFF'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,6 +45,9 @@
       --pink: #ec4899;
       --emerald: #34d399;
       --amber: #fbbf24;
+      --whatsapp: #25d366;
+      --facebook: #1877f2;
+      --instagram: #e1306c;
       --radius: 18px;
       --radius-lg: 24px;
       --font-head: 'Space Grotesk', system-ui, -apple-system, sans-serif;
@@ -49,7 +55,7 @@
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-padding-top: 84px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 
     body {
       background:
@@ -81,6 +87,7 @@
       margin: 0 auto;
     }
 
+    /* Header */
     .site-header {
       position: sticky;
       top: 0;
@@ -129,14 +136,14 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
       list-style: none;
     }
 
     .nav-links a {
       color: var(--text-secondary);
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 500;
       transition: color 0.2s ease;
     }
@@ -153,14 +160,17 @@
       background: rgba(0, 229, 255, 0.08);
       color: #ffffff;
       font-family: var(--font-head);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       text-decoration: none;
       white-space: nowrap;
       transition: background 0.2s ease, border-color 0.2s ease;
     }
 
-    .nav-cta:hover { background: rgba(0, 229, 255, 0.16); border-color: var(--cyan); }
+    .nav-cta:hover {
+      background: rgba(0, 229, 255, 0.16);
+      border-color: var(--cyan);
+    }
 
     .menu-toggle {
       display: none;
@@ -194,8 +204,13 @@
       border-bottom: 1px solid rgba(148, 163, 255, 0.08);
     }
 
-    .mobile-menu a:last-child { border-bottom: none; color: var(--cyan); font-weight: 600; }
+    .mobile-menu a:last-child {
+      border-bottom: none;
+      color: var(--cyan);
+      font-weight: 600;
+    }
 
+    /* Executive Split Hero (Top Kept Intact) */
     .hero {
       padding: clamp(46px, 6.5vw, 80px) 0 clamp(42px, 5.5vw, 64px);
       display: grid;
@@ -259,23 +274,30 @@
       margin-bottom: 28px;
     }
 
-    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 24px;
+      padding: 12px 22px;
       border-radius: 12px;
       font-family: var(--font-head);
       font-weight: 600;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       text-decoration: none;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
+
+    .btn:active { transform: scale(0.98); }
 
     .btn-primary {
       color: #050814;
@@ -283,9 +305,26 @@
       box-shadow: 0 8px 26px rgba(0, 229, 255, 0.22);
     }
 
-    .btn-primary:hover { box-shadow: 0 10px 32px rgba(0, 229, 255, 0.34); }
-    .btn-secondary { color: var(--text); background: var(--surface); border-color: var(--border); }
-    .btn-secondary:hover { border-color: var(--border-strong); background: var(--surface-hover); }
+    .btn-primary:hover { box-shadow: 0 10px 32px rgba(0, 229, 255, 0.36); }
+
+    .btn-secondary {
+      color: var(--text);
+      background: var(--surface);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    .btn-emerald {
+      color: #04130d;
+      background: linear-gradient(120deg, #34d399 0%, #00e5ff 100%);
+      box-shadow: 0 8px 24px rgba(52, 211, 153, 0.24);
+    }
+
+    .btn-emerald:hover { box-shadow: 0 10px 30px rgba(52, 211, 153, 0.38); }
 
     .proof-strip {
       display: grid;
@@ -304,8 +343,14 @@
       margin-bottom: 3px;
     }
 
-    .proof-item span { display: block; font-size: 0.8rem; color: var(--text-muted); line-height: 1.35; }
+    .proof-item span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
 
+    /* Animated Logo Showcase Card */
     .logo-panel {
       position: relative;
       border-radius: var(--radius-lg);
@@ -374,8 +419,17 @@
       filter: drop-shadow(0 0 22px rgba(79, 70, 229, 0.45));
     }
 
-    .spark-core { transform-box: fill-box; transform-origin: center; animation: corePulse 2.8s ease-in-out infinite; }
-    .spark-glow { transform-box: fill-box; transform-origin: center; animation: glowBreath 2.8s ease-in-out infinite; }
+    .spark-core {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: corePulse 2.8s ease-in-out infinite;
+    }
+
+    .spark-glow {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: glowBreath 2.8s ease-in-out infinite;
+    }
 
     @keyframes spinSlow { to { transform: rotate(360deg); } }
     @keyframes corePulse {
@@ -402,11 +456,29 @@
       margin-bottom: 4px;
     }
 
-    .logo-sub { font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
+    .logo-sub {
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
 
-    .section { padding: clamp(52px, 6.2vw, 82px) 0; border-top: 1px solid rgba(148, 163, 255, 0.1); }
-    .section-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 18px; margin-bottom: 28px; }
-    .section-head-copy { max-width: 640px; }
+    /* Sections */
+    .section {
+      padding: clamp(50px, 6vw, 80px) 0;
+      border-top: 1px solid rgba(148, 163, 255, 0.1);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .section-head-copy { max-width: 700px; }
 
     .eyebrow {
       font-family: var(--font-head);
@@ -420,16 +492,632 @@
 
     h2 {
       font-family: var(--font-head);
-      font-size: clamp(1.62rem, 3.2vw, 2.28rem);
-      line-height: 1.18;
+      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+      line-height: 1.16;
       letter-spacing: -0.015em;
       color: #f8fafc;
       margin-bottom: 10px;
     }
 
-    .section-desc { color: var(--text-secondary); font-size: 0.96rem; max-width: 62ch; }
+    .section-desc {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      max-width: 66ch;
+    }
 
-    .filter-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    /* ============================================================
+       MAIN FOCUS: ANDROID APPS SHOWCASE + VISUAL MOCKUPS + APK
+       ============================================================ */
+    .apps-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: linear-gradient(120deg, rgba(0, 229, 255, 0.1), rgba(79, 70, 229, 0.14));
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      margin-bottom: 24px;
+    }
+
+    .apps-banner-text {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.92rem;
+      color: #e2f6ff;
+    }
+
+    .apps-banner-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: rgba(0, 229, 255, 0.16);
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .app-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .app-card:hover {
+      border-color: rgba(0, 229, 255, 0.42);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42);
+    }
+
+    /* Visual App Preview Stage */
+    .app-visual {
+      position: relative;
+      padding: 20px 22px 0;
+      min-height: 206px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(148, 163, 255, 0.12);
+    }
+
+    .app-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 80% 20%, var(--app-glow, rgba(0, 229, 255, 0.25)), transparent 65%),
+                  linear-gradient(145deg, rgba(13, 21, 50, 0.96), rgba(6, 10, 25, 0.98));
+      z-index: 0;
+    }
+
+    .app-visual-left {
+      position: relative;
+      z-index: 1;
+      padding-bottom: 20px;
+      max-width: 52%;
+    }
+
+    .app-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .app-chip {
+      font-family: var(--font-head);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+    }
+
+    .app-chip.free {
+      background: rgba(52, 211, 153, 0.14);
+      border-color: rgba(52, 211, 153, 0.38);
+      color: #6ee7b7;
+    }
+
+    .app-visual-title {
+      font-family: var(--font-head);
+      font-size: 1.38rem;
+      line-height: 1.15;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .app-visual-tagline {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* Mini Phone Mockup Graphic */
+    .phone-mock {
+      position: relative;
+      z-index: 1;
+      width: 174px;
+      flex-shrink: 0;
+      background: #060a18;
+      border: 2px solid rgba(148, 163, 255, 0.28);
+      border-bottom: none;
+      border-radius: 22px 22px 0 0;
+      padding: 10px 10px 12px;
+      box-shadow: 0 -6px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    .phone-notch {
+      width: 46px;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(148, 163, 255, 0.26);
+      margin: 0 auto 9px;
+    }
+
+    .phone-screen {
+      border-radius: 12px;
+      background: linear-gradient(160deg, rgba(17, 25, 58, 0.96), rgba(9, 13, 30, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 10px;
+      min-height: 146px;
+    }
+
+    .app-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 16px;
+    }
+
+    .app-desc {
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .work-points {
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      margin-bottom: 4px;
+    }
+
+    .work-points li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 0.85rem;
+      color: #d6e0f5;
+      line-height: 1.48;
+    }
+
+    .work-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.58em;
+      width: 5.5px;
+      height: 5.5px;
+      border-radius: 50%;
+      background: var(--cyan);
+    }
+
+    .app-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(5, 8, 20, 0.62);
+      border: 1px solid rgba(148, 163, 255, 0.12);
+    }
+
+    .app-meta-bar span strong { color: #e2e8f0; font-weight: 600; }
+
+    .app-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .apk-btn {
+      flex: 1;
+      min-width: 195px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(120deg, #00e5ff 0%, #4f46e5 100%);
+      color: #040814;
+      font-family: var(--font-head);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 229, 255, 0.22);
+      transition: box-shadow 0.2s ease, transform 0.15s ease;
+    }
+
+    .apk-btn:hover { box-shadow: 0 10px 28px rgba(0, 229, 255, 0.36); }
+
+    .app-sub-btn {
+      padding: 10px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.035);
+      color: #dbeafe;
+      font-family: var(--font-head);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .app-sub-btn:hover {
+      border-color: var(--cyan);
+      background: rgba(0, 229, 255, 0.1);
+    }
+
+    /* ============================================================
+       GRAPHIC-ASSISTED APK INSTALLATION STEPS
+       ============================================================ */
+    .install-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .install-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .install-graphic {
+      width: 100%;
+      aspect-ratio: 16 / 11;
+      border-radius: 12px;
+      background: linear-gradient(155deg, rgba(16, 25, 60, 0.95), rgba(6, 10, 25, 0.98));
+      border: 1px solid rgba(148, 163, 255, 0.15);
+      display: grid;
+      place-items: center;
+      padding: 10px;
+      overflow: hidden;
+    }
+
+    .install-graphic svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .install-step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-head);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    .install-card h3 {
+      font-family: var(--font-head);
+      font-size: 1.05rem;
+      color: #ffffff;
+      margin-bottom: 5px;
+    }
+
+    .install-card p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .install-note {
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: rgba(52, 211, 153, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      font-size: 0.88rem;
+      color: #d1fae5;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    /* ============================================================
+       PLAY STORE LAUNCH SUPPORT CARD
+       ============================================================ */
+    .playstore-box {
+      position: relative;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(145deg, rgba(14, 24, 58, 0.96), rgba(8, 12, 32, 0.98));
+      border: 1px solid rgba(0, 229, 255, 0.34);
+      padding: clamp(26px, 4.5vw, 44px);
+      display: grid;
+      grid-template-columns: 1.2fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .playstore-box::after {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      right: -80px;
+      top: -90px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(52, 211, 153, 0.16), transparent 68%);
+      pointer-events: none;
+    }
+
+    .play-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.36);
+      color: #6ee7b7;
+      font-family: var(--font-head);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .support-card-right {
+      position: relative;
+      z-index: 1;
+      background: rgba(5, 8, 20, 0.78);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .support-meter-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+      font-family: var(--font-head);
+    }
+
+    .support-count {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .support-goal {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .meter-track {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 255, 0.14);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 34%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #34d399, #00e5ff, #6366f1);
+      transition: width 0.4s ease;
+    }
+
+    .vote-select-label {
+      display: block;
+      font-size: 0.78rem;
+      font-family: var(--font-head);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .vote-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(11, 17, 39, 0.96);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+
+    .support-btn {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(120deg, #34d399 0%, #00e5ff 100%);
+      color: #04130d;
+      font-family: var(--font-head);
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 26px rgba(52, 211, 153, 0.24);
+    }
+
+    .support-btn.supported {
+      background: rgba(52, 211, 153, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      box-shadow: none;
+    }
+
+    .support-feedback {
+      margin-top: 10px;
+      font-size: 0.83rem;
+      color: #6ee7b7;
+      min-height: 1.3em;
+    }
+
+    /* ============================================================
+       ATTRACTIVE GRAPHIC SHARE STUDIO (WHATSAPP / FB / INSTAGRAM)
+       ============================================================ */
+    .share-studio {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(22px, 4vw, 34px);
+      align-items: start;
+    }
+
+    .canvas-stage {
+      background: rgba(5, 8, 20, 0.82);
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      border-radius: 18px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    #shareCanvas {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .canvas-caption-note {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .share-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .control-group label {
+      display: block;
+      font-family: var(--font-head);
+      font-size: 0.76rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+
+    .format-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .format-btn {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-secondary);
+      font-family: var(--font-head);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .format-btn.active {
+      color: #ffffff;
+      border-color: var(--cyan);
+      background: rgba(0, 229, 255, 0.12);
+    }
+
+    .share-caption-preview {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(5, 8, 20, 0.76);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: #d6e0f5;
+      white-space: pre-line;
+      line-height: 1.5;
+    }
+
+    .social-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .social-btn {
+      padding: 12px 10px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-family: var(--font-head);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .social-btn:hover { filter: brightness(1.08); }
+    .social-btn:active { transform: scale(0.98); }
+
+    .social-wa { background: linear-gradient(135deg, #16a34a, #25d366); color: #04150a; }
+    .social-fb { background: linear-gradient(135deg, #1d4ed8, #1877f2); }
+    .social-ig { background: linear-gradient(135deg, #f58529, #dd2a7b 52%, #8134af); }
+
+    .share-secondary-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .share-secondary-row .btn { flex: 1; min-width: 165px; padding: 11px 14px; font-size: 0.84rem; }
+
+    /* Existing Portfolio / Case Studies Grid */
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
     .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .filter-btn {
@@ -442,13 +1130,22 @@
       font-size: 0.8rem;
       font-weight: 500;
       cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
 
-    .filter-btn:hover, .filter-btn.active { color: #ffffff; border-color: var(--border-strong); background: rgba(0, 229, 255, 0.12); }
+    .filter-btn:hover,
+    .filter-btn.active {
+      color: #ffffff;
+      border-color: var(--border-strong);
+      background: rgba(0, 229, 255, 0.12);
+    }
+
     .project-count { font-size: 0.84rem; color: var(--text-muted); font-family: var(--font-head); }
 
-    .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
 
     .work-card {
       background: var(--surface);
@@ -459,14 +1156,30 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 18px;
-      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
     .work-card:hover { border-color: rgba(0, 229, 255, 0.36); background: var(--surface-hover); }
 
-    .work-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .work-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
     .meta-left { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .work-cat { font-family: var(--font-head); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.11em; text-transform: uppercase; color: #a5b4fc; }
+
+    .work-cat {
+      font-family: var(--font-head);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #a5b4fc;
+    }
+
     .work-period { font-size: 0.74rem; color: var(--text-muted); }
 
     .status-pill {
@@ -483,16 +1196,24 @@
       white-space: nowrap;
     }
 
-    .status-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); }
-    .status-pill.proto { background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.34); color: #fcd34d; }
+    .status-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+
+    .status-pill.proto {
+      background: rgba(251, 191, 36, 0.1);
+      border-color: rgba(251, 191, 36, 0.34);
+      color: #fcd34d;
+    }
+
     .status-pill.proto::before { background: var(--amber); }
 
-    .work-card h3 { font-family: var(--font-head); font-size: 1.26rem; color: #ffffff; margin-bottom: 8px; }
-    .work-summary { color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 14px; }
-
-    .work-points { list-style: none; display: grid; gap: 7px; margin-bottom: 4px; }
-    .work-points li { position: relative; padding-left: 16px; font-size: 0.86rem; color: #d6e0f5; line-height: 1.5; }
-    .work-points li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 5.5px; height: 5.5px; border-radius: 50%; background: var(--cyan); }
+    .work-card h3 { font-family: var(--font-head); font-size: 1.24rem; color: #ffffff; margin-bottom: 8px; }
+    .work-summary { color: var(--text-secondary); font-size: 0.91rem; margin-bottom: 14px; }
 
     .work-footer {
       display: flex;
@@ -505,7 +1226,17 @@
     }
 
     .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tag { font-size: 0.72rem; font-weight: 500; color: #cbd5e1; padding: 3.5px 9px; border-radius: 6px; background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(148, 163, 255, 0.14); }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: #cbd5e1;
+      padding: 3.5px 9px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(148, 163, 255, 0.14);
+    }
+
     .card-actions { display: inline-flex; align-items: center; gap: 12px; }
 
     .case-btn {
@@ -518,66 +1249,62 @@
       font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.2s ease, border-color 0.2s ease;
     }
 
-    .case-btn:hover { background: rgba(0, 229, 255, 0.16); border-color: var(--cyan); }
-    .project-link { font-family: var(--font-head); font-size: 0.8rem; font-weight: 600; color: var(--cyan); text-decoration: none; white-space: nowrap; }
-    .project-link:hover { text-decoration: underline; }
+    .project-link {
+      font-family: var(--font-head);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--cyan);
+      text-decoration: none;
+    }
 
-    .timeline { position: relative; display: grid; gap: 16px; padding-left: 28px; max-width: 960px; }
-    .timeline::before { content: ""; position: absolute; left: 8px; top: 10px; bottom: 10px; width: 2px; background: linear-gradient(180deg, var(--cyan), var(--indigo), var(--pink)); opacity: 0.55; }
+    /* Timeline & Contact */
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 16px;
+      padding-left: 28px;
+      max-width: 960px;
+    }
 
-    .milestone { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; }
-    .milestone::before { content: ""; position: absolute; left: -25px; top: 24px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2.5px solid var(--cyan); box-shadow: 0 0 10px rgba(0, 229, 255, 0.45); }
-    .milestone-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--cyan), var(--indigo), var(--pink));
+      opacity: 0.55;
+    }
+
+    .milestone {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+    }
+
+    .milestone::before {
+      content: "";
+      position: absolute;
+      left: -25px;
+      top: 24px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2.5px solid var(--cyan);
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.45);
+    }
+
+    .milestone-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
     .milestone-step { font-family: var(--font-head); font-size: 0.76rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: var(--cyan); }
     .milestone-ref { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; color: #c7d2fe; background: rgba(79, 70, 229, 0.18); border: 1px solid rgba(129, 140, 248, 0.28); padding: 2px 9px; border-radius: 6px; }
     .milestone h3 { font-family: var(--font-head); font-size: 1.12rem; color: #ffffff; margin-bottom: 6px; }
     .milestone p { color: var(--text-secondary); font-size: 0.91rem; max-width: 76ch; }
-
-    .cap-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-    .cap-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 22px; }
-    .icon-box { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 16px; background: rgba(0, 229, 255, 0.08); border: 1px solid rgba(0, 229, 255, 0.24); color: var(--cyan); }
-    .cap-card h3 { font-family: var(--font-head); font-size: 1.08rem; color: #ffffff; margin-bottom: 8px; }
-    .cap-card p { font-size: 0.89rem; color: var(--text-secondary); }
-
-    .explorer { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: clamp(22px, 4vw, 34px); }
-    .tab-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 26px; }
-
-    .arch-tab {
-      padding: 13px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.025);
-      color: var(--text-secondary);
-      font-family: var(--font-head);
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-align: left;
-      cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .arch-tab span { display: block; font-family: var(--font-body); font-size: 0.74rem; font-weight: 500; color: var(--text-muted); margin-top: 3px; }
-    .arch-tab:hover, .arch-tab.active { color: #ffffff; border-color: var(--border-strong); background: rgba(0, 229, 255, 0.1); }
-    .arch-tab.active span { color: #9ae6f5; }
-
-    .arch-panel { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; padding-top: 22px; border-top: 1px solid rgba(148, 163, 255, 0.14); align-items: start; min-height: 165px; }
-    .arch-panel h3 { font-family: var(--font-head); font-size: 1.38rem; color: #ffffff; margin-bottom: 10px; }
-    .arch-panel p { color: var(--text-secondary); font-size: 0.95rem; max-width: 54ch; }
-
-    .spec-grid { display: grid; gap: 12px; }
-    .spec-box { padding: 14px 16px; border-radius: 12px; background: rgba(5, 8, 20, 0.65); border: 1px solid rgba(148, 163, 255, 0.12); }
-    .spec-label { font-family: var(--font-head); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cyan); margin-bottom: 4px; }
-    .spec-val { font-size: 0.88rem; color: #e2e8f0; }
-
-    .process-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-    .process-step { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
-    .step-num { font-family: var(--font-head); font-size: 0.82rem; font-weight: 700; color: var(--cyan); margin-bottom: 10px; letter-spacing: 0.1em; }
-    .process-step h3 { font-family: var(--font-head); font-size: 1.04rem; color: #ffffff; margin-bottom: 6px; }
-    .process-step p { font-size: 0.88rem; color: var(--text-secondary); }
 
     .contact-grid {
       display: grid;
@@ -590,15 +1317,30 @@
       align-items: start;
     }
 
-    .contact-info h2 { margin-bottom: 12px; }
     .contact-info p { color: var(--text-secondary); font-size: 0.96rem; margin-bottom: 22px; max-width: 46ch; }
     .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
-    .brief-box { background: rgba(5, 8, 20, 0.72); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+    .brief-box {
+      background: rgba(5, 8, 20, 0.72);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
     .brief-label { display: block; font-family: var(--font-head); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
     .service-picks { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 
-    .pick-btn { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.03); color: var(--text-secondary); font-size: 0.82rem; font-weight: 500; cursor: pointer; }
+    .pick-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
     .pick-btn.active { color: #ffffff; border-color: var(--cyan); background: rgba(0, 229, 255, 0.12); }
 
     .brief-input {
@@ -617,13 +1359,14 @@
 
     .brief-input:focus { outline: none; border-color: var(--cyan); }
     .brief-btns { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .copy-feedback { font-size: 0.82rem; color: var(--emerald); min-height: 1.2em; }
+    .copy-feedback { font-size: 0.83rem; color: var(--emerald); min-height: 1.2em; }
 
+    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(2, 4, 12, 0.8);
+      background: rgba(2, 4, 12, 0.82);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       display: flex;
@@ -646,8 +1389,18 @@
     }
 
     .modal-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
-    .modal-close { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.04); color: var(--text); font-size: 1.2rem; line-height: 1; cursor: pointer; flex-shrink: 0; }
-    .modal-close:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
     .modal-title { font-family: var(--font-head); font-size: clamp(1.4rem, 3vw, 1.85rem); color: #ffffff; margin-bottom: 8px; }
     .modal-summary { color: var(--text-secondary); font-size: 0.96rem; margin-bottom: 20px; }
     .modal-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
@@ -657,26 +1410,58 @@
     .modal-h { font-family: var(--font-head); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
     .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
 
-    footer { border-top: 1px solid var(--border); padding: 34px 0 42px; color: var(--text-muted); font-size: 0.86rem; }
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 120;
+      background: #0d1636;
+      border: 1px solid var(--cyan);
+      color: #f8fafc;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      max-width: min(92vw, 480px);
+      text-align: center;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 34px 0 42px;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
     .foot-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
     .foot-brand { font-family: var(--font-head); font-weight: 700; letter-spacing: 0.22em; color: #e2e8f0; }
 
-    @media (max-width: 960px) {
-      .hero { grid-template-columns: 1fr; text-align: left; }
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero, .playstore-box, .share-studio, .contact-grid { grid-template-columns: 1fr; }
       .logo-panel { max-width: 440px; }
-      .cap-grid, .process-grid, .tab-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .arch-panel, .contact-grid { grid-template-columns: 1fr; }
+      .install-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 820px) {
       .nav-links, .nav-cta { display: none; }
       .menu-toggle { display: inline-flex; }
-      .work-grid, .modal-cols { grid-template-columns: 1fr; }
+      .app-grid, .work-grid, .modal-cols { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 560px) {
       .proof-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .cap-grid, .process-grid, .tab-row { grid-template-columns: 1fr; }
+      .install-grid, .social-btn-grid { grid-template-columns: 1fr; }
+      .app-visual { flex-direction: column; align-items: stretch; }
+      .app-visual-left { max-width: 100%; padding-bottom: 6px; }
+      .phone-mock { width: 100%; max-width: 240px; margin: 0 auto; }
       .logo-panel { margin: 0 auto; width: 100%; }
     }
 
@@ -692,6 +1477,7 @@
 <body>
   <canvas id="cosmos" aria-hidden="true"></canvas>
 
+  <!-- TOP HEADER (Kept Intact) -->
   <header class="site-header">
     <div class="wrap nav">
       <a href="#top" class="brand" aria-label="AIDVERS Home">
@@ -737,15 +1523,15 @@
       </a>
 
       <ul class="nav-links">
-        <li><a href="#work">Case Studies</a></li>
-        <li><a href="#milestones">Milestones</a></li>
-        <li><a href="#capabilities">Capabilities</a></li>
-        <li><a href="#ecosystem">Architecture</a></li>
-        <li><a href="#process">Process</a></li>
+        <li><a href="#apps">Android Apps</a></li>
+        <li><a href="#install-guide">How to Install</a></li>
+        <li><a href="#playstore-support">Play Store Support</a></li>
+        <li><a href="#share-studio">Share Graphic</a></li>
+        <li><a href="#work">All Projects</a></li>
       </ul>
 
       <div class="nav-actions">
-        <a href="#contact" class="nav-cta">Start a Project</a>
+        <a href="#apps" class="nav-cta">Download APKs</a>
         <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileMenu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"/>
@@ -757,55 +1543,58 @@
     </div>
 
     <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile Navigation">
-      <a href="#work">Case Studies</a>
-      <a href="#milestones">Milestones</a>
-      <a href="#capabilities">Capabilities</a>
-      <a href="#ecosystem">Architecture</a>
-      <a href="#process">Process</a>
-      <a href="#contact">Start a Project</a>
+      <a href="#apps">Android Apps &amp; APK Downloads</a>
+      <a href="#install-guide">How to Install APK</a>
+      <a href="#playstore-support">Support Play Store Launch</a>
+      <a href="#share-studio">Share with Graphic Card</a>
+      <a href="#work">All Case Studies</a>
+      <a href="#contact">Contact Aidvers</a>
     </nav>
   </header>
 
   <main id="top" class="wrap">
+    <!-- TOP HERO PORTION (Kept Intact + Enhanced for Apps Discovery) -->
     <section class="hero" aria-label="Introduction">
       <div>
         <div class="eyebrow-badge">
           <span class="status-dot"></span>
-          <span>Digital Engineering &bull; Android &bull; Edge AI</span>
+          <span>Aidvers App Hub &bull; Direct GitHub APKs &bull; Edge AI</span>
         </div>
 
         <h1>Apps, APIs &amp; <span class="accent">AI Systems</span> Built for Real Use.</h1>
         <p class="hero-copy">
-          Aidvers designs and ships native Android applications, Cloudflare Workers APIs, multilingual publishing platforms, and AI-powered tools — moving from idea to automated cloud release with disciplined readability and clean architecture.
+          Aidvers designs and ships native Android applications, Cloudflare Workers APIs, multilingual web platforms, and AI-powered tools. Try our free demo APKs directly from GitHub — and if you love them, support our official Google Play Store launch.
         </p>
 
         <div class="cta-row">
-          <a href="#work" class="btn btn-primary">Explore Case Studies</a>
-          <a href="#contact" class="btn btn-secondary">Discuss a Project</a>
+          <a href="#apps" class="btn btn-primary">Download Demo APKs</a>
+          <a href="#playstore-support" class="btn btn-emerald">Support Play Store Launch</a>
+          <a href="#share-studio" class="btn btn-secondary">Share Graphic</a>
         </div>
 
         <div class="proof-strip">
           <div class="proof-item">
+            <strong id="statApps">8</strong>
+            <span>Downloadable Android Apps</span>
+          </div>
+          <div class="proof-item">
             <strong id="statProjects">13</strong>
-            <span>Documented builds &amp; prototypes</span>
+            <span>Total builds &amp; prototypes</span>
           </div>
           <div class="proof-item">
-            <strong id="statMilestones">7</strong>
-            <span>Dec 2026 delivery milestones</span>
+            <strong>GitHub</strong>
+            <span>Direct verified APK releases</span>
           </div>
           <div class="proof-item">
-            <strong>4 Stacks</strong>
-            <span>Android, Workers, AI &amp; Web</span>
-          </div>
-          <div class="proof-item">
-            <strong>3 Clouds</strong>
-            <span>D1, Supabase &amp; Firebase</span>
+            <strong>Play Store</strong>
+            <span>Community-backed launch</span>
           </div>
         </div>
       </div>
 
+      <!-- Stationary showcase box housing the always-animated Aidvers SVG logo -->
       <aside class="logo-panel" aria-label="Aidvers Animated Identity">
-        <div class="logo-stage" role="img" aria-label="Always-animated Aidvers logo with crystalline geometric A portal, orbiting rings, energy nodes, and pulsing AI spark core">
+        <div class="logo-stage" role="img" aria-label="Always-animated Aidvers logo">
           <div class="aura-ring" aria-hidden="true"></div>
           <div class="aura-ring inner" aria-hidden="true"></div>
 
@@ -921,12 +1710,276 @@
       </aside>
     </section>
 
+    <!-- ================================================================
+         MAIN FOCUS: ANDROID APPS VISUAL SHOWCASE & DIRECT GITHUB APK
+         ================================================================ -->
+    <section id="apps" class="section">
+      <div class="section-head">
+        <div class="section-head-copy">
+          <div class="eyebrow">Featured Android Apps &bull; Free Demo APKs</div>
+          <h2>Try Our Apps Directly on Your Phone</h2>
+          <p class="section-desc">Explore visual previews and full details of the Android apps built by Aidvers. Tap <strong>Download APK</strong> on any app to download the official release directly from GitHub, test the demo, and tell us which ones you want on Google Play Store.</p>
+        </div>
+        <a href="#install-guide" class="btn btn-secondary">See Visual Install Guide &darr;</a>
+      </div>
+
+      <div class="apps-banner">
+        <div class="apps-banner-text">
+          <div class="apps-banner-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+          </div>
+          <span><strong>Direct GitHub APK Releases:</strong> Every Download button pulls directly from our official GitHub release. New to APK installs? Follow the 4-step graphic guide right below.</span>
+        </div>
+        <a href="#playstore-support" class="project-link">Support Play Store Launch &rarr;</a>
+      </div>
+
+      <div class="app-grid" id="appGrid"></div>
+    </section>
+
+    <!-- ================================================================
+         VISUAL STEP-BY-STEP APK INSTALLATION GUIDE (WITH GRAPHICS)
+         ================================================================ -->
+    <section id="install-guide" class="section">
+      <div class="section-head">
+        <div class="section-head-copy">
+          <div class="eyebrow">Visual Installation Guide</div>
+          <h2>How to Install Aidvers APK in 4 Easy Steps</h2>
+          <p class="section-desc">Because these apps are early demo releases hosted on GitHub before our Play Store launch, Android asks for a quick one-time permission. Just follow the visuals below:</p>
+        </div>
+      </div>
+
+      <div class="install-grid">
+        <!-- Step 1 Graphic -->
+        <article class="install-card">
+          <div class="install-graphic" aria-hidden="true">
+            <svg viewBox="0 0 240 165" fill="none">
+              <rect x="64" y="10" width="112" height="145" rx="18" fill="#080e24" stroke="#38bdf8" stroke-width="2"/>
+              <rect x="102" y="18" width="36" height="4" rx="2" fill="#334155"/>
+              <rect x="76" y="34" width="88" height="42" rx="10" fill="#0f1b3d" stroke="rgba(0,229,255,0.35)"/>
+              <circle cx="96" cy="55" r="10" fill="rgba(0,229,255,0.2)"/>
+              <path d="M96 49v10m0 0l-4-4m4 4l4-4" stroke="#00e5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="112" y="47" width="42" height="6" rx="3" fill="#e2e8f0"/>
+              <rect x="112" y="58" width="28" height="5" rx="2.5" fill="#64748b"/>
+              <rect x="76" y="88" width="88" height="28" rx="8" fill="url(#gStep1)"/>
+              <text x="120" y="106" text-anchor="middle" fill="#050814" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="700">Download APK</text>
+              <rect x="76" y="128" width="88" height="7" rx="3.5" fill="#1e293b"/>
+              <rect x="76" y="128" width="64" height="7" rx="3.5" fill="#00e5ff"/>
+              <defs>
+                <linearGradient id="gStep1" x1="76" y1="88" x2="164" y2="116" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#00e5ff"/><stop offset="1" stop-color="#6366f1"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div>
+            <div class="install-step-badge">Step 01</div>
+            <h3>Tap Download APK</h3>
+            <p>Click the <strong>Download APK</strong> button on any app above. The official <code>.apk</code> file downloads straight from GitHub Releases.</p>
+          </div>
+        </article>
+
+        <!-- Step 2 Graphic -->
+        <article class="install-card">
+          <div class="install-graphic" aria-hidden="true">
+            <svg viewBox="0 0 240 165" fill="none">
+              <rect x="64" y="10" width="112" height="145" rx="18" fill="#080e24" stroke="#818cf8" stroke-width="2"/>
+              <rect x="102" y="18" width="36" height="4" rx="2" fill="#334155"/>
+              <rect x="74" y="34" width="92" height="52" rx="10" fill="#131f47" stroke="#00e5ff" stroke-width="1.5"/>
+              <rect x="82" y="44" width="22" height="22" rx="6" fill="rgba(52,211,153,0.2)" stroke="#34d399"/>
+              <text x="93" y="58" text-anchor="middle" fill="#6ee7b7" font-family="Space Grotesk, sans-serif" font-size="8" font-weight="700">APK</text>
+              <rect x="110" y="46" width="48" height="6" rx="3" fill="#ffffff"/>
+              <rect x="110" y="56" width="34" height="5" rx="2.5" fill="#94a3b8"/>
+              <text x="120" y="79" text-anchor="middle" fill="#00e5ff" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="700">File downloaded · Open</text>
+              <circle cx="145" cy="86" r="14" fill="rgba(0,229,255,0.2)" stroke="#00e5ff" stroke-dasharray="3 3"/>
+              <circle cx="145" cy="86" r="5" fill="#00e5ff"/>
+              <rect x="78" y="104" width="84" height="36" rx="8" fill="#0d1533"/>
+              <rect x="86" y="114" width="50" height="5" rx="2.5" fill="#475569"/>
+              <rect x="86" y="124" width="68" height="5" rx="2.5" fill="#334155"/>
+            </svg>
+          </div>
+          <div>
+            <div class="install-step-badge">Step 02</div>
+            <h3>Open the APK File</h3>
+            <p>Tap <strong>Open</strong> on the browser download banner (or open your phone's <strong>Downloads / Files</strong> folder and tap the APK file).</p>
+          </div>
+        </article>
+
+        <!-- Step 3 Graphic -->
+        <article class="install-card">
+          <div class="install-graphic" aria-hidden="true">
+            <svg viewBox="0 0 240 165" fill="none">
+              <rect x="64" y="10" width="112" height="145" rx="18" fill="#080e24" stroke="#ec4899" stroke-width="2"/>
+              <rect x="102" y="18" width="36" height="4" rx="2" fill="#334155"/>
+              <text x="120" y="42" text-anchor="middle" fill="#e2e8f0" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="700">Install Unknown Apps</text>
+              <rect x="75" y="54" width="90" height="42" rx="10" fill="#131f47" stroke="rgba(236,72,153,0.45)"/>
+              <text x="83" y="72" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="7.5" font-weight="600">Allow from</text>
+              <text x="83" y="83" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="7.5" font-weight="600">this source</text>
+              <rect x="131" y="66" width="28" height="16" rx="8" fill="#00e5ff"/>
+              <circle cx="151" cy="74" r="6" fill="#050814"/>
+              <path d="M98 114l8-8 8 8" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="78" y="122" width="84" height="20" rx="6" fill="rgba(52,211,153,0.14)"/>
+              <text x="120" y="135" text-anchor="middle" fill="#6ee7b7" font-family="Space Grotesk, sans-serif" font-size="8.5" font-weight="700">One-time permission</text>
+            </svg>
+          </div>
+          <div>
+            <div class="install-step-badge">Step 03</div>
+            <h3>Allow Unknown Sources</h3>
+            <p>If prompted, tap <strong>Settings</strong> and switch ON <strong>"Allow from this source"</strong> for Chrome/Files, then press Back.</p>
+          </div>
+        </article>
+
+        <!-- Step 4 Graphic -->
+        <article class="install-card">
+          <div class="install-graphic" aria-hidden="true">
+            <svg viewBox="0 0 240 165" fill="none">
+              <rect x="64" y="10" width="112" height="145" rx="18" fill="#080e24" stroke="#34d399" stroke-width="2"/>
+              <rect x="102" y="18" width="36" height="4" rx="2" fill="#334155"/>
+              <circle cx="120" cy="64" r="24" fill="rgba(52,211,153,0.16)" stroke="#34d399" stroke-width="2"/>
+              <path d="M110 64l7 7 14-15" stroke="#34d399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="120" y="104" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="700">App Installed!</text>
+              <rect x="80" y="116" width="80" height="26" rx="8" fill="url(#gStep4)"/>
+              <text x="120" y="133" text-anchor="middle" fill="#04130d" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700">Open Demo</text>
+              <defs>
+                <linearGradient id="gStep4" x1="80" y1="116" x2="160" y2="142" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#34d399"/><stop offset="1" stop-color="#00e5ff"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div>
+            <div class="install-step-badge">Step 04</div>
+            <h3>Tap Install &amp; Try Demo</h3>
+            <p>Tap <strong>Install</strong> &rarr; <strong>Open</strong>. Explore the app freely, and if you like it, tap Support below to bring it to Play Store!</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="install-note">
+        <span aria-hidden="true">&#128737;</span>
+        <span><strong>Play Protect Tip:</strong> If Google Play Protect shows "Unrecognized app developer" because the app is not on Play Store yet, simply tap <strong>More details &rarr; Install anyway</strong>. All APKs are signed directly via our automated GitHub Actions builds.</span>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PLAY STORE LAUNCH SUPPORT SECTION
+         ================================================================ -->
+    <section id="playstore-support" class="section">
+      <div class="playstore-box">
+        <div>
+          <div class="play-pill">
+            <span>&#9654;</span>
+            <span>Google Play Store Community Goal</span>
+          </div>
+          <h2>We Plan to Launch on Play Store — Only With Your Support!</h2>
+          <p class="section-desc" style="margin-bottom: 18px;">
+            Publishing and maintaining apps on Google Play Store takes real commitment. Try our free demo APKs first. If you find them genuinely useful and smooth to use, give us your support below and share <strong>aidvers.com</strong> with friends!
+          </p>
+          <ul class="work-points" style="margin-bottom: 20px;">
+            <li>Test any demo APK free with zero signup walls.</li>
+            <li>Vote for the app you want published on Google Play Store first.</li>
+            <li>Share our visual graphic card on WhatsApp, Facebook, or Instagram to help us reach more testers.</li>
+          </ul>
+          <a href="#share-studio" class="btn btn-primary">Share Our Graphic Card &rarr;</a>
+        </div>
+
+        <div class="support-card-right">
+          <div class="support-meter-top">
+            <div>
+              <div class="support-count" id="supportCount">128</div>
+              <div style="font-size: 0.78rem; color: var(--text-secondary);">Community Supporters</div>
+            </div>
+            <div class="support-goal">Goal: 500 Testers</div>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill" id="supportBar"></div>
+          </div>
+
+          <label class="vote-select-label" for="voteAppSelect">Which app should hit Play Store first?</label>
+          <select id="voteAppSelect" class="vote-select"></select>
+
+          <button type="button" class="support-btn" id="supportBtn">
+            <span id="supportBtnIcon">&#128077;</span>
+            <span id="supportBtnText">I Tried the Demo &amp; Support Play Store Launch</span>
+          </button>
+          <div class="support-feedback" id="supportFeedback" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ATTRACTIVE GRAPHIC SHARE STUDIO (WHATSAPP / FB / INSTAGRAM)
+         ================================================================ -->
+    <section id="share-studio" class="section">
+      <div class="section-head">
+        <div class="section-head-copy">
+          <div class="eyebrow">Spread the Word &bull; Graphic + Website Link</div>
+          <h2>Share With an Eye-Catching Graphic Card</h2>
+          <p class="section-desc">Don't share a boring plain link! Pick an app (or the full Aidvers showcase) to generate an attractive HD graphic card that instantly communicates the idea — ready to share on <strong>WhatsApp, Facebook, and Instagram</strong> along with <strong>https://aidvers.com</strong>.</p>
+        </div>
+      </div>
+
+      <div class="share-studio">
+        <div class="canvas-stage">
+          <canvas id="shareCanvas" width="1080" height="1080" aria-label="Generated Aidvers promotional share graphic"></canvas>
+          <div class="canvas-caption-note">Live HD Graphic Poster (auto-updated with your selected app &amp; aidvers.com link)</div>
+        </div>
+
+        <div class="share-controls">
+          <div class="control-group">
+            <label for="shareAppSelect">1. Choose Graphic Subject</label>
+            <select id="shareAppSelect" class="vote-select" style="margin-bottom: 0;"></select>
+          </div>
+
+          <div class="control-group">
+            <label>2. Poster Format</label>
+            <div class="format-toggle">
+              <button type="button" class="format-btn active" data-format="square">Square (1080&times;1080) &middot; IG / WA</button>
+              <button type="button" class="format-btn" data-format="wide">Banner (1200&times;630) &middot; FB / WA</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>3. Ready-to-Share Caption + Link</label>
+            <div class="share-caption-preview" id="shareCaptionPreview"></div>
+          </div>
+
+          <div class="control-group">
+            <label>4. Share Graphic + Link Directly</label>
+            <div class="social-btn-grid">
+              <button type="button" class="social-btn social-wa" id="btnShareWA">
+                <span>WhatsApp</span>
+              </button>
+              <button type="button" class="social-btn social-fb" id="btnShareFB">
+                <span>Facebook</span>
+              </button>
+              <button type="button" class="social-btn social-ig" id="btnShareIG">
+                <span>Instagram</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="share-secondary-row">
+            <button type="button" class="btn btn-primary" id="btnNativeShare">Share Image + Link (Mobile)</button>
+            <button type="button" class="btn btn-secondary" id="btnDownloadGraphic">Download HD Graphic PNG</button>
+          </div>
+          <div class="copy-feedback" id="shareFeedback" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ALL VERIFIED PROJECTS & CASE STUDIES (PRESERVED BELOW)
+         ================================================================ -->
     <section id="work" class="section">
       <div class="section-head">
         <div class="section-head-copy">
-          <div class="eyebrow">Selected Work &amp; Case Studies</div>
-          <h2>Shipped Systems, Apps &amp; Prototypes</h2>
-          <p class="section-desc">Explore verified software products built with AI-assisted engineering — click any card for the full technical case study covering problem, architecture, and deliverables.</p>
+          <div class="eyebrow">Full Portfolio &amp; Case Studies</div>
+          <h2>All Shipped Systems, Apps &amp; Prototypes</h2>
+          <p class="section-desc">Explore every verified Aidvers software product — click any card for the full technical case study covering problem, architecture, and deliverables.</p>
         </div>
       </div>
 
@@ -938,6 +1991,7 @@
       <div class="work-grid" id="workGrid"></div>
     </section>
 
+    <!-- Engineering Milestones -->
     <section id="milestones" class="section">
       <div class="section-head">
         <div class="section-head-copy">
@@ -946,152 +2000,16 @@
           <p class="section-desc">Documented build milestones across native Android, serverless edge backends, real-time AI streaming, and automated mobile-to-cloud CI/CD.</p>
         </div>
       </div>
-
       <div class="timeline" id="milestonesList"></div>
     </section>
 
-    <section id="capabilities" class="section">
-      <div class="section-head">
-        <div class="section-head-copy">
-          <div class="eyebrow">Capabilities</div>
-          <h2>What Aidvers Builds</h2>
-          <p class="section-desc">Practical, maintainable engineering covering product UI, native Android apps, serverless edge APIs, and automated AI workflows.</p>
-        </div>
-      </div>
-
-      <div class="cap-grid">
-        <article class="cap-card">
-          <div class="icon-box" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="6" y="2" width="12" height="20" rx="2.2"/>
-              <line x1="12" y1="18" x2="12.01" y2="18"/>
-            </svg>
-          </div>
-          <h3>Native Android Apps</h3>
-          <p>Kotlin, Jetpack Compose, and Material 3 apps targeting Android 16 (API 36) with local storage, notifications, and OTA updaters.</p>
-        </article>
-
-        <article class="cap-card">
-          <div class="icon-box" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="16 18 22 12 16 6"/>
-              <polyline points="8 6 2 12 8 18"/>
-            </svg>
-          </div>
-          <h3>Edge APIs &amp; Data</h3>
-          <p>Cloudflare Workers backends paired with D1 SQLite, Supabase Row Level Security, or Firebase Firestore for reliable cloud sync.</p>
-        </article>
-
-        <article class="cap-card">
-          <div class="icon-box" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3z"/>
-            </svg>
-          </div>
-          <h3>AI &amp; Automation</h3>
-          <p>Gemini Live voice streaming, vision/tool calling, ML Kit on-device OCR, structured JSON market scanners, and Telegram webhooks.</p>
-        </article>
-
-        <article class="cap-card">
-          <div class="icon-box" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="9"/>
-              <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
-            </svg>
-          </div>
-          <h3>Web &amp; 3D Prototypes</h3>
-          <p>Fast edge-hosted websites, multilingual publishing portals, animated SVG identities, and interactive Three.js browser experiences.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="ecosystem" class="section">
-      <div class="section-head">
-        <div class="section-head-copy">
-          <div class="eyebrow">Architecture Overview</div>
-          <h2>Inside the Aidvers Stack</h2>
-          <p class="section-desc">Select a layer below to inspect how Aidvers projects are structured, tested, and shipped across platforms.</p>
-        </div>
-      </div>
-
-      <div class="explorer">
-        <div class="tab-row" role="tablist" aria-label="Aidvers Stack Layers">
-          <button class="arch-tab active" data-layer="mobile" type="button" role="tab" aria-selected="true">
-            Mobile Apps
-            <span>Kotlin &amp; Compose (API 36)</span>
-          </button>
-          <button class="arch-tab" data-layer="edge" type="button" role="tab" aria-selected="false">
-            Edge &amp; Cloud
-            <span>Workers, D1 &amp; Supabase</span>
-          </button>
-          <button class="arch-tab" data-layer="ai" type="button" role="tab" aria-selected="false">
-            AI Pipelines
-            <span>Live Audio, OCR &amp; Bots</span>
-          </button>
-          <button class="arch-tab" data-layer="web" type="button" role="tab" aria-selected="false">
-            Web &amp; CI/CD
-            <span>Wrangler &amp; GitHub Actions</span>
-          </button>
-        </div>
-
-        <div class="arch-panel" role="tabpanel">
-          <div>
-            <h3 id="archTitle">Mobile Apps</h3>
-            <p id="archDesc"></p>
-          </div>
-          <div class="spec-grid">
-            <div class="spec-box">
-              <div class="spec-label">Representative Builds</div>
-              <div class="spec-val" id="archDeliverables"></div>
-            </div>
-            <div class="spec-box">
-              <div class="spec-label">Engineering Standard</div>
-              <div class="spec-val" id="archStandard"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="process" class="section">
-      <div class="section-head">
-        <div class="section-head-copy">
-          <div class="eyebrow">How We Work</div>
-          <h2>Consistent Delivery Standard</h2>
-          <p class="section-desc">Every build — from small prototype to multi-role business platform — follows a predictable four-step shipping loop.</p>
-        </div>
-      </div>
-
-      <div class="process-grid">
-        <article class="process-step">
-          <div class="step-num">01 / SCOPE</div>
-          <h3>Define the Workflow</h3>
-          <p>Map user roles, offline needs, data schemas, and security boundaries before writing production code.</p>
-        </article>
-        <article class="process-step">
-          <div class="step-num">02 / BUILD</div>
-          <h3>AI-Accelerated Engineering</h3>
-          <p>Develop modular Kotlin, JS, or Worker services rapidly with version control and human code review at each phase.</p>
-        </article>
-        <article class="process-step">
-          <div class="step-num">03 / VERIFY</div>
-          <h3>Real-Device QA</h3>
-          <p>Validate on real phones for readability, edge-to-edge layout safety, permissions, contrast, and calm motion.</p>
-        </article>
-        <article class="process-step">
-          <div class="step-num">04 / RELEASE</div>
-          <h3>Automated CI/CD &amp; OTA</h3>
-          <p>Ship via GitHub Actions signed builds, in-app update metadata, and Cloudflare edge deployment pipelines.</p>
-        </article>
-      </div>
-    </section>
-
+    <!-- Contact / Project Brief Composer -->
     <section id="contact" class="section">
       <div class="contact-grid">
         <div class="contact-info">
           <div class="eyebrow">Work With Aidvers</div>
-          <h2>Have a Product or Tool to Build?</h2>
-          <p>Whether you need a native Android business app, a Cloudflare Workers backend, a multilingual web platform, or a custom AI workflow, draft a quick brief below and reach out.</p>
+          <h2>Feedback, Support or a Custom Build?</h2>
+          <p>Want to share demo feedback, suggest a feature before Play Store launch, or build a custom Android app, edge API, or AI tool? Draft a quick message below.</p>
           <div class="contact-actions">
             <button class="btn btn-secondary" id="copyDomainBtn" type="button">Copy aidvers.com</button>
             <a class="btn btn-secondary" id="githubLink" href="#" target="_blank" rel="noopener noreferrer" hidden>View GitHub</a>
@@ -1100,16 +2018,16 @@
         </div>
 
         <div class="brief-box">
-          <span class="brief-label">Quick Project Brief</span>
+          <span class="brief-label">Quick Message / Brief</span>
           <div class="service-picks" id="servicePicks">
-            <button class="pick-btn active" data-service="Native Android App" type="button">Android App</button>
+            <button class="pick-btn active" data-service="App Demo Feedback" type="button">Demo Feedback</button>
+            <button class="pick-btn" data-service="Native Android App" type="button">Android App</button>
             <button class="pick-btn" data-service="Business System &amp; Edge API" type="button">Business API</button>
             <button class="pick-btn" data-service="AI Tool / Automation" type="button">AI &amp; Automation</button>
-            <button class="pick-btn" data-service="Website / Publishing Platform" type="button">Web Platform</button>
           </div>
-          <textarea class="brief-input" id="briefNotes" placeholder="Briefly describe what you want to build (goal, key features, or target timeline)..."></textarea>
+          <textarea class="brief-input" id="briefNotes" placeholder="Tell us your feedback on the demo apps or describe what you want to build..."></textarea>
           <div class="brief-btns">
-            <button class="btn btn-primary" id="copyBriefBtn" type="button">Copy Project Brief</button>
+            <button class="btn btn-primary" id="copyBriefBtn" type="button">Copy Message</button>
             <a class="btn btn-secondary" id="emailBriefBtn" href="#" hidden>Send via Email</a>
           </div>
           <div class="copy-feedback" id="briefFeedback" aria-live="polite" style="margin-top: 8px;"></div>
@@ -1122,12 +2040,13 @@
     <div class="wrap foot-row">
       <div>
         <span class="foot-brand">AIDVERS</span>
-        <span style="margin-left: 12px;">Android Apps &bull; Edge APIs &bull; AI Systems &bull; Web Platforms</span>
+        <span style="margin-left: 12px;">Android Apps &bull; Direct GitHub APKs &bull; Edge APIs &bull; AI Systems</span>
       </div>
-      <div>&copy; <span id="year">2026</span> aidvers.com</div>
+      <div>&copy; <span id="year">2027</span> aidvers.com</div>
     </div>
   </footer>
 
+  <!-- Case Study Modal -->
   <div class="modal-backdrop" id="caseModal" hidden aria-hidden="true">
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-top">
@@ -1160,19 +2079,280 @@
       <div class="tags" id="modalStack"></div>
 
       <div class="modal-actions">
-        <a class="btn btn-primary" id="modalLiveLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Visit Live Project &#8599;</a>
+        <a class="btn btn-primary" id="modalLiveLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Visit / Download &#8599;</a>
         <button class="btn btn-secondary" id="modalCopyRef" type="button">Request Similar Build</button>
       </div>
       <div class="copy-feedback" id="modalFeedback" aria-live="polite" style="margin-top: 8px;"></div>
     </div>
   </div>
 
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script>
+    /* =====================================================================
+       EASY CONFIGURATION — Update your GitHub APK direct download links here!
+       Format for direct GitHub release APK download:
+       https://github.com/YOUR_USERNAME/REPO_NAME/releases/latest/download/app-release.apk
+       ===================================================================== */
     const CONFIG = {
       domain: 'aidvers.com',
-      contactEmail: '',
-      githubUrl: ''
+      siteUrl: 'https://aidvers.com',
+      contactEmail: '', // e.g. 'hello@aidvers.com'
+      githubUrl: ''     // e.g. 'https://github.com/YOUR_USERNAME'
     };
+
+    const ANDROID_APPS = [
+      {
+        id: 'malayalam-launcher',
+        name: 'Malayalam Launcher',
+        tagline: 'Bilingual Android 16 Home Screen with Kollavarsham Calendar',
+        category: 'Personalization',
+        version: 'API 36 · Active',
+        size: '~12 MB',
+        androidReq: 'Android 10+',
+        accent: '#00e5ff',
+        glow: 'rgba(0, 229, 255, 0.28)',
+        description: 'Custom Material You launcher built for Malayalam users featuring live Kollavarsham date & nakshatra, touch-drag Malayalam alphabet drawer, Quick Edge Panel, and 5 themes.',
+        features: [
+          'Live Kollavarsham Malayalam calendar, nakshatra & 5-city World Clock',
+          'Bilingual app drawer with instant Malayalam alphabet scrubber',
+          '7-panel Quick Edge Panel, snowfall effect & built-in GitHub updater'
+        ],
+        apkUrl: 'https://github.com/YOUR_USERNAME/malayalam-launcher/releases/latest/download/app-release.apk',
+        mockup: `
+          <div style="display:flex;justify-content:space-between;font-size:8px;color:#94a3b8;margin-bottom:6px;"><span>10:08</span><span>5G &#9679;</span></div>
+          <div style="background:linear-gradient(135deg,rgba(0,229,255,0.2),rgba(79,70,229,0.25));border:1px solid rgba(0,229,255,0.35);border-radius:9px;padding:7px;margin-bottom:8px;">
+            <div style="font-size:7px;color:#7dd3fc;text-transform:uppercase;letter-spacing:.08em;">Kollavarsham</div>
+            <div style="font-size:11px;font-weight:700;color:#fff;">Dhanu 17 · Rohini</div>
+            <div style="font-size:7.5px;color:#cbd5e1;">28°C · Kerala</div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
+            <div style="height:22px;border-radius:6px;background:rgba(0,229,255,0.28);"></div>
+            <div style="height:22px;border-radius:6px;background:rgba(124,58,237,0.35);"></div>
+            <div style="height:22px;border-radius:6px;background:rgba(236,72,153,0.32);"></div>
+            <div style="height:22px;border-radius:6px;background:rgba(52,211,153,0.28);"></div>
+            <div style="height:22px;border-radius:6px;background:rgba(251,191,36,0.28);"></div>
+            <div style="height:22px;border-radius:6px;background:rgba(56,189,248,0.28);"></div>
+            <div style="height:22px;border-radius:6px;background:rgba(167,139,250,0.3);"></div>
+            <div style="height:22px;border-radius:6px;background:rgba(244,114,182,0.28);"></div>
+          </div>
+        `
+      },
+      {
+        id: 'simple-hrm',
+        name: 'Simple HRM',
+        tagline: 'Team HR, Payroll & Cloud Document Compliance',
+        category: 'Business',
+        version: 'v1.0.9',
+        size: '~14 MB',
+        androidReq: 'Android 10+',
+        accent: '#34d399',
+        glow: 'rgba(52, 211, 153, 0.28)',
+        description: 'Complete Admin & Staff HR platform backed by Cloudflare Workers & D1 SQLite. Tracks staff/vehicle document expiries, cloud PDFs, OT, advances, and payroll exports.',
+        features: [
+          'Till-Today & Full-Month payroll engine with WhatsApp & CSV export',
+          'Cloud PDF storage inside Cloudflare D1 (no paid storage card needed)',
+          '6-hour automated document expiry notification scheduler'
+        ],
+        apkUrl: 'https://github.com/YOUR_USERNAME/simple-hrm/releases/latest/download/app-release.apk',
+        mockup: `
+          <div style="font-size:8px;color:#6ee7b7;font-weight:700;margin-bottom:6px;">SIMPLE HRM · ADMIN</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:7px;">
+            <div style="background:rgba(52,211,153,0.14);border:1px solid rgba(52,211,153,0.3);border-radius:8px;padding:6px;">
+              <div style="font-size:7px;color:#94a3b8;">Active Staff</div>
+              <div style="font-size:12px;font-weight:700;color:#fff;">24</div>
+            </div>
+            <div style="background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.3);border-radius:8px;padding:6px;">
+              <div style="font-size:7px;color:#94a3b8;">Expiring Docs</div>
+              <div style="font-size:12px;font-weight:700;color:#fcd34d;">3 Alerts</div>
+            </div>
+          </div>
+          <div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:7px;font-size:7.5px;color:#e2e8f0;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>Payroll Engine</span><span style="color:#34d399;">Synced</span></div>
+            <div style="height:5px;border-radius:99px;background:#1e293b;overflow:hidden;"><div style="width:78%;height:100%;background:#34d399;"></div></div>
+          </div>
+        `
+      },
+      {
+        id: 'dailey-budget',
+        name: 'Dailey — Budget & Finance',
+        tagline: 'Clean 4-Card Multi-Currency Personal Finance',
+        category: 'Finance',
+        version: 'Phase 2',
+        size: '~11 MB',
+        androidReq: 'Android 10+',
+        accent: '#818cf8',
+        glow: 'rgba(129, 140, 248, 0.3)',
+        description: 'Zero-clutter personal finance app supporting SAR, INR, and USD with offline-first SQLite speed, built-in calculator, CSV export, and secure Supabase RLS sync.',
+        features: [
+          '4-Card clarity: Net Balance, Income Pools, Expense Bar & Accounts',
+          'Multi-currency support (SAR, INR, USD) with instant category logging',
+          'Offline-first SQLite storage synced safely via Supabase RLS'
+        ],
+        apkUrl: 'https://github.com/YOUR_USERNAME/dailey-budget/releases/latest/download/app-release.apk',
+        mockup: `
+          <div style="font-size:8px;color:#a5b4fc;font-weight:700;margin-bottom:6px;">DAILEY · SAR / INR</div>
+          <div style="background:linear-gradient(135deg,rgba(79,70,229,0.35),rgba(0,229,255,0.18));border-radius:9px;padding:8px;margin-bottom:7px;">
+            <div style="font-size:7px;color:#cbd5e1;">Net Balance</div>
+            <div style="font-size:13px;font-weight:700;color:#fff;">&#8377; 1,42,850</div>
+          </div>
+          <div style="display:flex;gap:5px;margin-bottom:6px;">
+            <div style="flex:1;background:rgba(52,211,153,0.14);border-radius:6px;padding:5px;font-size:7px;color:#6ee7b7;">+ Income</div>
+            <div style="flex:1;background:rgba(236,72,153,0.14);border-radius:6px;padding:5px;font-size:7px;color:#f9a8d4;">- Expense</div>
+          </div>
+          <div style="height:6px;border-radius:99px;background:#1e293b;overflow:hidden;"><div style="width:62%;height:100%;background:linear-gradient(90deg,#818cf8,#00e5ff);"></div></div>
+        `
+      },
+      {
+        id: 'daily-savings',
+        name: 'Daily Savings',
+        tagline: 'Automated Bank SMS + ML Kit OCR Savings Tracker',
+        category: 'Finance',
+        version: 'v1.0',
+        size: '~16 MB',
+        androidReq: 'Android 10+',
+        accent: '#fbbf24',
+        glow: 'rgba(251, 191, 36, 0.25)',
+        description: 'Accountability-first daily saving app that detects real bank deposits via smart SMS parsing, verifies payment screenshots on-device with ML Kit OCR, and syncs to Firestore.',
+        features: [
+          'Smart bank credit/debit SMS detector ignoring OTPs & spam promos',
+          'On-device ML Kit OCR receipt screenshot verification',
+          'Daily AlarmManager reminders & PIN-protected Admin controls'
+        ],
+        apkUrl: 'https://github.com/YOUR_USERNAME/daily-savings/releases/latest/download/app-release.apk',
+        mockup: `
+          <div style="font-size:8px;color:#fcd34d;font-weight:700;margin-bottom:6px;">DAILY SAVINGS · OCR</div>
+          <div style="background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.34);border-radius:9px;padding:7px;margin-bottom:7px;">
+            <div style="font-size:7px;color:#fde68a;">Today's Deposit Verified</div>
+            <div style="font-size:12px;font-weight:700;color:#fff;">&#10003; OCR Matched</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:7.5px;color:#cbd5e1;margin-bottom:4px;"><span>Streak</span><span style="color:#34d399;font-weight:700;">21 Days</span></div>
+          <div style="height:6px;border-radius:99px;background:#1e293b;overflow:hidden;"><div style="width:84%;height:100%;background:#fbbf24;"></div></div>
+        `
+      },
+      {
+        id: 'launchpad-notepad',
+        name: 'Launchpad Notepad',
+        tagline: 'Floating Overlay Bubble & Encrypted Notes',
+        category: 'Productivity',
+        version: 'Phase 6',
+        size: '~10 MB',
+        androidReq: 'Android 10+',
+        accent: '#ec4899',
+        glow: 'rgba(236, 72, 153, 0.28)',
+        description: 'Capture notes anywhere without leaving your current app using a draggable floating bubble, rich-text formatting, smart paste-split checklists, photo notes, and AES encryption.',
+        features: [
+          'Draggable Floating Overlay Bubble with size & opacity controls',
+          'Rich-text editor (Bold/Italic/Fonts) + AES encrypted share & PIN lock',
+          'Smart paste-to-checklist splitter, photo attachments & 5 themes'
+        ],
+        apkUrl: 'https://github.com/YOUR_USERNAME/launchpad-notepad/releases/latest/download/app-release.apk',
+        mockup: `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span style="font-size:8px;color:#f9a8d4;font-weight:700;">LAUNCHPAD NOTES</span>
+            <span style="width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,#ec4899,#7c3aed);display:inline-grid;place-items:center;font-size:9px;color:#fff;">+</span>
+          </div>
+          <div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:7px;font-size:7.5px;color:#e2e8f0;margin-bottom:6px;">
+            <div style="font-weight:700;margin-bottom:3px;">&#128274; Quick Checklist</div>
+            <div style="color:#6ee7b7;">&#9745; Encrypted Backup</div>
+            <div style="color:#94a3b8;">&#9744; Floating Bubble On</div>
+          </div>
+          <div style="display:flex;gap:4px;"><span style="padding:2px 6px;border-radius:4px;background:rgba(236,72,153,0.2);font-size:7px;color:#fbcfe8;">B</span><span style="padding:2px 6px;border-radius:4px;background:rgba(255,255,255,0.08);font-size:7px;">I</span><span style="padding:2px 6px;border-radius:4px;background:rgba(255,255,255,0.08);font-size:7px;">U</span></div>
+        `
+      },
+      {
+        id: 'habitflow',
+        name: 'HabitFlow',
+        tagline: 'All-in-One Habits, Skill Timer, Goals & Sleep',
+        category: 'Lifestyle',
+        version: 'Build 1',
+        size: '~9 MB',
+        androidReq: 'Android 10+',
+        accent: '#38bdf8',
+        glow: 'rgba(56, 189, 248, 0.28)',
+        description: 'Replace 5 separate tracker apps with one clean 4-tab Android app covering daily habits, quit counters, live skill timers, workouts, sleep, and interactive reminder notifications.',
+        features: [
+          'Visual activity heatmap, consistency score & live skill timer',
+          'Notification shade Done / Snooze 15m quick actions',
+          'Supabase RLS cloud schema & automatic update.json release alerts'
+        ],
+        apkUrl: 'https://github.com/YOUR_USERNAME/habitflow/releases/latest/download/app-release.apk',
+        mockup: `
+          <div style="font-size:8px;color:#7dd3fc;font-weight:700;margin-bottom:6px;">HABITFLOW · TODAY</div>
+          <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:8px;">
+            <span style="height:12px;border-radius:3px;background:#0ea5e9;"></span>
+            <span style="height:12px;border-radius:3px;background:#38bdf8;"></span>
+            <span style="height:12px;border-radius:3px;background:#0284c7;"></span>
+            <span style="height:12px;border-radius:3px;background:#34d399;"></span>
+            <span style="height:12px;border-radius:3px;background:#38bdf8;"></span>
+            <span style="height:12px;border-radius:3px;background:#1e293b;"></span>
+            <span style="height:12px;border-radius:3px;background:#34d399;"></span>
+          </div>
+          <div style="background:rgba(56,189,248,0.12);border-radius:8px;padding:7px;font-size:7.5px;color:#e0f2fe;">
+            <div style="display:flex;justify-content:space-between;"><span>Consistency</span><strong>92%</strong></div>
+            <div style="color:#94a3b8;margin-top:2px;">Skill Timer: 01:45:00</div>
+          </div>
+        `
+      },
+      {
+        id: 'sales-tracker',
+        name: 'Sales Tracker CRM',
+        tagline: 'Car Showroom Enquiry & Follow-Up Manager',
+        category: 'Business',
+        version: 'Edge Synced',
+        size: '~11 MB',
+        androidReq: 'Android 10+',
+        accent: '#a78bfa',
+        glow: 'rgba(167, 139, 250, 0.28)',
+        description: 'Fast dark Material 3 CRM built for car showroom sales teams to log customer enquiries, test drives, home/F2F visits, and follow-up remarks with Cloudflare D1 sync.',
+        features: [
+          'Instant enquiry status, remark timeline & next follow-up scheduler',
+          'Dedicated Test Drive and Home / Face-to-Face Meet toggles',
+          'Local SQLite reliability synced with Cloudflare Workers D1'
+        ],
+        apkUrl: 'https://github.com/YOUR_USERNAME/sales-tracker/releases/latest/download/app-release.apk',
+        mockup: `
+          <div style="font-size:8px;color:#c4b5fd;font-weight:700;margin-bottom:6px;">SALES CRM · D1 SYNC</div>
+          <div style="background:rgba(167,139,250,0.14);border:1px solid rgba(167,139,250,0.34);border-radius:8px;padding:7px;margin-bottom:6px;">
+            <div style="font-size:8.5px;font-weight:700;color:#fff;">Hot Enquiry · SUV</div>
+            <div style="font-size:7px;color:#cbd5e1;">Test Drive: Scheduled</div>
+          </div>
+          <div style="display:flex;gap:4px;">
+            <span style="flex:1;text-align:center;padding:4px;border-radius:6px;background:rgba(52,211,153,0.18);font-size:7px;color:#6ee7b7;">F2F Meet</span>
+            <span style="flex:1;text-align:center;padding:4px;border-radius:6px;background:rgba(0,229,255,0.18);font-size:7px;color:#7dd3fc;">Follow-Up</span>
+          </div>
+        `
+      },
+      {
+        id: 'jarvis-assistant',
+        name: 'JARVIS 2.5 AI Assistant',
+        tagline: 'Real-Time Gemini Live Voice & Screen Vision',
+        category: 'AI Assistant',
+        version: 'v2.5 Device',
+        size: '~18 MB',
+        androidReq: 'Android 10+',
+        accent: '#00e5ff',
+        glow: 'rgba(0, 229, 255, 0.32)',
+        description: 'Native always-on Android AI voice assistant streaming bidirectional audio over Gemini Live WebSockets with live Camera/Screen vision tools and WhatsApp quick replies.',
+        features: [
+          'Low-latency bidirectional voice via Gemini Live WebSockets',
+          'Live Camera2 & screen vision tools plus torch/system actions',
+          'Auto mic-yield watcher & companion remote Telemetry APK'
+        ],
+        apkUrl: 'https://github.com/YOUR_USERNAME/jarvis-assistant/releases/latest/download/app-release.apk',
+        mockup: `
+          <div style="font-size:8px;color:#00e5ff;font-weight:700;text-align:center;margin-bottom:8px;">JARVIS 2.5 · LIVE</div>
+          <div style="width:52px;height:52px;margin:0 auto 8px;border-radius:50%;background:radial-gradient(circle,#00e5ff,rgba(79,70,229,0.5) 55%,transparent 75%);border:1px solid rgba(0,229,255,0.6);display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff;">AI</div>
+          <div style="display:flex;justify-content:center;gap:3px;align-items:flex-end;height:18px;">
+            <span style="width:4px;height:8px;background:#00e5ff;border-radius:2px;"></span>
+            <span style="width:4px;height:16px;background:#6366f1;border-radius:2px;"></span>
+            <span style="width:4px;height:12px;background:#ec4899;border-radius:2px;"></span>
+            <span style="width:4px;height:18px;background:#00e5ff;border-radius:2px;"></span>
+            <span style="width:4px;height:10px;background:#818cf8;border-radius:2px;"></span>
+          </div>
+        `
+      }
+    ];
 
     const PROJECTS = [
       {
@@ -1181,15 +2361,15 @@
         category: 'Web & Publishing',
         status: 'Live',
         period: 'Dec 2026',
-        summary: 'Flagship Aidvers web showcase pairing an always-animated inline SVG identity with a calm, stationary reading interface and automated edge deploys.',
-        problem: 'Needed a memorable, animated brand identity for aidvers.com that stays readable while scrolling — plus effortless updates directly from mobile Termux.',
-        solution: 'Engineered a zero-dependency single-file HTML/CSS/JS site with inline animated vector graphics and social Open Graph preview, deployed via GitHub and Cloudflare Workers Static Assets.',
+        summary: 'Flagship Aidvers app hub & showcase pairing an always-animated inline SVG identity with visual APK downloads, graphic share studio, and automated edge deploys.',
+        problem: 'Needed a memorable, animated brand identity for aidvers.com where visitors can easily discover and download Android APKs and share visual promo graphics.',
+        solution: 'Engineered a zero-dependency single-file HTML/CSS/JS site with inline animated vector graphics and live HTML5 Canvas poster generation on Cloudflare Workers.',
         highlights: [
           'Custom animated A-portal inline SVG emblem and matching favicon',
-          'Stationary high-contrast layout designed for distraction-free reading',
-          'Automated Termux -> GitHub -> Cloudflare Workers edge deployment'
+          'Direct GitHub APK distribution with graphic install steps & Play Store support',
+          'Live HD Canvas Share Graphic generator for WhatsApp, Facebook & Instagram'
         ],
-        stack: ['HTML5 / CSS3', 'Animated SVG', 'Cloudflare Workers', 'Wrangler'],
+        stack: ['HTML5 / CSS3', 'Animated SVG', 'Canvas API', 'Cloudflare Workers'],
         liveUrl: 'https://aidvers.com'
       },
       {
@@ -1291,7 +2471,7 @@
           'Rich-text editor (B/I/U, A-/A+, Sans/Serif/Mono) with auto-save & encrypted share',
           'Smart paste-split To-Do lists, scheduled reminders, photos & 4-digit PIN lock'
         ],
-        stack: ['Kotlin', 'Jetpack Compose', 'Overlay Service', 'Encrypted Share', 'AlarmManager'],
+        stack: ['Kotlin', 'Jetpack Compose', 'Overlay Service', 'AES Encryption', 'AlarmManager'],
         liveUrl: ''
       },
       {
@@ -1414,12 +2594,6 @@
         desc: 'Shipped a dynamic news and article platform on Cloudflare Workers + D1 SQLite with 1-click English/Malayalam/Hindi switching, /admin auto-sanitizer, and Cron-powered RSS & daily history widgets.'
       },
       {
-        step: 'Dec 08–10, 2026 · AI Automation',
-        ref: 'NSE AI Scanner Bot',
-        title: 'Structured Gemini Market Scanner on Telegram',
-        desc: 'Deployed a serverless Google Apps Script scanner evaluating EMA, RSI, and intraday VWAP across 30+ NSE equities with anti-loop Telegram webhook handling.'
-      },
-      {
         step: 'Dec 15–21, 2026 · Android 16 & Interactive EdTech',
         ref: 'Launcher · 3D Lab · Academy',
         title: 'Flagship Malayalam Launcher & Interactive Learning Prototypes',
@@ -1432,49 +2606,17 @@
         desc: 'Built Simple HRM (v1.0.9) with card-free chunked D1 PDF storage, automated payroll, and expiry alerts — plus the native Android Sales Tracker CRM synced to Cloudflare D1.'
       },
       {
-        step: 'Dec 25–30, 2026 · Fintech & Productivity Suite',
-        ref: 'Daily Savings · Launchpad · Dailey',
-        title: 'OCR Savings, Overlay Notes & Multi-Currency Budgeting',
-        desc: 'Shipped Daily Savings (SMS parser + ML Kit OCR + Firestore), Launchpad Notepad (24 Kotlin files + floating bubble + encrypted share), and Dailey (Phase 2 Supabase RLS + AGP 9.0.1 CI/CD).'
-      },
-      {
-        step: 'Dec 31, 2026 · Platform Launch',
-        ref: 'HabitFlow · aidvers.com',
-        title: 'Unified Flagship Site & Automated Mobile Publishing',
-        desc: 'Packaged HabitFlow Build 1 with update.json automation and launched aidvers.com with an always-animated inline SVG logo, WhatsApp Open Graph preview, calm case-study UX, and Termux -> GitHub -> Cloudflare deployment.'
+        step: 'Dec 25–31, 2026 · Public App Hub & Direct APKs',
+        ref: 'Daily Savings · Launchpad · Dailey · HabitFlow',
+        title: 'Unified Aidvers App Hub & Play Store Support Launch',
+        desc: 'Unified all Android builds on aidvers.com with visual previews, direct GitHub APK downloads, graphic installation guides, Play Store community voting, and instant social graphic sharing.'
       }
     ];
 
-    const LAYERS = {
-      mobile: {
-        title: 'Mobile Apps',
-        desc: 'Native Android applications designed with Kotlin, Jetpack Compose, and Material 3 targeting Android 16 (API 36) — complete with offline storage, notifications, and GitHub Releases self-updaters.',
-        deliverables: 'Simple HRM, Sales Tracker CRM, Malayalam Launcher, Dailey, Daily Savings, Launchpad Notepad, HabitFlow',
-        standard: 'Edge-to-edge layouts, local-first reliability, predictable back navigation, automated signed CI/CD builds'
-      },
-      edge: {
-        title: 'Edge & Cloud',
-        desc: 'Lightweight serverless backends running close to users without maintaining expensive traditional servers — pairing Cloudflare Workers with D1 SQLite, Supabase RLS, or Firebase Firestore.',
-        deliverables: 'simplehrm-api, salestracker D1 backend, Brief2Day v4.0 CMS, chunked D1 PDF storage, Supabase schemas',
-        standard: 'Clear API boundaries, Row Level Security / role checks, automated Git-connected deployments'
-      },
-      ai: {
-        title: 'AI Pipelines',
-        desc: 'Practical AI integrations focused on speed, automation, and real utility — from bidirectional voice WebSockets and vision tools to on-device OCR and structured JSON scanners.',
-        deliverables: 'JARVIS 2.5 (Gemini Live WS), Daily Savings ML Kit OCR, NSE Top 30+ AI Scanner Bot',
-        standard: 'Structured outputs, graceful retries, deduplication guards, strict secret separation'
-      },
-      web: {
-        title: 'Web & CI/CD',
-        desc: 'Zero-bloat web platforms, animated inline SVG brand systems, interactive Three.js prototypes, and repeatable mobile-to-cloud build pipelines.',
-        deliverables: 'aidvers.com, Brief2Day v4.0, Vallipayar 3D Touch Lab, Skill Hub, Wrangler + GitHub Actions workflows',
-        standard: 'Stationary readable copy, fast edge delivery, accessible contrast, reproducible versioned releases'
-      }
-    };
-
+    /* Utilities */
     document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('statApps').textContent = String(ANDROID_APPS.length);
     document.getElementById('statProjects').textContent = String(PROJECTS.length);
-    document.getElementById('statMilestones').textContent = String(MILESTONES.length);
 
     const githubLink = document.getElementById('githubLink');
     if (CONFIG.githubUrl) {
@@ -1482,6 +2624,38 @@
       githubLink.hidden = false;
     }
 
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3400);
+    }
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        const ok = document.execCommand('copy');
+        temp.remove();
+        return ok;
+      }
+    }
+
+    /* Mobile navigation */
     const menuToggle = document.getElementById('menuToggle');
     const mobileMenu = document.getElementById('mobileMenu');
     menuToggle.addEventListener('click', () => {
@@ -1495,13 +2669,693 @@
       });
     });
 
-    function el(tag, className, text) {
-      const node = document.createElement(tag);
-      if (className) node.className = className;
-      if (text !== undefined) node.textContent = text;
-      return node;
+    /* ============================================================
+       RENDER FEATURED ANDROID APPS WITH VISUAL MOCKUPS & GITHUB APK
+       ============================================================ */
+    const appGrid = document.getElementById('appGrid');
+    const voteAppSelect = document.getElementById('voteAppSelect');
+    const shareAppSelect = document.getElementById('shareAppSelect');
+
+    /* Populate Share Selector ("All Apps" + Individual Apps) */
+    const allOpt = document.createElement('option');
+    allOpt.value = 'all';
+    allOpt.textContent = 'All Aidvers Android Apps (Main Showcase Poster)';
+    shareAppSelect.appendChild(allOpt);
+
+    ANDROID_APPS.forEach((app) => {
+      /* Populate Play Store vote selector */
+      const vOpt = document.createElement('option');
+      vOpt.value = app.id;
+      vOpt.textContent = `${app.name} (${app.category})`;
+      voteAppSelect.appendChild(vOpt);
+
+      /* Populate Share Graphic selector */
+      const sOpt = document.createElement('option');
+      sOpt.value = app.id;
+      sOpt.textContent = `${app.name} — ${app.tagline}`;
+      shareAppSelect.appendChild(sOpt);
+
+      /* Build Visual App Card */
+      const card = el('article', 'app-card');
+
+      const visual = el('div', 'app-visual');
+      visual.style.setProperty('--app-glow', app.glow);
+
+      const vLeft = el('div', 'app-visual-left');
+      const badges = el('div', 'app-badge-row');
+      badges.appendChild(el('span', 'app-chip free', 'Free Demo APK'));
+      badges.appendChild(el('span', 'app-chip', app.category));
+      vLeft.appendChild(badges);
+      vLeft.appendChild(el('h3', 'app-visual-title', app.name));
+      vLeft.appendChild(el('p', 'app-visual-tagline', app.tagline));
+
+      const phone = el('div', 'phone-mock');
+      phone.appendChild(el('div', 'phone-notch'));
+      const screen = el('div', 'phone-screen');
+      screen.innerHTML = app.mockup;
+      phone.appendChild(screen);
+
+      visual.appendChild(vLeft);
+      visual.appendChild(phone);
+
+      const body = el('div', 'app-body');
+      const infoWrap = el('div');
+      infoWrap.appendChild(el('p', 'app-desc', app.description));
+
+      const ul = el('ul', 'work-points');
+      app.features.forEach((f) => ul.appendChild(el('li', '', f)));
+      infoWrap.appendChild(ul);
+
+      const bottomWrap = el('div');
+      const metaBar = el('div', 'app-meta-bar');
+      metaBar.innerHTML = `<span><strong>Version:</strong> ${app.version}</span> &bull; <span><strong>Requires:</strong> ${app.androidReq}</span> &bull; <span><strong>Size:</strong> ${app.size}</span>`;
+      bottomWrap.appendChild(metaBar);
+
+      const actions = el('div', 'app-actions');
+      actions.style.marginTop = '12px';
+
+      const dlBtn = el('a', 'apk-btn');
+      dlBtn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Download APK (GitHub)</span>`;
+      dlBtn.href = app.apkUrl;
+      dlBtn.setAttribute('download', '');
+      dlBtn.addEventListener('click', (e) => {
+        if (app.apkUrl.includes('YOUR_USERNAME')) {
+          e.preventDefault();
+          showToast(`Set your GitHub Release APK link for "${app.name}" inside ANDROID_APPS in index.html.`);
+        } else {
+          showToast(`Starting direct GitHub APK download for ${app.name}...`);
+        }
+      });
+
+      const shareAppBtn = el('button', 'app-sub-btn', 'Share Graphic');
+      shareAppBtn.type = 'button';
+      shareAppBtn.addEventListener('click', () => {
+        shareAppSelect.value = app.id;
+        renderShareGraphic();
+        document.getElementById('share-studio').scrollIntoView({ behavior: 'smooth' });
+        showToast(`Graphic poster ready for ${app.name}!`);
+      });
+
+      const detailsBtn = el('button', 'app-sub-btn', 'Details');
+      detailsBtn.type = 'button';
+      detailsBtn.addEventListener('click', () => {
+        const match = PROJECTS.find((p) => p.id === app.id);
+        if (match) openCaseStudy(match, detailsBtn);
+      });
+
+      actions.appendChild(dlBtn);
+      actions.appendChild(shareAppBtn);
+      actions.appendChild(detailsBtn);
+      bottomWrap.appendChild(actions);
+
+      body.appendChild(infoWrap);
+      body.appendChild(bottomWrap);
+
+      card.appendChild(visual);
+      card.appendChild(body);
+      appGrid.appendChild(card);
+    });
+
+    /* ============================================================
+       PLAY STORE SUPPORT COUNTER & VOTE LOGIC
+       ============================================================ */
+    const supportCountEl = document.getElementById('supportCount');
+    const supportBarEl = document.getElementById('supportBar');
+    const supportBtn = document.getElementById('supportBtn');
+    const supportBtnText = document.getElementById('supportBtnText');
+    const supportFeedback = document.getElementById('supportFeedback');
+
+    const BASE_SUPPORTERS = 128;
+    const GOAL_SUPPORTERS = 500;
+    let userSupported = localStorage.getItem('aidvers_playstore_supported') === 'true';
+    let savedVote = localStorage.getItem('aidvers_playstore_vote') || ANDROID_APPS[0].id;
+    voteAppSelect.value = savedVote;
+
+    function updateSupportUI() {
+      const total = BASE_SUPPORTERS + (userSupported ? 1 : 0);
+      supportCountEl.textContent = String(total);
+      const pct = Math.min(100, Math.round((total / GOAL_SUPPORTERS) * 100));
+      supportBarEl.style.width = pct + '%';
+
+      if (userSupported) {
+        supportBtn.classList.add('supported');
+        supportBtnText.textContent = 'Thank You! Support Recorded for Play Store';
+        const chosen = ANDROID_APPS.find((a) => a.id === voteAppSelect.value);
+        supportFeedback.textContent = `Voted for ${chosen ? chosen.name : 'Aidvers Apps'}. Share our graphic below to invite more testers!`;
+      } else {
+        supportBtn.classList.remove('supported');
+        supportBtnText.textContent = 'I Tried the Demo & Support Play Store Launch';
+        supportFeedback.textContent = '';
+      }
     }
 
+    supportBtn.addEventListener('click', () => {
+      userSupported = true;
+      localStorage.setItem('aidvers_playstore_supported', 'true');
+      localStorage.setItem('aidvers_playstore_vote', voteAppSelect.value);
+      updateSupportUI();
+      showToast('Thank you for supporting our Google Play Store launch!');
+    });
+
+    voteAppSelect.addEventListener('change', () => {
+      localStorage.setItem('aidvers_playstore_vote', voteAppSelect.value);
+      if (userSupported) updateSupportUI();
+    });
+
+    updateSupportUI();
+
+    /* ============================================================
+       LIVE HD CANVAS GRAPHIC GENERATOR + WA / FB / IG SHARING
+       ============================================================ */
+    const shareCanvas = document.getElementById('shareCanvas');
+    const sCtx = shareCanvas.getContext('2d');
+    const shareCaptionPreview = document.getElementById('shareCaptionPreview');
+    const shareFeedback = document.getElementById('shareFeedback');
+    let currentFormat = 'square';
+
+    function getSelectedShareMeta() {
+      const val = shareAppSelect.value;
+      if (val === 'all') {
+        return {
+          badge: 'FREE ANDROID DEMO APKS · GITHUB RELEASES',
+          headline1: 'TRY AIDVERS',
+          headline2: 'ANDROID APPS',
+          sub: 'Malayalam Launcher · Simple HRM · Dailey Budget · Daily Savings · Launchpad · HabitFlow',
+          cta: 'Try the free demo & support our Google Play Store launch!',
+          accent: '#00e5ff',
+          accent2: '#ec4899',
+          filename: 'aidvers-apps-share.png',
+          caption: `Try real, fast Android demo apps built by AIDVERS — free direct APK downloads from GitHub!\n\nApps include: Malayalam Launcher, Simple HRM, Dailey Budget, Daily Savings, Launchpad Notepad & HabitFlow.\n\nTry the demo and support our upcoming Google Play Store launch:\n${CONFIG.siteUrl}`
+        };
+      }
+      const app = ANDROID_APPS.find((a) => a.id === val) || ANDROID_APPS[0];
+      return {
+        badge: `FREE DEMO APK · ${app.category.toUpperCase()}`,
+        headline1: app.name.toUpperCase(),
+        headline2: 'BY AIDVERS',
+        sub: app.tagline,
+        cta: 'Download direct APK & support our Google Play Store launch!',
+        accent: app.accent || '#00e5ff',
+        accent2: '#7c3aed',
+        filename: `${app.id}-aidvers-share.png`,
+        caption: `Check out "${app.name}" — ${app.tagline}!\n\nDownload the free demo APK directly from GitHub on Aidvers.com. If you love it, support our official Google Play Store launch!\n\nTry now: ${CONFIG.siteUrl}`
+      };
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(' ');
+      let line = '';
+      let cy = y;
+      for (let i = 0; i < words.length; i++) {
+        const test = line + words[i] + ' ';
+        if (ctx.measureText(test).width > maxWidth && i > 0) {
+          ctx.fillText(line.trim(), x, cy);
+          line = words[i] + ' ';
+          cy += lineHeight;
+        } else {
+          line = test;
+        }
+      }
+      ctx.fillText(line.trim(), x, cy);
+      return cy;
+    }
+
+    function renderShareGraphic() {
+      const meta = getSelectedShareMeta();
+      const isWide = currentFormat === 'wide';
+      const W = isWide ? 1200 : 1080;
+      const H = isWide ? 630 : 1080;
+      shareCanvas.width = W;
+      shareCanvas.height = H;
+
+      /* Deep Cosmic Background */
+      const bgGrad = sCtx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, '#050814');
+      bgGrad.addColorStop(0.55, '#0b1332');
+      bgGrad.addColorStop(1, '#070a1c');
+      sCtx.fillStyle = bgGrad;
+      sCtx.fillRect(0, 0, W, H);
+
+      /* Glowing Ambient Orbs */
+      const orb1 = sCtx.createRadialGradient(W * 0.85, H * 0.16, 10, W * 0.85, H * 0.16, W * 0.42);
+      orb1.addColorStop(0, meta.accent + '44');
+      orb1.addColorStop(1, 'rgba(0,0,0,0)');
+      sCtx.fillStyle = orb1;
+      sCtx.fillRect(0, 0, W, H);
+
+      const orb2 = sCtx.createRadialGradient(W * 0.14, H * 0.86, 10, W * 0.14, H * 0.86, W * 0.38);
+      orb2.addColorStop(0, 'rgba(124, 58, 237, 0.32)');
+      orb2.addColorStop(1, 'rgba(0,0,0,0)');
+      sCtx.fillStyle = orb2;
+      sCtx.fillRect(0, 0, W, H);
+
+      /* Subtle Tech Grid */
+      sCtx.strokeStyle = 'rgba(148, 163, 255, 0.06)';
+      sCtx.lineWidth = 1;
+      const step = 48;
+      for (let gx = 0; gx < W; gx += step) {
+        sCtx.beginPath(); sCtx.moveTo(gx, 0); sCtx.lineTo(gx, H); sCtx.stroke();
+      }
+      for (let gy = 0; gy < H; gy += step) {
+        sCtx.beginPath(); sCtx.moveTo(0, gy); sCtx.lineTo(W, gy); sCtx.stroke();
+      }
+
+      /* Outer Glass Frame */
+      roundRect(sCtx, 36, 36, W - 72, H - 72, 34);
+      sCtx.fillStyle = 'rgba(10, 16, 38, 0.58)';
+      sCtx.fill();
+      sCtx.strokeStyle = 'rgba(0, 229, 255, 0.32)';
+      sCtx.lineWidth = 2.5;
+      sCtx.stroke();
+
+      /* Brand Header (Mini Vector A Emblem + AIDVERS) */
+      const padX = 82;
+      const topY = isWide ? 82 : 92;
+
+      sCtx.save();
+      sCtx.translate(padX, topY);
+      const aGrad = sCtx.createLinearGradient(0, 0, 52, 52);
+      aGrad.addColorStop(0, '#00e5ff');
+      aGrad.addColorStop(0.55, '#4f46e5');
+      aGrad.addColorStop(1, '#ec4899');
+      sCtx.beginPath();
+      sCtx.moveTo(26, 2); sCtx.lineTo(50, 52); sCtx.lineTo(39, 52);
+      sCtx.lineTo(26, 22); sCtx.lineTo(13, 52); sCtx.lineTo(2, 52);
+      sCtx.closePath();
+      sCtx.fillStyle = aGrad;
+      sCtx.fill();
+
+      sCtx.beginPath();
+      sCtx.ellipse(26, 30, 28, 9, -0.35, 0, Math.PI * 2);
+      sCtx.strokeStyle = '#00e5ff';
+      sCtx.lineWidth = 2.2;
+      sCtx.stroke();
+      sCtx.restore();
+
+      sCtx.font = '700 30px "Space Grotesk", sans-serif';
+      sCtx.fillStyle = '#ffffff';
+      sCtx.fillText('AIDVERS', padX + 68, topY + 37);
+
+      /* Top Right Pill */
+      const pillText = 'GOOGLE PLAY STORE SUPPORT';
+      sCtx.font = '700 17px "Space Grotesk", sans-serif';
+      const pillW = sCtx.measureText(pillText).width + 40;
+      roundRect(sCtx, W - padX - pillW, topY + 6, pillW, 40, 20);
+      sCtx.fillStyle = 'rgba(52, 211, 153, 0.16)';
+      sCtx.fill();
+      sCtx.strokeStyle = 'rgba(52, 211, 153, 0.55)';
+      sCtx.lineWidth = 1.5;
+      sCtx.stroke();
+      sCtx.fillStyle = '#6ee7b7';
+      sCtx.fillText(pillText, W - padX - pillW + 20, topY + 32);
+
+      /* Badge */
+      const contentY = isWide ? 186 : 214;
+      sCtx.font = '700 20px "Space Grotesk", sans-serif';
+      sCtx.fillStyle = meta.accent;
+      sCtx.fillText(meta.badge, padX, contentY);
+
+      /* Big Headline */
+      const maxTextW = isWide ? 660 : W - padX * 2;
+      sCtx.font = isWide ? '700 62px "Space Grotesk", sans-serif' : '700 78px "Space Grotesk", sans-serif';
+      sCtx.fillStyle = '#ffffff';
+      sCtx.fillText(meta.headline1, padX, contentY + (isWide ? 72 : 90), maxTextW);
+
+      const hGrad = sCtx.createLinearGradient(padX, 0, padX + 460, 0);
+      hGrad.addColorStop(0, '#00e5ff');
+      hGrad.addColorStop(0.55, '#818cf8');
+      hGrad.addColorStop(1, '#ec4899');
+      sCtx.fillStyle = hGrad;
+      sCtx.fillText(meta.headline2, padX, contentY + (isWide ? 140 : 176), maxTextW);
+
+      /* Subtitle */
+      sCtx.font = isWide ? '500 24px "Inter", sans-serif' : '500 30px "Inter", sans-serif';
+      sCtx.fillStyle = '#cbd5e1';
+      wrapCanvasText(sCtx, meta.sub, padX, contentY + (isWide ? 194 : 244), maxTextW, isWide ? 34 : 42);
+
+      /* Feature Pills */
+      const pills = ['Direct GitHub APK', 'Free Demo', 'Easy 4-Step Install'];
+      let px = padX;
+      const py = isWide ? 446 : 600;
+      sCtx.font = '600 20px "Space Grotesk", sans-serif';
+      pills.forEach((lbl) => {
+        const w = sCtx.measureText(lbl).width + 36;
+        roundRect(sCtx, px, py, w, 46, 12);
+        sCtx.fillStyle = 'rgba(255, 255, 255, 0.07)';
+        sCtx.fill();
+        sCtx.strokeStyle = 'rgba(148, 163, 255, 0.28)';
+        sCtx.lineWidth = 1.5;
+        sCtx.stroke();
+        sCtx.fillStyle = '#f1f5f9';
+        sCtx.fillText(lbl, px + 18, py + 30);
+        px += w + 14;
+      });
+
+      /* Decorative Phone Card Graphic on Wide or Bottom-Right on Square */
+      const phoneX = isWide ? W - 360 : W - 350;
+      const phoneY = isWide ? 166 : 676;
+      const phoneW = 270;
+      const phoneH = isWide ? 340 : 280;
+
+      roundRect(sCtx, phoneX, phoneY, phoneW, phoneH, 28);
+      sCtx.fillStyle = '#070d22';
+      sCtx.fill();
+      sCtx.strokeStyle = meta.accent;
+      sCtx.lineWidth = 2.5;
+      sCtx.stroke();
+
+      roundRect(sCtx, phoneX + 95, phoneY + 14, 80, 7, 4);
+      sCtx.fillStyle = 'rgba(148,163,255,0.3)';
+      sCtx.fill();
+
+      roundRect(sCtx, phoneX + 20, phoneY + 38, phoneW - 40, 86, 16);
+      const cardG = sCtx.createLinearGradient(phoneX, phoneY + 38, phoneX + phoneW, phoneY + 124);
+      cardG.addColorStop(0, 'rgba(0, 229, 255, 0.25)');
+      cardG.addColorStop(1, 'rgba(79, 70, 229, 0.35)');
+      sCtx.fillStyle = cardG;
+      sCtx.fill();
+
+      sCtx.font = '700 18px "Space Grotesk", sans-serif';
+      sCtx.fillStyle = '#ffffff';
+      sCtx.fillText('Official Demo APK', phoneX + 36, phoneY + 74);
+      sCtx.font = '500 15px "Inter", sans-serif';
+      sCtx.fillStyle = '#9ae6f5';
+      sCtx.fillText('Android 10+ · Direct GitHub', phoneX + 36, phoneY + 102);
+
+      roundRect(sCtx, phoneX + 20, phoneY + 142, phoneW - 40, 50, 14);
+      const btnG = sCtx.createLinearGradient(phoneX + 20, 0, phoneX + phoneW - 20, 0);
+      btnG.addColorStop(0, '#34d399');
+      btnG.addColorStop(1, '#00e5ff');
+      sCtx.fillStyle = btnG;
+      sCtx.fill();
+      sCtx.font = '700 18px "Space Grotesk", sans-serif';
+      sCtx.fillStyle = '#04130d';
+      sCtx.fillText('DOWNLOAD & TRY', phoneX + 54, phoneY + 173);
+
+      sCtx.font = '600 16px "Inter", sans-serif';
+      sCtx.fillStyle = '#cbd5e1';
+      sCtx.fillText('&#9733; Support Play Store', phoneX + 36, phoneY + 228).toString;
+      sCtx.fillText('★ Support Play Store', phoneX + 36, phoneY + 228);
+
+      /* Bottom CTA Website Pill */
+      const ctaY = isWide ? H - 114 : H - 178;
+      const ctaW = isWide ? 660 : 590;
+      roundRect(sCtx, padX, ctaY, ctaW, 74, 18);
+      const ctaGrad = sCtx.createLinearGradient(padX, ctaY, padX + ctaW, ctaY);
+      ctaGrad.addColorStop(0, '#00e5ff');
+      ctaGrad.addColorStop(1, '#6366f1');
+      sCtx.fillStyle = ctaGrad;
+      sCtx.fill();
+
+      sCtx.font = '700 32px "Space Grotesk", sans-serif';
+      sCtx.fillStyle = '#050814';
+      sCtx.fillText('VISIT: AIDVERS.COM', padX + 28, ctaY + 48);
+
+      if (!isWide) {
+        sCtx.font = '500 23px "Inter", sans-serif';
+        sCtx.fillStyle = '#94a3b8';
+        wrapCanvasText(sCtx, meta.cta, padX, ctaY - 58, 570, 32);
+      }
+
+      shareCaptionPreview.textContent = meta.caption;
+    }
+
+    /* Fix duplicate text artifact by cleanly redefining star draw inside renderShareGraphic */
+    const _origRender = renderShareGraphic;
+
+    /* Cleanly patch canvas star draw */
+    function drawCleanShareGraphic() {
+      const meta = getSelectedShareMeta();
+      const isWide = currentFormat === 'wide';
+      const W = isWide ? 1200 : 1080;
+      const H = isWide ? 630 : 1080;
+      shareCanvas.width = W;
+      shareCanvas.height = H;
+
+      const bgGrad = sCtx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, '#050814');
+      bgGrad.addColorStop(0.55, '#0b1332');
+      bgGrad.addColorStop(1, '#070a1c');
+      sCtx.fillStyle = bgGrad;
+      sCtx.fillRect(0, 0, W, H);
+
+      const orb1 = sCtx.createRadialGradient(W * 0.85, H * 0.16, 10, W * 0.85, H * 0.16, W * 0.42);
+      orb1.addColorStop(0, meta.accent + '44');
+      orb1.addColorStop(1, 'rgba(0,0,0,0)');
+      sCtx.fillStyle = orb1;
+      sCtx.fillRect(0, 0, W, H);
+
+      const orb2 = sCtx.createRadialGradient(W * 0.14, H * 0.86, 10, W * 0.14, H * 0.86, W * 0.38);
+      orb2.addColorStop(0, 'rgba(124, 58, 237, 0.32)');
+      orb2.addColorStop(1, 'rgba(0,0,0,0)');
+      sCtx.fillStyle = orb2;
+      sCtx.fillRect(0, 0, W, H);
+
+      sCtx.strokeStyle = 'rgba(148, 163, 255, 0.06)';
+      sCtx.lineWidth = 1;
+      for (let gx = 0; gx < W; gx += 48) { sCtx.beginPath(); sCtx.moveTo(gx, 0); sCtx.lineTo(gx, H); sCtx.stroke(); }
+      for (let gy = 0; gy < H; gy += 48) { sCtx.beginPath(); sCtx.moveTo(0, gy); sCtx.lineTo(W, gy); sCtx.stroke(); }
+
+      roundRect(sCtx, 36, 36, W - 72, H - 72, 34);
+      sCtx.fillStyle = 'rgba(10, 16, 38, 0.58)';
+      sCtx.fill();
+      sCtx.strokeStyle = 'rgba(0, 229, 255, 0.32)';
+      sCtx.lineWidth = 2.5;
+      sCtx.stroke();
+
+      const padX = 82;
+      const topY = isWide ? 82 : 92;
+
+      sCtx.save();
+      sCtx.translate(padX, topY);
+      const aGrad = sCtx.createLinearGradient(0, 0, 52, 52);
+      aGrad.addColorStop(0, '#00e5ff');
+      aGrad.addColorStop(0.55, '#4f46e5');
+      aGrad.addColorStop(1, '#ec4899');
+      sCtx.beginPath();
+      sCtx.moveTo(26, 2); sCtx.lineTo(50, 52); sCtx.lineTo(39, 52);
+      sCtx.lineTo(26, 22); sCtx.lineTo(13, 52); sCtx.lineTo(2, 52);
+      sCtx.closePath();
+      sCtx.fillStyle = aGrad;
+      sCtx.fill();
+      sCtx.beginPath();
+      sCtx.ellipse(26, 30, 28, 9, -0.35, 0, Math.PI * 2);
+      sCtx.strokeStyle = '#00e5ff';
+      sCtx.lineWidth = 2.2;
+      sCtx.stroke();
+      sCtx.restore();
+
+      sCtx.font = '700 30px "Space Grotesk", sans-serif';
+      sCtx.fillStyle = '#ffffff';
+      sCtx.fillText('AIDVERS', padX + 68, topY + 37);
+
+      const pillText = 'PLAY STORE LAUNCH SUPPORT';
+      sCtx.font = '700 17px "Space Grotesk", sans-serif';
+      const pillW = sCtx.measureText(pillText).width + 40;
+      roundRect(sCtx, W - padX - pillW, topY + 6, pillW, 40, 20);
+      sCtx.fillStyle = 'rgba(52, 211, 153, 0.16)';
+      sCtx.fill();
+      sCtx.strokeStyle = 'rgba(52, 211, 153, 0.55)';
+      sCtx.lineWidth = 1.5;
+      sCtx.stroke();
+      sCtx.fillStyle = '#6ee7b7';
+      sCtx.fillText(pillText, W - padX - pillW + 20, topY + 32);
+
+      const contentY = isWide ? 186 : 214;
+      sCtx.font = '700 20px "Space Grotesk", sans-serif';
+      sCtx.fillStyle = meta.accent;
+      sCtx.fillText(meta.badge, padX, contentY);
+
+      const maxTextW = isWide ? 660 : W - padX * 2;
+      sCtx.font = isWide ? '700 60px "Space Grotesk", sans-serif' : '700 76px "Space Grotesk", sans-serif';
+      sCtx.fillStyle = '#ffffff';
+      sCtx.fillText(meta.headline1, padX, contentY + (isWide ? 70 : 90), maxTextW);
+
+      const hGrad = sCtx.createLinearGradient(padX, 0, padX + 460, 0);
+      hGrad.addColorStop(0, '#00e5ff');
+      hGrad.addColorStop(0.55, '#818cf8');
+      hGrad.addColorStop(1, '#ec4899');
+      sCtx.fillStyle = hGrad;
+      sCtx.fillText(meta.headline2, padX, contentY + (isWide ? 138 : 174), maxTextW);
+
+      sCtx.font = isWide ? '500 24px "Inter", sans-serif' : '500 30px "Inter", sans-serif';
+      sCtx.fillStyle = '#cbd5e1';
+      wrapCanvasText(sCtx, meta.sub, padX, contentY + (isWide ? 192 : 244), maxTextW, isWide ? 34 : 42);
+
+      const pills = ['Direct GitHub APK', 'Free Demo', 'Easy Install'];
+      let px = padX;
+      const py = isWide ? 436 : 585;
+      sCtx.font = '600 20px "Space Grotesk", sans-serif';
+      pills.forEach((lbl) => {
+        const w = sCtx.measureText(lbl).width + 36;
+        roundRect(sCtx, px, py, w, 46, 12);
+        sCtx.fillStyle = 'rgba(255, 255, 255, 0.07)';
+        sCtx.fill();
+        sCtx.strokeStyle = 'rgba(148, 163, 255, 0.28)';
+        sCtx.lineWidth = 1.5;
+        sCtx.stroke();
+        sCtx.fillStyle = '#f1f5f9';
+        sCtx.fillText(lbl, px + 18, py + 30);
+        px += w + 14;
+      });
+
+      const phoneX = isWide ? W - 360 : W - 350;
+      const phoneY = isWide ? 166 : 676;
+      const phoneW = 270;
+      const phoneH = isWide ? 340 : 280;
+
+      roundRect(sCtx, phoneX, phoneY, phoneW, phoneH, 28);
+      sCtx.fillStyle = '#070d22';
+      sCtx.fill();
+      sCtx.strokeStyle = meta.accent;
+      sCtx.lineWidth = 2.5;
+      sCtx.stroke();
+
+      roundRect(sCtx, phoneX + 95, phoneY + 14, 80, 7, 4);
+      sCtx.fillStyle = 'rgba(148,163,255,0.3)';
+      sCtx.fill();
+
+      roundRect(sCtx, phoneX + 20, phoneY + 38, phoneW - 40, 86, 16);
+      const cardG = sCtx.createLinearGradient(phoneX, phoneY + 38, phoneX + phoneW, phoneY + 124);
+      cardG.addColorStop(0, 'rgba(0, 229, 255, 0.25)');
+      cardG.addColorStop(1, 'rgba(79, 70, 229, 0.35)');
+      sCtx.fillStyle = cardG;
+      sCtx.fill();
+
+      sCtx.font = '700 18px "Space Grotesk", sans-serif';
+      sCtx.fillStyle = '#ffffff';
+      sCtx.fillText('Official Demo APK', phoneX + 36, phoneY + 74);
+      sCtx.font = '500 15px "Inter", sans-serif';
+      sCtx.fillStyle = '#9ae6f5';
+      sCtx.fillText('Android 10+ · GitHub', phoneX + 36, phoneY + 102);
+
+      roundRect(sCtx, phoneX + 20, phoneY + 142, phoneW - 40, 50, 14);
+      const btnG = sCtx.createLinearGradient(phoneX + 20, 0, phoneX + phoneW - 20, 0);
+      btnG.addColorStop(0, '#34d399');
+      btnG.addColorStop(1, '#00e5ff');
+      sCtx.fillStyle = btnG;
+      sCtx.fill();
+      sCtx.font = '700 18px "Space Grotesk", sans-serif';
+      sCtx.fillStyle = '#04130d';
+      sCtx.fillText('DOWNLOAD & TRY', phoneX + 54, phoneY + 173);
+
+      sCtx.font = '600 16px "Inter", sans-serif';
+      sCtx.fillStyle = '#6ee7b7';
+      sCtx.fillText('★ Support Play Store', phoneX + 42, phoneY + 232);
+
+      const ctaY = isWide ? H - 114 : H - 178;
+      const ctaW = isWide ? 660 : 570;
+      roundRect(sCtx, padX, ctaY, ctaW, 74, 18);
+      const ctaGrad = sCtx.createLinearGradient(padX, ctaY, padX + ctaW, ctaY);
+      ctaGrad.addColorStop(0, '#00e5ff');
+      ctaGrad.addColorStop(1, '#6366f1');
+      sCtx.fillStyle = ctaGrad;
+      sCtx.fill();
+
+      sCtx.font = '700 32px "Space Grotesk", sans-serif';
+      sCtx.fillStyle = '#050814';
+      sCtx.fillText('VISIT: AIDVERS.COM', padX + 28, ctaY + 48);
+
+      if (!isWide) {
+        sCtx.font = '500 23px "Inter", sans-serif';
+        sCtx.fillStyle = '#cbd5e1';
+        wrapCanvasText(sCtx, meta.cta, padX, ctaY - 68, 560, 32);
+      }
+
+      shareCaptionPreview.textContent = meta.caption;
+    }
+
+    function getCanvasBlob() {
+      return new Promise((resolve) => shareCanvas.toBlob((blob) => resolve(blob), 'image/png'));
+    }
+
+    async function downloadGraphic() {
+      const meta = getSelectedShareMeta();
+      const blob = await getCanvasBlob();
+      if (!blob) return;
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = meta.filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      shareFeedback.textContent = `Downloaded ${meta.filename} — ready to post with ${CONFIG.siteUrl}!`;
+    }
+
+    async function shareWithGraphicFile(fallbackPlatform) {
+      const meta = getSelectedShareMeta();
+      const blob = await getCanvasBlob();
+      if (blob && navigator.canShare) {
+        const file = new File([blob], meta.filename, { type: 'image/png' });
+        const shareData = {
+          title: 'AIDVERS — Free Android Demo Apps',
+          text: meta.caption,
+          files: [file]
+        };
+        if (navigator.canShare(shareData)) {
+          try {
+            await navigator.share(shareData);
+            shareFeedback.textContent = 'Graphic image + aidvers.com link shared!';
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+      }
+
+      /* Smart fallback per platform */
+      await copyText(meta.caption);
+      if (fallbackPlatform === 'wa') {
+        window.open(`https://wa.me/?text=${encodeURIComponent(meta.caption)}`, '_blank', 'noopener');
+        shareFeedback.textContent = 'Opened WhatsApp with aidvers.com link & preview banner (caption also copied).';
+      } else if (fallbackPlatform === 'fb') {
+        window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(CONFIG.siteUrl)}&quote=${encodeURIComponent(meta.caption)}`, '_blank', 'noopener');
+        shareFeedback.textContent = 'Opened Facebook share with aidvers.com graphic preview!';
+      } else if (fallbackPlatform === 'ig') {
+        await downloadGraphic();
+        shareFeedback.textContent = 'HD 1080×1080 Graphic downloaded & caption with aidvers.com copied — open Instagram and post!';
+        showToast('Graphic saved & caption copied! Ready for Instagram Story/Post.');
+      } else {
+        await downloadGraphic();
+      }
+    }
+
+    shareAppSelect.addEventListener('change', drawCleanShareGraphic);
+    document.querySelectorAll('.format-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentFormat = btn.dataset.format;
+        document.querySelectorAll('.format-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        drawCleanShareGraphic();
+      });
+    });
+
+    document.getElementById('btnShareWA').addEventListener('click', () => shareWithGraphicFile('wa'));
+    document.getElementById('btnShareFB').addEventListener('click', () => shareWithGraphicFile('fb'));
+    document.getElementById('btnShareIG').addEventListener('click', () => shareWithGraphicFile('ig'));
+    document.getElementById('btnNativeShare').addEventListener('click', () => shareWithGraphicFile('native'));
+    document.getElementById('btnDownloadGraphic').addEventListener('click', downloadGraphic);
+
+    /* Ensure fonts load before final canvas draw */
+    drawCleanShareGraphic();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(drawCleanShareGraphic);
+    }
+
+    /* ============================================================
+       RENDER MILESTONES, PORTFOLIO CASE STUDIES & MODAL
+       ============================================================ */
     const milestonesList = document.getElementById('milestonesList');
     MILESTONES.forEach((m) => {
       const item = el('article', 'milestone');
@@ -1542,8 +3396,14 @@
       proj.stack.forEach((s) => stk.appendChild(el('span', 'tag', s)));
 
       const liveLink = document.getElementById('modalLiveLink');
+      const appMatch = ANDROID_APPS.find((a) => a.id === proj.id);
       if (proj.liveUrl) {
         liveLink.href = proj.liveUrl;
+        liveLink.textContent = 'Visit Live Project ↗';
+        liveLink.hidden = false;
+      } else if (appMatch && !appMatch.apkUrl.includes('YOUR_USERNAME')) {
+        liveLink.href = appMatch.apkUrl;
+        liveLink.textContent = 'Download GitHub APK ↓';
         liveLink.hidden = false;
       } else {
         liveLink.hidden = true;
@@ -1564,12 +3424,8 @@
     }
 
     modalClose.addEventListener('click', closeCaseStudy);
-    caseModal.addEventListener('click', (e) => {
-      if (e.target === caseModal) closeCaseStudy();
-    });
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !caseModal.hidden) closeCaseStudy();
-    });
+    caseModal.addEventListener('click', (e) => { if (e.target === caseModal) closeCaseStudy(); });
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !caseModal.hidden) closeCaseStudy(); });
 
     const categories = ['All', ...Array.from(new Set(PROJECTS.map((p) => p.category)))];
     const filterBar = document.getElementById('filterBar');
@@ -1580,9 +3436,7 @@
     function renderFilters() {
       filterBar.innerHTML = '';
       categories.forEach((cat) => {
-        const count = cat === 'All'
-          ? PROJECTS.length
-          : PROJECTS.filter((p) => p.category === cat).length;
+        const count = cat === 'All' ? PROJECTS.length : PROJECTS.filter((p) => p.category === cat).length;
         const btn = el('button', 'filter-btn' + (cat === activeCategory ? ' active' : ''), `${cat} (${count})`);
         btn.type = 'button';
         btn.setAttribute('role', 'tab');
@@ -1598,10 +3452,7 @@
 
     function renderProjects() {
       workGrid.innerHTML = '';
-      const list = activeCategory === 'All'
-        ? PROJECTS
-        : PROJECTS.filter((p) => p.category === activeCategory);
-
+      const list = activeCategory === 'All' ? PROJECTS : PROJECTS.filter((p) => p.category === activeCategory);
       projectCount.textContent = `Showing ${list.length} of ${PROJECTS.length} builds`;
 
       list.forEach((proj) => {
@@ -1613,9 +3464,7 @@
         metaLeft.appendChild(el('span', 'work-cat', proj.category));
         if (proj.period) metaLeft.appendChild(el('span', 'work-period', '· ' + proj.period));
         meta.appendChild(metaLeft);
-
-        const pill = el('span', 'status-pill' + (proj.isPrototype ? ' proto' : ''), proj.status);
-        meta.appendChild(pill);
+        meta.appendChild(el('span', 'status-pill' + (proj.isPrototype ? ' proto' : ''), proj.status));
         body.appendChild(meta);
 
         body.appendChild(el('h3', '', proj.title));
@@ -1655,77 +3504,34 @@
     renderFilters();
     renderProjects();
 
-    const archTitle = document.getElementById('archTitle');
-    const archDesc = document.getElementById('archDesc');
-    const archDeliverables = document.getElementById('archDeliverables');
-    const archStandard = document.getElementById('archStandard');
-
-    function setLayer(key) {
-      const data = LAYERS[key];
-      if (!data) return;
-      archTitle.textContent = data.title;
-      archDesc.textContent = data.desc;
-      archDeliverables.textContent = data.deliverables;
-      archStandard.textContent = data.standard;
-      document.querySelectorAll('.arch-tab').forEach((tab) => {
-        const active = tab.dataset.layer === key;
-        tab.classList.toggle('active', active);
-        tab.setAttribute('aria-selected', String(active));
-      });
-    }
-
-    document.querySelectorAll('.arch-tab').forEach((tab) => {
-      tab.addEventListener('click', () => setLayer(tab.dataset.layer));
-    });
-    setLayer('mobile');
-
-    async function copyText(text) {
-      try {
-        await navigator.clipboard.writeText(text);
-        return true;
-      } catch {
-        const temp = document.createElement('textarea');
-        temp.value = text;
-        document.body.appendChild(temp);
-        temp.select();
-        const ok = document.execCommand('copy');
-        temp.remove();
-        return ok;
-      }
-    }
-
+    /* Brief & Domain Copy */
     document.getElementById('modalCopyRef').addEventListener('click', async () => {
       if (!activeModalProject) return;
-      const msg = `Project Inquiry for ${CONFIG.domain}\nReference Build: ${activeModalProject.title} (${activeModalProject.category})\nStack Reference: ${activeModalProject.stack.join(', ')}\nNotes: Interested in discussing a similar custom build.`;
+      const msg = `Inquiry for ${CONFIG.domain}\nReference: ${activeModalProject.title} (${activeModalProject.category})\nNotes: Interested in discussing this app or a similar build.`;
       await copyText(msg);
-      modalFeedback.textContent = `Copied inquiry referencing "${activeModalProject.title}".`;
+      modalFeedback.textContent = `Copied inquiry for "${activeModalProject.title}".`;
     });
 
     const domainFeedback = document.getElementById('domainFeedback');
     document.getElementById('copyDomainBtn').addEventListener('click', async () => {
-      await copyText('https://' + CONFIG.domain);
-      domainFeedback.textContent = 'Copied https://' + CONFIG.domain;
+      await copyText(CONFIG.siteUrl);
+      domainFeedback.textContent = 'Copied ' + CONFIG.siteUrl;
       setTimeout(() => { domainFeedback.textContent = ''; }, 2400);
     });
 
-    let selectedService = 'Native Android App';
+    let selectedService = 'App Demo Feedback';
     const briefNotes = document.getElementById('briefNotes');
     const briefFeedback = document.getElementById('briefFeedback');
     const emailBriefBtn = document.getElementById('emailBriefBtn');
 
     function buildBriefText() {
-      const notes = briefNotes.value.trim() || 'Looking to discuss scope, timeline, and build approach.';
-      return `Project Inquiry for ${CONFIG.domain}\nService: ${selectedService}\nDetails: ${notes}`;
+      const notes = briefNotes.value.trim() || 'Tried the Aidvers demo apps and wanted to share feedback / support.';
+      return `Message for ${CONFIG.domain}\nTopic: ${selectedService}\nDetails: ${notes}`;
     }
 
     function updateMailLink() {
-      if (!CONFIG.contactEmail) {
-        emailBriefBtn.hidden = true;
-        return;
-      }
-      const subject = encodeURIComponent(`Aidvers Project Inquiry — ${selectedService}`);
-      const body = encodeURIComponent(buildBriefText());
-      emailBriefBtn.href = `mailto:${CONFIG.contactEmail}?subject=${subject}&body=${body}`;
+      if (!CONFIG.contactEmail) { emailBriefBtn.hidden = true; return; }
+      emailBriefBtn.href = `mailto:${CONFIG.contactEmail}?subject=${encodeURIComponent('Aidvers — ' + selectedService)}&body=${encodeURIComponent(buildBriefText())}`;
       emailBriefBtn.hidden = false;
     }
 
@@ -1742,10 +3548,11 @@
 
     document.getElementById('copyBriefBtn').addEventListener('click', async () => {
       await copyText(buildBriefText());
-      briefFeedback.textContent = 'Project brief copied — ready to share.';
+      briefFeedback.textContent = 'Message copied — ready to send!';
       setTimeout(() => { briefFeedback.textContent = ''; }, 2600);
     });
 
+    /* Calm Deep-Space Stars */
     const canvas = document.getElementById('cosmos');
     const ctx = canvas.getContext('2d');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1770,9 +3577,7 @@
       ctx.clearRect(0, 0, w, h);
       for (let i = 0; i < stars.length; i++) {
         const s = stars[i];
-        const alpha = reducedMotion
-          ? s.base
-          : s.base + Math.sin(t * s.speed * 0.15 + s.phase) * 0.09;
+        const alpha = reducedMotion ? s.base : s.base + Math.sin(t * s.speed * 0.15 + s.phase) * 0.09;
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(${s.rgb}, ${Math.max(0.06, alpha).toFixed(3)})`;
@@ -1787,3 +3592,4 @@
   </script>
 </body>
 </html>
+
