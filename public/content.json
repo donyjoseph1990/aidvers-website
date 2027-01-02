@@ -156,7 +156,7 @@
       ],
       "accent": "#fbbf24",
       "icon": "savings",
-      "apkUrl": "https://github.com/donyjoseph1990/dailey-app/actions/runs/53276087440/artifacts/18455759779",
+      "apkUrl": "",
       "baseVotes": 31
     },
     {
@@ -181,7 +181,7 @@
       ],
       "accent": "#818cf8",
       "icon": "budget",
-      "apkUrl": "",
+      "apkUrl": "https://github.com/donyjoseph1990/dailey-app/actions/runs/53276087440/artifacts/18455759779",
       "baseVotes": 27
     },
     {
