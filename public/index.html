@@ -778,7 +778,7 @@
       <div class="section-head">
         <div class="eyebrow" id="projectsEyebrow">Aidvers Projects</div>
         <h2 id="projectsTitle">All Projects &amp; Apps</h2>
-        <p class="section-desc" id="projectsSub">Tap any square card to view full details, visual preview, and direct GitHub APK downloads. Tap the heart on any card to support its Play Store launch.</p>
+        <p class="section-desc" id="projectsSub">Tap any square card to view full details, visual preview, and direct APK downloads. Tap the heart on any card to support its Play Store launch.</p>
       </div>
       <div class="sq-grid" id="sqGrid"></div>
     </section>
@@ -788,7 +788,7 @@
       <div class="section-head">
         <div class="eyebrow" id="installEyebrow">Quick Setup</div>
         <h2 id="installTitle">Install APK in 4 Quick Taps</h2>
-        <p class="section-desc" id="installSub">Direct GitHub demo APKs take under 30 seconds to install on Android.</p>
+        <p class="section-desc" id="installSub">Demo APKs take under 30 seconds to install on Android.</p>
       </div>
       <div class="install-strip" id="installStrip"></div>
     </section>
@@ -885,7 +885,7 @@
         <ul class="work-points" id="modalFeatures"></ul>
         <div class="tags" id="modalStack"></div>
         <div class="modal-actions">
-          <a class="btn btn-primary" id="modalApkBtn" href="#" download>Download APK (GitHub)</a>
+          <a class="btn btn-primary" id="modalApkBtn" href="#" download>Download APK</a>
           <button class="btn btn-secondary" id="modalSupportBtn" type="button">&#10084; Support App</button>
         </div>
       </div>
@@ -916,10 +916,10 @@
       sections: {
         projectsEyebrow: 'Aidvers Projects',
         projectsTitle: 'All Projects & Apps',
-        projectsSub: 'Tap any square card to view full details, visual preview, and direct GitHub APK downloads. Tap the heart on any card to support its Play Store launch.',
+        projectsSub: 'Tap any square card to view full details, visual preview, and direct APK downloads. Tap the heart on any card to support its Play Store launch.',
         installEyebrow: 'Quick Setup',
         installTitle: 'Install APK in 4 Quick Taps',
-        installSub: 'Direct GitHub demo APKs take under 30 seconds to install on Android.',
+        installSub: 'Demo APKs take under 30 seconds to install on Android.',
         supportEyebrow: 'Share Us · Support Us',
         supportTitle: 'Tried a Demo? Share Us & Support Our Play Store Launch',
         supportSub: 'We plan to publish our open-source apps on Google Play Store based on your support. Tap support on your favorite app cards above and share aidvers.com with friends.',
@@ -931,7 +931,7 @@
         contactSub: 'Need a custom Android app, private business platform, or want to share feedback on our open-source demos? Send us a quick message below.'
       },
       installSteps: [
-        { step: '01', title: 'Download APK', desc: 'Tap any app card and hit Download APK from GitHub.' },
+        { step: '01', title: 'Download APK', desc: 'Tap any app card and hit Download APK.' },
         { step: '02', title: 'Open File', desc: 'Tap Open on the download banner or in Downloads.' },
         { step: '03', title: 'Allow Once', desc: 'Enable "Allow from this source" in Android Settings.' },
         { step: '04', title: 'Install & Try', desc: 'Tap Install and enjoy the demo freely.' }
@@ -1093,8 +1093,8 @@
 
       if (proj.apkUrl && proj.apkUrl.trim()) {
         modalApkBtn.href = proj.apkUrl.trim();
-        modalApkBtn.textContent = 'Download APK (GitHub)';
-        modalApkBtn.onclick = () => showToast(`Downloading ${proj.name} APK from GitHub...`);
+        modalApkBtn.textContent = 'Download APK';
+        modalApkBtn.onclick = () => showToast(`Downloading ${proj.name} APK...`);
       } else if (proj.type.toLowerCase().includes('private')) {
         modalApkBtn.href = '#contact';
         modalApkBtn.removeAttribute('download');
@@ -1104,7 +1104,7 @@
         modalApkBtn.href = '#';
         modalApkBtn.onclick = (e) => {
           e.preventDefault();
-          showToast(`${proj.name} GitHub APK link will be live soon — tap Support to prioritize!`);
+          showToast(`${proj.name} APK link will be live soon — tap Support to prioritize!`);
         };
         modalApkBtn.textContent = 'Demo APK Coming Soon';
       }

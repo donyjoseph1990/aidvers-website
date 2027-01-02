@@ -22,10 +22,10 @@
   "sections": {
     "projectsEyebrow": "Aidvers Projects",
     "projectsTitle": "All Projects & Apps",
-    "projectsSub": "Tap any square card to view full details, visual preview, and direct GitHub APK downloads. Tap the heart on any card to support its Play Store launch.",
+    "projectsSub": "Tap any square card to view full details, visual preview, and direct APK downloads. Tap the heart on any card to support its Play Store launch.",
     "installEyebrow": "Quick Setup",
     "installTitle": "Install APK in 4 Quick Taps",
-    "installSub": "Direct GitHub demo APKs take under 30 seconds to install on Android.",
+    "installSub": "Demo APKs take under 30 seconds to install on Android.",
     "supportEyebrow": "Share Us · Support Us",
     "supportTitle": "Tried a Demo? Share Us & Support Our Play Store Launch",
     "supportSub": "We plan to publish our open-source apps on Google Play Store based on your support. Tap support on your favorite app cards above and share aidvers.com with friends.",
@@ -40,7 +40,7 @@
     {
       "step": "01",
       "title": "Download APK",
-      "desc": "Tap any app card and hit Download APK from GitHub."
+      "desc": "Tap any app card and hit Download APK."
     },
     {
       "step": "02",
