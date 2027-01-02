@@ -37,10 +37,26 @@
     "contactSub": "Need a custom Android app, private business platform, or want to share feedback on our open-source demos? Send us a quick message below."
   },
   "installSteps": [
-    { "step": "01", "title": "Download APK", "desc": "Tap any app card and hit Download APK from GitHub." },
-    { "step": "02", "title": "Open File", "desc": "Tap Open on the download banner or in Downloads." },
-    { "step": "03", "title": "Allow Once", "desc": "Enable 'Allow from this source' in Android Settings." },
-    { "step": "04", "title": "Install & Try", "desc": "Tap Install and enjoy the demo freely." }
+    {
+      "step": "01",
+      "title": "Download APK",
+      "desc": "Tap any app card and hit Download APK from GitHub."
+    },
+    {
+      "step": "02",
+      "title": "Open File",
+      "desc": "Tap Open on the download banner or in Downloads."
+    },
+    {
+      "step": "03",
+      "title": "Allow Once",
+      "desc": "Enable 'Allow from this source' in Android Settings."
+    },
+    {
+      "step": "04",
+      "title": "Install & Try",
+      "desc": "Tap Install and enjoy the demo freely."
+    }
   ],
   "projects": [
     {
@@ -57,7 +73,12 @@
         "Expanding multi-device control across connected hardware",
         "Real-time voice pipeline built for private personal workflows"
       ],
-      "stack": ["Android", "Gemini Live AI", "Sound Detection", "Multi-Device"],
+      "stack": [
+        "Android",
+        "Gemini Live AI",
+        "Sound Detection",
+        "Multi-Device"
+      ],
       "accent": "#00e5ff",
       "icon": "ai",
       "apkUrl": "",
@@ -77,7 +98,12 @@
         "Bilingual app drawer with instant Malayalam alphabet scrubber",
         "Queued for Google Play Store launch — support to prioritize"
       ],
-      "stack": ["Kotlin", "Jetpack Compose", "Android 16", "Open Source"],
+      "stack": [
+        "Kotlin",
+        "Jetpack Compose",
+        "Android 16",
+        "Open Source"
+      ],
       "accent": "#38bdf8",
       "icon": "launcher",
       "apkUrl": "",
@@ -97,7 +123,12 @@
         "Payroll, OT, advances, and instant WhatsApp/CSV reporting",
         "Cloud PDF compliance tracking with automated expiry alerts"
       ],
-      "stack": ["Kotlin", "Cloudflare Workers", "D1 SQLite", "Production"],
+      "stack": [
+        "Kotlin",
+        "Cloudflare Workers",
+        "D1 SQLite",
+        "Production"
+      ],
       "accent": "#34d399",
       "icon": "hrm",
       "apkUrl": "",
@@ -117,10 +148,15 @@
         "Smart deposit verification with bank SMS & OCR support",
         "Daily goal reminders and streak tracking for wealth growth"
       ],
-      "stack": ["Kotlin", "ML Kit OCR", "Firestore", "Open Source"],
+      "stack": [
+        "Kotlin",
+        "ML Kit OCR",
+        "Firestore",
+        "Open Source"
+      ],
       "accent": "#fbbf24",
       "icon": "savings",
-      "apkUrl": "",
+      "apkUrl": "https://github.com/donyjoseph1990/dailey-app/actions/runs/53276087440/artifacts/18455759779",
       "baseVotes": 31
     },
     {
@@ -137,7 +173,12 @@
         "Zero-clutter 4-card overview for income, expenses & accounts",
         "Multi-currency support (SAR, INR, USD) with offline-first speed"
       ],
-      "stack": ["Kotlin", "Jetpack Compose", "Supabase", "Testing"],
+      "stack": [
+        "Kotlin",
+        "Jetpack Compose",
+        "Supabase",
+        "Testing"
+      ],
       "accent": "#818cf8",
       "icon": "budget",
       "apkUrl": "",
@@ -157,7 +198,12 @@
         "Rich-text formatting, photo notes & AES encrypted security",
         "Active open-source development with new upgrades underway"
       ],
-      "stack": ["Kotlin", "Overlay Service", "AES Encryption", "Open Source"],
+      "stack": [
+        "Kotlin",
+        "Overlay Service",
+        "AES Encryption",
+        "Open Source"
+      ],
       "accent": "#ec4899",
       "icon": "notes",
       "apkUrl": "",
@@ -177,7 +223,12 @@
         "Instant enquiry tracking, test-drive & face-to-face visit logs",
         "Fast offline-ready storage synced with Cloudflare edge database"
       ],
-      "stack": ["Android", "SQLite", "Cloudflare D1", "Delivered"],
+      "stack": [
+        "Android",
+        "SQLite",
+        "Cloudflare D1",
+        "Delivered"
+      ],
       "accent": "#a78bfa",
       "icon": "sales",
       "apkUrl": "",
@@ -197,7 +248,12 @@
         "Smart daily reminders with quick Done / Snooze actions",
         "Active open-source development toward public demo release"
       ],
-      "stack": ["Kotlin", "Android API 36", "Supabase", "Open Source"],
+      "stack": [
+        "Kotlin",
+        "Android API 36",
+        "Supabase",
+        "Open Source"
+      ],
       "accent": "#22d3ee",
       "icon": "habit",
       "apkUrl": "",
@@ -217,7 +273,12 @@
         "Designed for interactive lessons, visual modules & assessments",
         "Structured progression, exam review & certificate verification"
       ],
-      "stack": ["Architecture", "EdTech", "Interactive UI", "Private Client"],
+      "stack": [
+        "Architecture",
+        "EdTech",
+        "Interactive UI",
+        "Private Client"
+      ],
       "accent": "#f472b6",
       "icon": "edu",
       "apkUrl": "",
@@ -257,4 +318,3 @@
     }
   ]
 }
-
